@@ -2,17 +2,15 @@ package fr.mrantoine.franji.ui.screens.main.home.kanji
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,9 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -35,9 +31,8 @@ import fr.mrantoine.franji.storage.KanjiStorage
 import fr.mrantoine.franji.storage.LottieStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
-import fr.mrantoine.franji.ui.components.navigation.BottomBar
-import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.components.Lecture
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabState
@@ -65,7 +60,7 @@ fun KanjiInfoScreen(
         modifier = modifier
             .fillMaxSize(),
         state = scrollState,
-        verticalArrangement = Arrangement.spacedBy(Dimens.m)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
         item {
@@ -73,19 +68,22 @@ fun KanjiInfoScreen(
                 data = lottie,
                 speed = 2f
             )
+            Box(modifier = Modifier.padding(16.dp)){
+                FlowerDivider()
+            }
         }
         item {
             Lecture(kanji.lectures)
         }
 
-        if(kanji.vocab.size > 0)
+        if(kanji.vocab.isNotEmpty())
         {
             item {
                 Text(
                     text = "Utilisations :",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = Dimens.m),
+                        .padding(start = 16.dp),
                     textAlign = TextAlign.Start
                 )
             }
@@ -107,7 +105,7 @@ fun KanjiInfoScreen(
                                     vocabId = vocabId
                                 ))
                             }
-                            .padding(vertical = Dimens.s, horizontal = Dimens.m),
+                            .padding(vertical = Dimens.s, horizontal = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         HighlightedText(
@@ -118,13 +116,12 @@ fun KanjiInfoScreen(
 
                         Text(
                             text = vocab.fr,
-                            fontSize = 20.sp,
-                            color = MaterialTheme.colorScheme.secondary,
+                            fontSize = 20.sp
                         )
                     }
 
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.onBackground,
                         thickness = 1.dp
                     )
                 }

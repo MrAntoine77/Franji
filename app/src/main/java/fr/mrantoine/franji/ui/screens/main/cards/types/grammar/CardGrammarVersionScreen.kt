@@ -104,7 +104,7 @@ fun CardGrammarVersionScreen(
                 val subtitle = grammar.subtitle
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(horizontal = Dimens.m)
+                    modifier = Modifier.padding(horizontal = 16.dp)
                 ) {
                     Text(
                         text = translation,
@@ -120,7 +120,7 @@ fun CardGrammarVersionScreen(
                         fontSize = 20.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = Dimens.m),
+                            .padding(horizontal = 16.dp),
                         textAlign = TextAlign.Center,
                         onClick = { TtsStorage.speak(grammarExample.lecture) }
                     )

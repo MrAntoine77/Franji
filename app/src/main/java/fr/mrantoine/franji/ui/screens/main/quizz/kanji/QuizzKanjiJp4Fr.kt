@@ -1,11 +1,11 @@
 package fr.mrantoine.franji.ui.screens.main.quizz.kanji
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,18 +18,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.Kanji
 import fr.mrantoine.franji.storage.KanjiStorage
 import fr.mrantoine.franji.storage.LottieStorage
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.KanjiGrid4Fr
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.components.navigation.ThemedButton
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun QuizzKanjiJp4Fr(
@@ -55,22 +55,21 @@ fun QuizzKanjiJp4Fr(
 
     Column(
         modifier = Modifier
-            .padding(Dimens.m)
+            .padding(horizontal = 16.dp)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(Dimens.xxxl))
-
+        Spacer(modifier = Modifier.height(16.dp))
         Lottie(
             data = lottie,
-            speed = 2f
+            speed = 2f,
+            size = 250.dp
         )
         if(isRevealed) {
             ClickableAnimatedText(
                 text = kanji.main_lecture.kana.formatKana().replaceFirstChar { it.uppercase() },
                 fontSize = 28.sp,
                 onClick = { TtsStorage.speak(kanji.main_lecture.kana) },
-                color = MaterialTheme.colorScheme.secondary
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
@@ -89,20 +88,27 @@ fun QuizzKanjiJp4Fr(
             )
         }
         else {
-            Spacer(modifier = Modifier.weight(1f))
-            KanjiGrid4Fr(
-                items = guess_list,
-                selectedIds = selectedIds,
-                kanjiId = kanjiId,
-                onClick = { kanji ->
-                    selectedIds = selectedIds + kanji.id
-                    if(kanji.id == kanjiId) {
-                        TtsStorage.speak(kanji.main_lecture.kana)
-                    } else {
-                        passed.value = false
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Bottom,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                FlowerDivider()
+                Spacer(modifier = Modifier.height(8.dp))
+                KanjiGrid4Fr(
+                    items = guess_list,
+                    selectedIds = selectedIds,
+                    kanjiId = kanjiId,
+                    onClick = { kanji ->
+                        selectedIds = selectedIds + kanji.id
+                        if(kanji.id == kanjiId) {
+                            TtsStorage.speak(kanji.main_lecture.kana)
+                        } else {
+                            passed.value = false
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }

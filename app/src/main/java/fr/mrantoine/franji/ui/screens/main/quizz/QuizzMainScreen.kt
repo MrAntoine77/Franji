@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.MainPage
@@ -39,6 +40,7 @@ fun QuizzMainScreen(
 ) {
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             Column(
                 modifier = Modifier
@@ -77,7 +79,7 @@ fun QuizzMainScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
             state = scrollState,
-            verticalArrangement = Arrangement.spacedBy(Dimens.m)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
                 HeaderRow(

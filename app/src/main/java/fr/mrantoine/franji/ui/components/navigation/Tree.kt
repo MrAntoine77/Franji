@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.ui.theme.Dimens
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.twotone.Star
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,9 +50,9 @@ fun TreeNode(
         ) {
             if((level == 0) and isNode) {
                 Icon(
-                    imageVector = if (isSelected) Icons.Outlined.Star else Icons.TwoTone.Star,
+                    imageVector = Icons.Outlined.Star,
                     contentDescription = text,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.size(Dimens.l)
                 )
             }
@@ -65,7 +63,7 @@ fun TreeNode(
             }
             Text(
                 text = text,
-                color = if (isExpanded) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.secondary,
+                color = if (isExpanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
                 fontWeight = if (isExpanded) FontWeight.SemiBold else FontWeight.Normal,
                 fontSize = 20.sp
             )
@@ -156,8 +154,8 @@ fun Tree(
         HorizontalDivider(
             color = when {
                 (isNode and isSelected) -> MaterialTheme.colorScheme.primary
-                (isNode and !isSelected) -> MaterialTheme.colorScheme.secondary
-                else -> MaterialTheme.colorScheme.tertiary
+                (isNode and !isSelected) -> MaterialTheme.colorScheme.onBackground
+                else -> MaterialTheme.colorScheme.secondary
             },
             thickness = 1.dp
         )

@@ -52,7 +52,7 @@ fun GrammarSearchScreen(
     }
     Box(
         modifier = modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
     ) {
         when {
             loading && search_text.isNotEmpty() -> {
@@ -86,7 +86,7 @@ fun GrammarSearchScreen(
                                 )
                             }
                             HorizontalDivider(
-                                color = MaterialTheme.colorScheme.tertiary,
+                                color = MaterialTheme.colorScheme.secondary,
                                 thickness = 1.dp
                             )
                         }

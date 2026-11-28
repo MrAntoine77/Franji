@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,21 +29,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.ui.components.navigation.TopBar
-import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.ImageBitmap
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.Conversation
 import fr.mrantoine.franji.storage.ConversationElement
 import fr.mrantoine.franji.storage.ConversationStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ChoiceButton
+import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.DisplayTextBox
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.InfoBox
 import fr.mrantoine.franji.ui.components.SpeechBubble
-import fr.mrantoine.franji.ui.components.ThemeColor
+import fr.mrantoine.franji.ui.components.formatKana
 
 @Composable
 fun ConversationPlayingScreen(
@@ -162,7 +162,7 @@ fun ConversationPlayingScreen(
     }
 
     Scaffold(
-        containerColor = ThemeColor.Cream,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             val backDispatcher =
                 LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
@@ -221,12 +221,12 @@ fun ConversationPlayingScreen(
                                 .fillMaxWidth(0.7f).offset(y = -45.dp)
                         ) {
                             SpeechBubble() {
-                                Text(
-                                    text = question,
-                                    color = ThemeColor.Brown,
+                                ClickableAnimatedText(
+                                    text = question.formatKana(true),
                                     fontSize = 17.sp,
                                     textAlign = TextAlign.Center,
-                                    lineHeight = 17.sp * 1.4f
+                                    lineHeight = 17.sp * 1.4f,
+                                    onClick = { TtsStorage.speak(question) }
                                 )
                             }
                         }
@@ -248,7 +248,7 @@ fun ConversationPlayingScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     DisplayTextBox(
-                                        text = answer,
+                                        text = answer.formatKana(true),
                                         fontSize = 14.sp
                                     )
                                 }
@@ -283,7 +283,7 @@ fun ConversationPlayingScreen(
                             if(choicesForKey != null) {
                                 choicesForKey.forEach { choice ->
                                     ChoiceButton(
-                                        text = choice.jp,
+                                        text = choice.jp.formatKana(true),
                                         disabled = choice in clickedChoices,
                                         onClick = {
                                             if(choice.jp == selection[key]?.jp) {

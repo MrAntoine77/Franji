@@ -1,7 +1,6 @@
 package fr.mrantoine.franji.ui.components.navigation
 
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -10,10 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 
@@ -44,8 +41,9 @@ fun TopBar(
                     }
                 }) {
                     Icon(
-                        imageVector = Icons.Filled.ArrowBack,
-                        contentDescription = "Retour"
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Retour",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             } else {
@@ -63,7 +61,8 @@ fun TopBar(
                 }) {
                     Icon(
                         imageVector = Icons.Outlined.Settings,
-                        contentDescription = "Menu"
+                        contentDescription = "Menu",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             } else {
@@ -71,7 +70,7 @@ fun TopBar(
             }
         }
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.secondary,
+            color = MaterialTheme.colorScheme.onBackground,
             thickness = 2.dp
         )
     }

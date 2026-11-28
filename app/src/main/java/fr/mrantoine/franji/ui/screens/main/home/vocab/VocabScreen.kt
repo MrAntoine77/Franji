@@ -2,6 +2,7 @@ package fr.mrantoine.franji.ui.screens.main.home.vocab
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,6 +34,7 @@ fun VocabScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             HomeTopBar(
                 text = search_text,

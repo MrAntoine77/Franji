@@ -9,31 +9,30 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 val DarkColorScheme = darkColorScheme(
-    primary = Primary,
 
-    onPrimary = Black,
-    onBackground = White,
-
-    secondary = Gray50,
-
-    tertiary = Gray25,
 )
 
+
 val LightColorScheme = lightColorScheme(
-    primary = Primary,
+
+    background = Color(0xFFFFF0E9),
+    primary = Color(0xFFD5246B),
     onPrimary = White,
-    onBackground = Black,
-    secondary = Gray50,
-    tertiary = Gray75,
+    onBackground = Color(0xFF59382C),
+    secondary = Color(0xFFFBA9AF),
+    surface = Color(0xFFEADFD9),
+    tertiary = Color(0xFFAF9993)
+
+
 )
 
 @Composable
 fun FranjiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
@@ -43,7 +42,7 @@ fun FranjiTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> DarkColorScheme
+        darkTheme -> LightColorScheme
         else -> LightColorScheme
     }
 

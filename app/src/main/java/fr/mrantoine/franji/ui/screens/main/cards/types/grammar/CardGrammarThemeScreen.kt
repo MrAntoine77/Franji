@@ -103,7 +103,7 @@ fun CardGrammarThemeScreen(
                 val subtitle = grammar.subtitle
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(horizontal = Dimens.m)
+                    modifier = Modifier.padding(horizontal = 16.dp)
                 ) {
                     ClickableAnimatedText(
                         text = translation,

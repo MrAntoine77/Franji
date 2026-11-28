@@ -2,6 +2,7 @@ package fr.mrantoine.franji.ui.screens.main.home.kanji
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -9,7 +10,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,14 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
-import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Kanji
 import fr.mrantoine.franji.storage.KanjiStorage
-import fr.mrantoine.franji.ui.components.navigation.BottomBar
-import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -54,7 +52,7 @@ fun KanjiCategoryScreen(
 
     Box(
         modifier = modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
     ) {
 
         LazyVerticalGrid(
@@ -63,14 +61,17 @@ fun KanjiCategoryScreen(
         ) {
 
             item(span = { GridItemSpan(5) }) {
-                Text(
-                    text = "- $title -",
-                    fontSize = 20.sp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = Dimens.m),
-                    textAlign = TextAlign.Center
-                )
+                Column() {
+                    Text(
+                        text = title,
+                        fontSize = 20.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 16.dp),
+                        textAlign = TextAlign.Center
+                    )
+                    FlowerDivider()
+                }
             }
 
             items(kanjiList, key = { it.id }) { kanji ->

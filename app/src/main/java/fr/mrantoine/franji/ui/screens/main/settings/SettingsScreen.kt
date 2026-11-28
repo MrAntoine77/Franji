@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.Vocab
@@ -129,7 +130,7 @@ fun SettingsScreen(
                     modifier = Modifier
                         .navigationBarsPadding()
                         .fillMaxWidth()
-                        .padding(Dimens.m),
+                        .padding(16.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     ThemedButton(
@@ -161,7 +162,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(Dimens.m),
+                            .padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {

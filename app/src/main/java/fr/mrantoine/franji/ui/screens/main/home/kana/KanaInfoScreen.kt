@@ -6,22 +6,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,21 +25,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
-import fr.mrantoine.franji.Screen
-import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Kana
 import fr.mrantoine.franji.storage.KanaStorage
-import fr.mrantoine.franji.storage.Kanji
-import fr.mrantoine.franji.storage.KanjiStorage
 import fr.mrantoine.franji.storage.LottieStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.Lottie
-import fr.mrantoine.franji.ui.components.navigation.BottomBar
-import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
-import fr.mrantoine.franji.ui.components.navigation.Tree
-import fr.mrantoine.franji.ui.screens.main.cards.buildMap
 
 data class Elt(
     val jp: String,
@@ -92,7 +74,8 @@ fun KanaViewer(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                        contentDescription = "Previous"
+                        contentDescription = "Previous",
+                        tint = MaterialTheme.colorScheme.secondary
                     )
                 }
             } else {
@@ -113,7 +96,8 @@ fun KanaViewer(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = "Next"
+                        contentDescription = "Next",
+                        tint = MaterialTheme.colorScheme.secondary
                     )
                 }
             } else {

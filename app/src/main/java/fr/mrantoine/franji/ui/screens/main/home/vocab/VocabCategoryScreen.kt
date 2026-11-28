@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -49,18 +50,19 @@ fun VocabCategoryScreen(
 
     LazyColumn(
         modifier = modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
     ) {
 
         item {
             Text(
-                text = "- $title -",
+                text = title,
                 fontSize = 20.sp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = Dimens.m),
+                    .padding(vertical = 16.dp),
                 textAlign = TextAlign.Center
             )
+            FlowerDivider()
         }
 
         vocabList.forEach { vocab ->
@@ -88,7 +90,7 @@ fun VocabCategoryScreen(
                     }
 
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.onBackground,
                         thickness = 1.dp
                     )
                 }

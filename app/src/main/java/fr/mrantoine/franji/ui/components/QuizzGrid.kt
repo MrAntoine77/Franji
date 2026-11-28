@@ -41,40 +41,26 @@ fun KanjiGrid9Jp(
     selectedIds: List<String> = emptyList(),
     kanjiId: String
 ) {
-    val safeItems = (items + List(9 - items.size.coerceAtLeast(0)) { Kanji("") }).take(9)
+    val safeItems = (items + List((9 - items.size).coerceAtLeast(0)) { Kanji("") }).take(9)
     val canSelect =  !selectedIds.contains(kanjiId)
-
-    Column {
+    Column(modifier = Modifier.fillMaxWidth()) {
         for (row in 0 until 3) {
-            Row {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 for (col in 0 until 3) {
                     val index = row * 3 + col
                     val kanji = safeItems[index]
-                    val boxColor = if (selectedIds.contains(kanji.id)) MaterialTheme.colorScheme.tertiary else Color.Transparent
-                    val textColor = if (selectedIds.contains(kanji.id)) MaterialTheme.colorScheme.secondary else Color.Unspecified
 
-                    Card(
+                    ChoiceGridButton(
+                        text = kanji.kanji,
+                        disabled =  !canSelect || selectedIds.contains(kanji.id),
+                        onClick = {
+                            if (!selectedIds.contains(kanji.id)) {
+                                onClick(kanji) }
+                        },
                         modifier = Modifier
-                            .size(110.dp)
-                            .padding(6.dp)
-                            .clickable(enabled = canSelect && !selectedIds.contains(kanji.id)) {
-                                if(!selectedIds.contains(kanji.id)) {
-                                    onClick(kanji)
-                                }
-                            },
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.fillMaxSize().background(boxColor)
-                        ) {
-                            Text(
-                                text = kanji.kanji,
-                                fontSize = 32.sp,
-                                color = textColor
-                            )
-                        }
-                    }
+                            .weight(1f)
+                            .padding(2.dp)
+                    )
                 }
             }
         }
@@ -95,46 +81,16 @@ fun KanjiGrid4Kana(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         safeItems.forEach { kanji ->
-
             val isSelected = selectedIds.contains(kanji.id)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = canSelect && !isSelected) {
-                        onClick(kanji)
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s)
-                    ) {
-                        Text(
-                            text = kanji.main_lecture.kana.formatKana(),
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            ChoiceButton(
+                text =  kanji.main_lecture.kana.formatKana(),
+                onClick = { onClick(kanji) },
+                disabled = !canSelect || isSelected,
+                fontSize = 18.sp
+            )
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -152,47 +108,16 @@ fun KanjiGrid4Fr(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         safeItems.forEach { kanji ->
-
             val isSelected = selectedIds.contains(kanji.id)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            val text = kanji.main_lecture.fr
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = canSelect && !isSelected) {
-                        onClick(kanji)
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s)
-                    ) {
-                        Text(
-                            text = text,
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            ChoiceButton(
+                text = kanji.main_lecture.fr,
+                onClick = { onClick(kanji) },
+                disabled = !canSelect || isSelected,
+                fontSize = 22.sp
+            )
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -206,51 +131,21 @@ fun VocabGrid4Jp(
     val safeItems = items.take(4)
     val canSelect = !selectedIds.contains(vocabId)
 
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         safeItems.forEach { vocab ->
-
             val isSelected = selectedIds.contains(vocab.id)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            val text = vocab.jp
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = canSelect && !isSelected) {
-                        onClick(vocab)
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s)
-                    ) {
-                        Text(
-                            text = text,
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            ChoiceButton(
+                text =  vocab.jp,
+                onClick = { onClick(vocab) },
+                disabled = !canSelect || isSelected,
+                fontSize = 22.sp
+            )
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -263,51 +158,20 @@ fun VocabGrid4Fr(
 ) {
     val safeItems = items.take(4)
     val canSelect = !selectedIds.contains(vocabId)
-
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         safeItems.forEach { vocab ->
-
             val isSelected = selectedIds.contains(vocab.id)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            val text = vocab.fr.replaceFirstChar { it.uppercase() }
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = canSelect && !isSelected) {
-                        onClick(vocab)
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ){
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s),
-                    ) {
-                        Text(
-                            text = text,
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            ChoiceButton(
+                text =  vocab.fr.replaceFirstChar { it.uppercase() },
+                onClick = { onClick(vocab) },
+                disabled = !canSelect || isSelected,
+                fontSize = 22.sp
+            )
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -326,49 +190,18 @@ fun VocabGrid4Kana(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         safeItems.forEach { vocab ->
-
             val isSelected = selectedIds.contains(vocab.id)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = canSelect && !isSelected) {
-                        onClick(vocab)
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s)
-                    ) {
-                        Text(
-                            text = vocab.lecture.formatKana(),
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            ChoiceButton(
+                text = vocab.lecture.formatKana(),
+                onClick = { onClick(vocab) },
+                disabled = !canSelect || isSelected,
+                fontSize = 22.sp
+            )
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
-
 
 @Composable
 fun GrammarGrid4Fr(
@@ -380,112 +213,21 @@ fun GrammarGrid4Fr(
     val safeItems = items.take(4)
     val canSelect = !selectedIds.contains(grammarId)
 
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         safeItems.forEach { grammar ->
-
             val isSelected = selectedIds.contains(grammar.id)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            val text = grammar.subtitle.replaceFirstChar { it.uppercase() }
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = canSelect && !isSelected) {
-                        onClick(grammar)
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ){
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s),
-                    ) {
-                        Text(
-                            text = text,
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            ChoiceButton(
+                text =  grammar.subtitle.replaceFirstChar { it.uppercase() },
+                onClick = { onClick(grammar) },
+                disabled = !canSelect || isSelected,
+                fontSize = 22.sp
+            )
         }
-    }
-}
-
-
-@Composable
-fun ConversationGrd(
-    items: List<String>,
-    onClick: (String) -> Unit = {},
-    correctAnswer: String? = null,
-    selectedIds: List<String> = emptyList()
-) {
-    val clickedItems = remember(items) { mutableStateListOf<String>() }
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        items.forEach { item ->
-
-            val isSelected = selectedIds.contains(item) || clickedItems.contains(item)
-
-            val boxColor =
-                if (isSelected) MaterialTheme.colorScheme.tertiary else Color.Transparent
-
-            val textColor =
-                if (isSelected) MaterialTheme.colorScheme.secondary else Color.Unspecified
-
-            val isCorrect = (item == correctAnswer)
-
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .clickable(enabled = !isSelected) {
-                        if(isCorrect) {
-                            onClick(item)
-                        } else {
-                            clickedItems.add(item)
-                        }
-                    },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(boxColor)
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.s),
-                    ) {
-                        Text(
-                            text = item.formatKana(),
-                            fontSize = 20.sp,
-                            color = textColor,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
-        }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 

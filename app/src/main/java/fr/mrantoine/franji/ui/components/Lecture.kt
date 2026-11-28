@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.Lecture
 import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
+import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -36,15 +37,15 @@ fun Lecture(
     val ON: List<String> =  lecture.ON.map { it }
 
 
-    Box(modifier = Modifier.padding(Dimens.m)) {
+    Box(modifier = Modifier.padding(16.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    color = MaterialTheme.colorScheme.tertiary,
+                    color = MaterialTheme.colorScheme.surface,
                     shape = RoundedCornerShape(8.dp)
                 )
-                .padding(Dimens.m),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -85,8 +86,8 @@ fun Lecture(
                 }
                 if(ON.isNotEmpty() and kun.isNotEmpty()) {
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.secondary,
-                        thickness = 1.dp
+                        color = MaterialTheme.colorScheme.onBackground,
+                        thickness = 2.dp
                     )
                 }
                 if(kun.isNotEmpty()){

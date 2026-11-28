@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.theme.Dimens
@@ -106,16 +107,17 @@ fun CardsRecapScreen(
         )
         {
             Text(
-                text = "- $title -".uppercase(),
+                text = title.uppercase(),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.SemiBold
             )
 
-            Spacer(modifier = Modifier.height(Dimens.m))
+            Spacer(modifier = Modifier.height(16.dp))
 
             val total = cardsList.size
             val total_cards = if(mode == Mode.BOTH) (total * 2) else total
             val seconds_per_cards = 5
+            val totalKana = cardsList.count { it.startsWith("kana") }
             val totalKanji = cardsList.count { it.startsWith("kanji") }
             val totalVocab = cardsList.count { it.startsWith("vocab") }
             val totalGrammar = cardsList.count { it.startsWith("grammar") }
@@ -132,6 +134,20 @@ fun CardsRecapScreen(
                 )
                 Text(
                     text = if(mode == Mode.BOTH) (totalKanji * 2).toString() else totalKanji.toString(),
+                )
+
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Total de kanas"
+                )
+                Text(
+                    text = if(mode == Mode.BOTH) (totalKana * 2).toString() else totalKana.toString(),
                 )
 
             }
@@ -179,11 +195,12 @@ fun CardsRecapScreen(
                 )
 
             }
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.secondary,
-                thickness = 2.dp
-            )
-            Spacer(modifier = Modifier.height(Dimens.m))
+            Spacer(modifier = Modifier.height(16.dp))
+
+
+            FlowerDivider()
+
+            Spacer(modifier = Modifier.height(16.dp))
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.Start

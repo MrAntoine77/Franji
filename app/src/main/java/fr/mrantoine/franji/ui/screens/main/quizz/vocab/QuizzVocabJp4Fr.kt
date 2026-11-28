@@ -1,12 +1,12 @@
-package fr.mrantoine.franji.ui.screens.main.quizz.kanji
+package fr.mrantoine.franji.ui.screens.main.quizz.vocab
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,14 +19,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.VocabGrid4Fr
-import fr.mrantoine.franji.ui.components.VocabGrid4Jp
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 import fr.mrantoine.franji.ui.theme.Dimens
@@ -52,11 +52,11 @@ fun QuizzVocabJp4Fr(
 
     Column(
         modifier = Modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(Dimens.xxxl))
+        Spacer(modifier = Modifier.height(64.dp))
 
         if(isRevealed) {
             ClickableAnimatedText(
@@ -69,8 +69,7 @@ fun QuizzVocabJp4Fr(
             ClickableAnimatedText(
                 text = vocab.lecture.formatKana().replaceFirstChar { it.uppercase() },
                 fontSize = 24.sp,
-                onClick = { TtsStorage.speak(vocab.lecture) },
-                color = MaterialTheme.colorScheme.secondary
+                onClick = { TtsStorage.speak(vocab.lecture) }
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
@@ -94,20 +93,28 @@ fun QuizzVocabJp4Fr(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.weight(1f))
-            VocabGrid4Fr(
-                items = guess_list,
-                selectedIds = selectedIds,
-                vocabId = vocabId,
-                onClick = { vocab ->
-                    selectedIds = selectedIds + vocab.id
-                    if(vocab.id == vocabId) {
-                        TtsStorage.speak(vocab.lecture)
-                    } else {
-                        passed.value = false
+
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Bottom,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                FlowerDivider()
+                Spacer(modifier = Modifier.height(8.dp))
+                VocabGrid4Fr(
+                    items = guess_list,
+                    selectedIds = selectedIds,
+                    vocabId = vocabId,
+                    onClick = { vocab ->
+                        selectedIds = selectedIds + vocab.id
+                        if(vocab.id == vocabId) {
+                            TtsStorage.speak(vocab.lecture)
+                        } else {
+                            passed.value = false
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }

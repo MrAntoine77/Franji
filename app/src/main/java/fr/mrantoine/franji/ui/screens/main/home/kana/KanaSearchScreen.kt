@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.Kana
 import fr.mrantoine.franji.storage.KanaStorage
@@ -54,7 +55,7 @@ fun KanaSearchScreen(
 
     Box(
         modifier = modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
     ) {
         when {
             loading && search_text.isNotEmpty() -> {
@@ -122,7 +123,9 @@ fun KanaSearchScreen(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = "Rechercher un kana")
+                    Text(
+                        text = "Rechercher un kana"
+                    )
                 }
             }
         }

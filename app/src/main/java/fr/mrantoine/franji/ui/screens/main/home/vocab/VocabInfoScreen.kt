@@ -2,19 +2,18 @@ package fr.mrantoine.franji.ui.screens.main.home.vocab
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,16 +33,13 @@ import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.Kanji
 import fr.mrantoine.franji.storage.KanjiStorage
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.components.navigation.BottomBar
-import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiState
-import fr.mrantoine.franji.ui.theme.Dimens
 
 
 @Composable
@@ -76,35 +72,36 @@ fun VocabInfoScreen(
                 onClick = { TtsStorage.speak(vocab.lecture) }
 
             )
-        }
-        item {Spacer(modifier = Modifier.height(Dimens.m))}
-        item {
+            Spacer(modifier = Modifier.height(16.dp))
             ClickableAnimatedText(
                 text = vocab.lecture.formatKana(),
                 fontSize = 16.sp,
-                color = MaterialTheme.colorScheme.secondary,
                 textAlign = TextAlign.Center,
-                onClick = { TtsStorage.speak(vocab.lecture) }
+                onClick = { TtsStorage.speak(vocab.lecture) },
             )
-        }
-        item {Spacer(modifier = Modifier.height(Dimens.m))}
-        item {
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = vocab.fr,
                 fontSize = 20.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = Dimens.m)
+                modifier = Modifier.padding(horizontal = 16.dp)
             )
+
         }
-        item {Spacer(modifier = Modifier.height(Dimens.m))}
         if(vocab.kanji.isNotEmpty()) {
             item {
+                Spacer(modifier = Modifier.height(16.dp))
+                Box(modifier = Modifier.padding(16.dp)) {
+                    FlowerDivider()
+                }
+                Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = "Kanjis :",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = Dimens.m),
+                        .padding(start = 16.dp),
                     textAlign = TextAlign.Start
+
                 )
             }
             vocab.kanji.forEach { kanjiId ->
@@ -127,7 +124,7 @@ fun VocabInfoScreen(
                                     ))
 
                                 }
-                                .padding(vertical = Dimens.s, horizontal = Dimens.m),
+                                .padding(vertical = 8.dp, horizontal = 16.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
@@ -139,12 +136,11 @@ fun VocabInfoScreen(
                             Text(
                                 text = kanji.lectures.fr.firstOrNull() ?: "",
                                 fontSize = 20.sp,
-                                color = MaterialTheme.colorScheme.secondary,
                                 fontStyle = FontStyle.Italic
                             )
                         }
                         HorizontalDivider(
-                            color = MaterialTheme.colorScheme.tertiary,
+                            color = MaterialTheme.colorScheme.onBackground,
                             thickness = 1.dp
                         )
                     }

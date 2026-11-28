@@ -28,6 +28,7 @@ fun DrawArea(
     isRevealed: MutableState<Boolean>,
     lottie: String,
     drawColor: Color = MaterialTheme.colorScheme.onBackground,
+    drawDisabledColor: Color = MaterialTheme.colorScheme.tertiary,
     onReveal: () -> Unit = {},
 ) {
     var paths by remember { mutableStateOf(listOf<List<Offset>>()) }
@@ -92,23 +93,31 @@ fun DrawArea(
                 .fillMaxWidth(1f)
                 .aspectRatio(1f)
         ) {
-            if (fails >= 1) {
-                key(fails) {
-                    Lottie(
-                        data = lottie,
-                        autoPlay = true,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        speed = 1.5f,
-                        lines = hintLines
-                    )
-                }
-            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth(0.9f)
                     .aspectRatio(1f)
                     .clip(RoundedCornerShape(48.dp))
-                    .background(Color(0x10000000))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .align(Alignment.Center)
+            )
+
+            if (fails >= 1) {
+                key(fails) {
+                    Lottie(
+                        data = lottie,
+                        autoPlay = true,
+                        color = drawDisabledColor,
+                        speed = 1.5f,
+                        lines = hintLines
+                    )
+                }
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(0.9f)
+                    .aspectRatio(1f)
                     .align(Alignment.Center)
                     .pointerInput(Unit) {
                         val canvasSize = size
@@ -167,6 +176,7 @@ fun DrawArea(
         }
     }
 }
+
 private fun isInsideCanvas(offset: Offset, size: IntSize): Boolean {
     return offset.x in 0f..size.width.toFloat() && offset.y in 0f..size.height.toFloat()
 }

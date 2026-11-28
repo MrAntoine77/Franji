@@ -9,12 +9,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -33,6 +36,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -41,17 +46,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.min
-
-object ThemeColor {
-    val Brown = Color(0xFF59382C)          // texte + contour sombre
-    val Pink = Color(0xFFFBA9AF)           // accents (lignes, bordures, fleur)
-    val Cream = Color(0xFFFFF0E9)          // fond des boutons
-
-    val DisabledCream = Color(0xFFEADFD9)
-    val DisabledPink = Color(0xFFD6BDB5)
-    val DisabledBrown = Color(0xFFAC9690)
-}
-
 
 
 @Composable
@@ -109,8 +103,8 @@ fun SpeechBubble(
 
     Box(
         modifier = modifier
-            .background(ThemeColor.Cream, shape)
-            .border(borderWidth, ThemeColor.Brown, shape)
+            .background(MaterialTheme.colorScheme.background, shape)
+            .border(borderWidth, MaterialTheme.colorScheme.onBackground, shape)
             .padding(
                 start = tailWidth + contentPadding.calculateLeftPadding(LayoutDirection.Ltr),
                 end = contentPadding.calculateRightPadding(LayoutDirection.Ltr),
@@ -128,7 +122,7 @@ fun FlowerDivider(
     modifier: Modifier = Modifier,
     flowerSize: Dp = 16.dp,
     lineThickness: Dp = 2.dp,
-    lineColor: Color = ThemeColor.Pink,
+    lineColor: Color = MaterialTheme.colorScheme.secondary,
     spacing: Dp = 8.dp
 ) {
     val context = LocalContext.current
@@ -181,9 +175,9 @@ fun ChoiceButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(if (disabled) ThemeColor.DisabledPink else ThemeColor.Pink, shape)
+            .background(if (disabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.secondary, shape)
             .padding(3.dp)
-            .background(if (disabled) ThemeColor.DisabledCream else ThemeColor.Cream, shape)
+            .background(if (disabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.background, shape)
             .clip(shape)
             .clickable(
                 enabled = !disabled,
@@ -195,13 +189,86 @@ fun ChoiceButton(
     ) {
         HighlightedText(
             text = text,
-            color = if (disabled) ThemeColor.DisabledBrown else ThemeColor.Brown,
+            color = if (disabled) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f) else MaterialTheme.colorScheme.onBackground,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
             lineHeight = fontSize * 1.4f
         )
     }
 }
+
+
+@Composable
+fun ChoiceGridButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    disabled: Boolean = false,
+    fontSize: TextUnit = 64.sp,
+) {
+    val shape = RoundedCornerShape(12.dp)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .background(if (disabled) MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f) else MaterialTheme.colorScheme.secondary, shape)
+            .padding(3.dp)
+            .background(if (disabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.background, shape)
+            .clip(shape)
+            .clickable(
+                enabled = !disabled,
+                role = Role.Button,
+                onClick = onClick
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            color = if (disabled) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f) else MaterialTheme.colorScheme.onBackground,
+            fontSize = fontSize,
+            textAlign = TextAlign.Center,
+            style = TextStyle(
+                platformStyle = PlatformTextStyle(includeFontPadding = false)
+            )
+        )
+    }
+}
+
+
+@Composable
+fun PickButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = false,
+    fontSize: TextUnit = 18.sp,
+    color: Color = MaterialTheme.colorScheme.background,
+    secondColor: Color = MaterialTheme.colorScheme.secondary
+) {
+    val shape = RoundedCornerShape(12.dp)
+
+    Box(
+        modifier = modifier
+            .background(MaterialTheme.colorScheme.onBackground, shape)
+            .padding(3.dp)
+            .background(if (enabled) secondColor else color, shape)
+            .clip(shape)
+            .clickable(
+                onClick = onClick
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            fontSize = fontSize,
+            textAlign = TextAlign.Center,
+            style = TextStyle(
+                platformStyle = PlatformTextStyle(includeFontPadding = false)
+            )
+        )
+    }
+}
+
 
 @Composable
 fun DisplayTextBox(
@@ -214,17 +281,16 @@ fun DisplayTextBox(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(ThemeColor.Brown, shape)
+            .background(MaterialTheme.colorScheme.onBackground, shape)
             .padding(4.dp)
-            .background(ThemeColor.Pink, shape)
+            .background(MaterialTheme.colorScheme.secondary, shape)
             .padding(4.dp)
-            .background(ThemeColor.Cream, shape)
+            .background(MaterialTheme.colorScheme.background, shape)
             .padding(PaddingValues(horizontal = 16.dp, vertical = 2.dp)),
         contentAlignment = Alignment.Center
     ) {
         HighlightedText(
             text = text,
-            color = ThemeColor.Brown,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
             lineHeight = fontSize * 1.4f
@@ -237,9 +303,9 @@ fun DisplayTextBox(
 fun InfoBox(
     text: String,
     modifier: Modifier = Modifier,
-    backgroundColor: Color = ThemeColor.Cream.copy(alpha = 0.70f),
-    borderColor: Color = ThemeColor.Pink.copy(alpha = 0.75f),
-    textColor: Color = ThemeColor.Brown,
+    backgroundColor: Color = MaterialTheme.colorScheme.background.copy(alpha = 0.70f),
+    borderColor: Color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.75f),
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     fontSize: TextUnit = 16.sp,
     cornerRadius: Dp = 20.dp,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp)

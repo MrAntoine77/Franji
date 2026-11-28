@@ -40,9 +40,9 @@ fun HorizontalScrollableList(
     page: MainPage
 ) {
     LazyRow(
-        modifier = modifier.padding(bottom = Dimens.m),
-        contentPadding = PaddingValues(horizontal = Dimens.m),
-        horizontalArrangement = Arrangement.spacedBy(Dimens.m)
+        modifier = modifier.padding(bottom = 16.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
         items(page.items.size) { index ->

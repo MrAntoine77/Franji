@@ -26,11 +26,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.Grammar
 import fr.mrantoine.franji.storage.GrammarStorage
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun GrammarInfoScreen(
@@ -49,7 +48,7 @@ fun GrammarInfoScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .padding(Dimens.s),
+            .padding(16.dp),
         state = scrollState,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -62,8 +61,6 @@ fun GrammarInfoScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-        }
-        item {
             Text(
                 text = grammar.subtitle,
                 fontSize = 26.sp,
@@ -71,19 +68,18 @@ fun GrammarInfoScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-        }
-        item( ) {Spacer(modifier = Modifier.height(Dimens.m))}
-        item {
+            Spacer(modifier = Modifier.height(16.dp))
+            FlowerDivider()
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = grammar.desc,
                 fontSize = 20.sp,
                 textAlign = TextAlign.Start
             )
-
+            Spacer(modifier = Modifier.height(16.dp))
 
         }
-        item( ) {Spacer(modifier = Modifier.height(Dimens.m))}
 
         if(grammar.examples.isNotEmpty()) {
             item {
@@ -95,36 +91,29 @@ fun GrammarInfoScreen(
                 )
             }
             grammar.examples.forEach { example ->
-                item( ) {Spacer(modifier = Modifier.height(Dimens.s))}
                 item {
+                    Spacer(modifier = Modifier.height(8.dp))
                     ClickableAnimatedText(
                         modifier = Modifier.fillMaxWidth(),
                         text = example.jp,
                         fontSize = 20.sp,
                         onClick = { TtsStorage.speak(example.lecture) }
                     )
-                }
-                item {
                     ClickableAnimatedText(
                         modifier = Modifier.fillMaxWidth(),
                         text = example.lecture.formatKana(),
                         fontSize = 20.sp,
                         fontStyle = FontStyle.Italic,
-                        color = MaterialTheme.colorScheme.secondary,
                         onClick = { TtsStorage.speak(example.lecture) }
                     )
-                }
-                item {
                     Text(
                         modifier = Modifier.fillMaxWidth(),
                         text = example.fr,
                         fontSize = 20.sp,
                         textAlign = TextAlign.Start
                     )
-                }
-                item {
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.secondary,
                         thickness = 1.dp
                     )
                 }

@@ -105,7 +105,7 @@ fun CardKanjiVersionScreen(
                         fontSize = 32.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = Dimens.m),
+                            .padding(bottom = 16.dp),
                         textAlign = TextAlign.Center,
                         onClick = { TtsStorage.speak(jp) }
                     )

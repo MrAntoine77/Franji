@@ -1,12 +1,12 @@
-package fr.mrantoine.franji.ui.screens.main.quizz.kanji
+package fr.mrantoine.franji.ui.screens.main.quizz.grammar
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,19 +19,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.Grammar
 import fr.mrantoine.franji.storage.GrammarItem
 import fr.mrantoine.franji.storage.GrammarStorage
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
-import fr.mrantoine.franji.storage.Vocab
-import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.GrammarGrid4Fr
-import fr.mrantoine.franji.ui.components.HighlightedText
-import fr.mrantoine.franji.ui.components.VocabGrid4Fr
-import fr.mrantoine.franji.ui.components.VocabGrid4Jp
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 import fr.mrantoine.franji.ui.theme.Dimens
@@ -58,11 +54,11 @@ fun QuizzGrammarJp4Fr(
 
     Column(
         modifier = Modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(Dimens.xl))
+        Spacer(modifier = Modifier.height(32.dp))
 
         ClickableAnimatedText(
             text = grammarItem.jp,
@@ -79,8 +75,7 @@ fun QuizzGrammarJp4Fr(
                 text = grammarItem.lecture.formatKana().replaceFirstChar { it.uppercase() },
                 fontSize = 24.sp,
                 lineHeight = 28.sp,
-                onClick = { TtsStorage.speak(grammarItem.lecture) },
-                color = MaterialTheme.colorScheme.secondary
+                onClick = { TtsStorage.speak(grammarItem.lecture) }
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
@@ -88,7 +83,9 @@ fun QuizzGrammarJp4Fr(
                 fontSize = 24.sp,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(Dimens.xl))
+            Spacer(modifier = Modifier.height(16.dp))
+            FlowerDivider()
+            Spacer(modifier = Modifier.height(32.dp))
             Text(
                 text = grammar.title,
                 modifier = Modifier.fillMaxWidth(),
@@ -101,7 +98,7 @@ fun QuizzGrammarJp4Fr(
                 textAlign = TextAlign.Start,
                 fontSize = 24.sp
             )
-            Spacer(modifier = Modifier.height(Dimens.m))
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = grammar.desc,
                 modifier = Modifier.fillMaxWidth(),
@@ -118,20 +115,27 @@ fun QuizzGrammarJp4Fr(
             )
         }
         else {
-            Spacer(modifier = Modifier.weight(1f))
-            GrammarGrid4Fr(
-                items = guess_list,
-                selectedIds = selectedIds,
-                grammarId = grammarId,
-                onClick = { grammar ->
-                    selectedIds = selectedIds + grammar.id
-                    if(grammar.id == grammarId) {
-                        TtsStorage.speak(grammarItem.lecture)
-                    } else {
-                        passed.value = false
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Bottom,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                FlowerDivider()
+                Spacer(modifier = Modifier.height(8.dp))
+                GrammarGrid4Fr(
+                    items = guess_list,
+                    selectedIds = selectedIds,
+                    grammarId = grammarId,
+                    onClick = { grammar ->
+                        selectedIds = selectedIds + grammar.id
+                        if(grammar.id == grammarId) {
+                            TtsStorage.speak(grammarItem.lecture)
+                        } else {
+                            passed.value = false
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }

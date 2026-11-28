@@ -4,9 +4,7 @@ import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
@@ -29,21 +27,18 @@ import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.screens.main.quizz.grammar.QuizzGrammarFr3Jp
-import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzGrammarJp4Fr
+import fr.mrantoine.franji.ui.screens.main.quizz.grammar.QuizzGrammarJp4Fr
 import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzKanjiDrawing
 import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzKanjiFr4Kana
 import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzKanjiFr9Jp
 import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzKanjiJp4Fr
 import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzKanjiJp4Kana
-import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzVocabFr4Jp
-import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzVocabFr4Kana
-import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzVocabJp4Fr
-import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzVocabJp4Kana
+import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabFr4Jp
+import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabFr4Kana
+import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabJp4Fr
+import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabJp4Kana
 import fr.mrantoine.franji.ui.theme.Dimens
-import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.util.Collections.emptyMap
 
 
 enum class QuizzMode {
@@ -131,6 +126,7 @@ fun QuizzPlayingScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             TopBar(

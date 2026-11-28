@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -34,7 +35,9 @@ import fr.mrantoine.franji.storage.GrammarItem
 import fr.mrantoine.franji.storage.GrammarStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
+import fr.mrantoine.franji.ui.components.PickButton
 import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 import fr.mrantoine.franji.ui.theme.Dimens
 import java.util.UUID
@@ -90,6 +93,7 @@ fun selectableCardFlow(
         ) {
             selected
                 .forEach { item ->
+
                 Card(
                     modifier = Modifier
                         .padding(6.dp)
@@ -106,7 +110,7 @@ fun selectableCardFlow(
                     ) {
                         Text(
                             text = item.label,
-                            color = MaterialTheme.colorScheme.onPrimary
+                            color = Color.White
                         )
                     }
                 }
@@ -117,37 +121,27 @@ fun selectableCardFlow(
 
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center
+            horizontalArrangement = Arrangement.Center,
+            itemVerticalAlignment = Alignment.CenterVertically
         ) {
             mappedItems.forEach { item ->
                 val isSelected = (selected.contains(item))
 
-                Card(
+
+
+                PickButton(
+                    text = item.label,
+                    onClick = {
+                        toggle(item)
+                    },
+                    enabled = isSelected,
                     modifier = Modifier
-                        .padding(6.dp)
-                        .clickable {
-                            toggle(item)
-                        },
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected)
-                            MaterialTheme.colorScheme.secondary
-                        else
-                            MaterialTheme.colorScheme.tertiary
-                    )
-                ) {
-                    Box(
-                        modifier = Modifier.padding(12.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = item.label,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                    }
-                }
+                        .weight(1f)
+                        .padding(8.dp)
+                )
             }
         }
-        Spacer(modifier = Modifier.height(Dimens.l))
+        Spacer(modifier = Modifier.height(24.dp))
         val enabled = (selected.all { it.id != null })
         ThemedButton(
             text = "Valider",
@@ -164,6 +158,7 @@ fun selectableCardFlow(
             },
             enabled = enabled
         )
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
@@ -261,10 +256,11 @@ fun QuizzGrammarFr3Jp(
                         textAlign = TextAlign.Center,
                         fontSize = 24.sp,
                         lineHeight = 28.sp,
-                        color = MaterialTheme.colorScheme.secondary,
                         onClick = { TtsStorage.speak(grammarItem.lecture) }
                     )
-                    Spacer(modifier = Modifier.height(Dimens.xl))
+                    Spacer(modifier = Modifier.height(16.dp))
+                    FlowerDivider()
+                    Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = grammar.title,
                         modifier = Modifier.fillMaxWidth(),
@@ -277,7 +273,7 @@ fun QuizzGrammarFr3Jp(
                         textAlign = TextAlign.Start,
                         fontSize = 24.sp
                     )
-                    Spacer(modifier = Modifier.height(Dimens.m))
+                    Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = grammar.desc,
                         modifier = Modifier.fillMaxWidth(),
@@ -291,6 +287,7 @@ fun QuizzGrammarFr3Jp(
                             onNext()
                         }
                     )
+                    Spacer(modifier = Modifier.height(24.dp))
                 }
             }
         }

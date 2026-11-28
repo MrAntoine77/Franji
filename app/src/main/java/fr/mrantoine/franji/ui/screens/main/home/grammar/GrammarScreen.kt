@@ -2,11 +2,11 @@ package fr.mrantoine.franji.ui.screens.main.home.grammar
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -14,11 +14,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.navigation.NavController
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarCategoryListScreen
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarCategoryScreen
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarInfoScreen
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarSearchScreen
-import fr.mrantoine.franji.ui.screens.main.home.kana.KanaState
 
 enum class GrammarState {
     CategoryLsit,
@@ -40,6 +35,7 @@ fun GrammarScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             HomeTopBar(
                 text = search_text,

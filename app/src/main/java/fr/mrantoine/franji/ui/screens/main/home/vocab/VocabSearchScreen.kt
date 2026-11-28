@@ -53,7 +53,7 @@ fun VocabSearchScreen(
     }
     Box(
         modifier = modifier
-            .padding(Dimens.m)
+            .padding(16.dp)
     ) {
 
         when {
@@ -92,7 +92,7 @@ fun VocabSearchScreen(
                                 }
 
                                 HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.tertiary,
+                                    color = MaterialTheme.colorScheme.secondary,
                                     thickness = 1.dp
                                 )
                             }
@@ -105,7 +105,9 @@ fun VocabSearchScreen(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = "Rechercher un mot")
+                    Text(
+                        text = "Rechercher un mot"
+                    )
                 }
             }
         }
