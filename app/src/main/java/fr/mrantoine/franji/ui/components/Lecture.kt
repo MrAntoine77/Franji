@@ -64,16 +64,16 @@ fun Lecture(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "ON:",
+                            text = "ON :",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
+                            fontSize = 16.sp
                         )
-                        Column {
+                        Column(horizontalAlignment = Alignment.End) {
                             ON.forEach { lecture ->
                                 ClickableAnimatedText(
                                     text = lecture.formatKana(),
-                                    fontSize = 16.sp,
-                                    textAlign = TextAlign.Right,
+                                    fontSize = 18.sp,
+                                    textAlign = TextAlign.End,
                                     onClick = { TtsStorage.speak(lecture) }
                                 )
                             }
@@ -93,16 +93,16 @@ fun Lecture(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "kun:",
+                            text = "kun :",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
+                            fontSize = 16.sp
                         )
-                        Column {
-                            kun.forEach { lecture->
+                        Column(horizontalAlignment = Alignment.End) {
+                            kun.forEach { lecture ->
                                 ClickableAnimatedText(
                                     text = lecture.formatKana(),
-                                    fontSize = 16.sp,
-                                    textAlign = TextAlign.Right,
+                                    fontSize = 18.sp,
+                                    textAlign = TextAlign.End,
                                     onClick = { TtsStorage.speak(lecture) }
                                 )
                             }

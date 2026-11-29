@@ -138,6 +138,10 @@ fun DropdownList(
                 }
             }
             if (expanded) {
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.secondary,
+                    thickness = 2.dp
+                )
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -146,32 +150,48 @@ fun DropdownList(
                         .verticalScroll(rememberScrollState())
                         .padding(bottom = 8.dp)
                 ) {
-                    page.packs.forEach { pack ->
-
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            color = MaterialTheme.colorScheme.surface
-                        )
+                    if(page.packs.isEmpty()) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-
                             Text(
-                                text = pack.lastSegment().spaced(),
+                                text = "En construction...",
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clickable {
-                                        onClick(pack)
-                                    }
                                     .padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
                                 fontSize = 20.sp
                             )
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                modifier = Modifier.padding(end = 16.dp)
-                            )
+                        }
+                    } else {
+                        page.packs.forEachIndexed { index, pack ->
+                            if(index != 0) {
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    color = MaterialTheme.colorScheme.surface
+                                )
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+
+                                Text(
+                                    text = pack.lastSegment().spaced(),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clickable {
+                                            onClick(pack)
+                                        }
+                                        .padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
+                                    fontSize = 20.sp
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    modifier = Modifier.padding(end = 16.dp)
+                                )
+                            }
                         }
                     }
                 }
