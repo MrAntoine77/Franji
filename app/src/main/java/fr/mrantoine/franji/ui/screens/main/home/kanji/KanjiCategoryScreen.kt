@@ -28,6 +28,8 @@ import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Kanji
 import fr.mrantoine.franji.storage.KanjiStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.lastSegment
+import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -41,14 +43,11 @@ fun KanjiCategoryScreen(
     var kanjiList by remember { mutableStateOf<List<Kanji>>(emptyList()) }
 
     LaunchedEffect(categoryPath) {
-        val ids = CategoryStorage.getCategoryByPath(context, categoryPath)
-
+        val ids = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "kanji")
         kanjiList = ids.map { id ->
             KanjiStorage.getKanjiById(context, id)
         }
     }
-
-    val title = categoryPath.uppercase().replace("/", " ")
 
     Box(
         modifier = modifier
@@ -62,15 +61,9 @@ fun KanjiCategoryScreen(
 
             item(span = { GridItemSpan(5) }) {
                 Column() {
-                    Text(
-                        text = title,
-                        fontSize = 20.sp,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 16.dp),
-                        textAlign = TextAlign.Center
+                    FlowerDivider(
+                        text = categoryPath.lastSegment().spaced(),
                     )
-                    FlowerDivider()
                 }
             }
 

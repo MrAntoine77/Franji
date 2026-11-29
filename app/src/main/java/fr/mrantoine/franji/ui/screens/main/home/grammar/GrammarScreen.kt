@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.navigation.NavController
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
+import fr.mrantoine.franji.ui.screens.main.home.CategoryListScreen
 
 enum class GrammarState {
     CategoryLsit,
@@ -62,10 +63,11 @@ fun GrammarScreen(
                 categoryPath = ""
                 grammarId = ""
                 keyboardController?.hide()
-                GrammarCategoryListScreen(
+                CategoryListScreen (
                     modifier = Modifier.padding(innerPadding),
+                    categories = listOf("grammar"),
                     onClick = { arg ->
-                        state = GrammarState.Category
+                        state =  GrammarState.Category
                         categoryPath = arg
                     },
                 )

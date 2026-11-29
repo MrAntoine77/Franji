@@ -8,52 +8,26 @@ import java.io.File
 
 
 @Serializable
-data class MainPage(
-    val height: Int = 0,
-    val width: Int = 0,
-    val items: List<MainPageItem> = emptyList()
-)
-
-@Serializable
 data class MainPageItem(
-    val path: String = "",
-    val img: String = "",
-    val color: String = ""
+    val name: String = "",
+    val description: String = "",
+    val categories: List<String> = emptyList(),
+    val thumbnail: String = "",
+    val packs: List<String> = emptyList(),
 )
 
 @Serializable
 data class MainPageCache(
-    val mainPage: Map<String, MainPage>,
+    val mainPage: Map<String, MainPageItem>,
 )
 
 object MainPageStorage {
     private val main_page_path = "main_page.json"
-    private var mainPageCache = mutableMapOf<String, MainPage>()
+    private var mainPageCache = mutableMapOf<String, MainPageItem>()
 
-
-    fun getMainPage(context: Context, path: String): MainPage {
-        mainPageCache[path]?.let { return it }
-
-        val jsonString = context.assets.open(main_page_path)
-            .bufferedReader()
-            .use { it.readText() }
-
-        val json = Json {
-            ignoreUnknownKeys = true
-        }
-
-        val map: Map<String, MainPage> =
-            json.decodeFromString(jsonString)
-
-        val page = map[path] ?: MainPage()
-
-        if (page != MainPage()) {
-            mainPageCache[path] = page
-        }
-
-        return page
+    fun getAllPages(): Map<String, MainPageItem> {
+        return mainPageCache
     }
-
 
     fun loadAll(context: Context) {
         if (mainPageCache.isEmpty()) {
@@ -66,7 +40,7 @@ object MainPageStorage {
                 ignoreUnknownKeys = true
             }
 
-            val map: Map<String, MainPage> =
+            val map: Map<String, MainPageItem> =
                 json.decodeFromString(jsonString)
 
             map.forEach { (key, page) ->

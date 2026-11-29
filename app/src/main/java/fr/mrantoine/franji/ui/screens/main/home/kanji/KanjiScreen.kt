@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.navigation.NavController
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
+import fr.mrantoine.franji.ui.screens.main.home.CategoryListScreen
 
 enum class KanjiState {
     CategoryLsit,
@@ -63,13 +64,15 @@ fun KanjiScreen(
                 categoryPath = ""
                 kanjiId = ""
                 keyboardController?.hide()
-                KanjiCategoryListScreen(
+                CategoryListScreen(
                     modifier = Modifier.padding(innerPadding),
+                    categories = listOf("kanji"),
                     onClick = { arg ->
                         state = KanjiState.Category
                         categoryPath = arg
                     },
-                )
+
+                    )
             }
             KanjiState.Category -> {
                 kanjiId = ""

@@ -25,6 +25,8 @@ import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.lastSegment
+import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -39,14 +41,12 @@ fun VocabCategoryScreen(
     val context = LocalContext.current
 
     LaunchedEffect(categoryPath) {
-        vocabListId = CategoryStorage.getCategoryByPath(context, categoryPath)
+        vocabListId = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "vocab")
         vocabList.clear()
         vocabListId.forEach { vocabId ->
             vocabList.add(VocabStorage.getVocabById(context, vocabId))
         }
     }
-
-    val title = categoryPath.uppercase().replace("/", " ")
 
     LazyColumn(
         modifier = modifier
@@ -54,15 +54,9 @@ fun VocabCategoryScreen(
     ) {
 
         item {
-            Text(
-                text = title,
-                fontSize = 20.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
-                textAlign = TextAlign.Center
+            FlowerDivider(
+                text = categoryPath.lastSegment().spaced(),
             )
-            FlowerDivider()
         }
 
         vocabList.forEach { vocab ->

@@ -25,6 +25,8 @@ import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Grammar
 import fr.mrantoine.franji.storage.GrammarStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.lastSegment
+import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -38,7 +40,7 @@ fun GrammarCategoryScreen(
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        grammar_list_id = CategoryStorage.getCategoryByPath(context, categoryPath)
+        grammar_list_id = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "grammar")
         grammar_list_id.forEach { grammarId ->
             grammar_list.add(GrammarStorage.getGrammarById(context, grammarId))
         }
@@ -47,21 +49,14 @@ fun GrammarCategoryScreen(
     Box(
         modifier = modifier
     ) {
-        val title = categoryPath.uppercase().replace("/", " ")
         LazyColumn(
             modifier = Modifier
                 .padding(16.dp)
         ) {
             item {
-                Text(
-                    text = title,
-                    fontSize = 20.sp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 16.dp),
-                    textAlign = TextAlign.Center
+                FlowerDivider(
+                    text = categoryPath.lastSegment().spaced(),
                 )
-                FlowerDivider()
             }
 
             grammar_list.forEach { grammar ->

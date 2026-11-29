@@ -157,6 +157,32 @@ object CategoryStorage {
     }
 
 
+    fun getCategoryByPath(
+        context: Context,
+        pathPrefix: String,
+        filter: String = ""
+    ): Array<String> {
+        val cacheKey = "$pathPrefix|$filter"
+        categoryByPathCache[cacheKey]?.let { return it }
+
+        val jsonString = context.assets.open(categories_path)
+            .bufferedReader()
+            .use { it.readText() }
+
+        val map: Map<String, List<String>> = Json.decodeFromString(jsonString)
+
+        val result = map
+            .filterKeys { it.startsWith(pathPrefix) }
+            .values
+            .flatten()
+            .filter { it.contains(filter, ignoreCase = true) }
+            .toTypedArray()
+
+        categoryByPathCache[cacheKey] = result
+        return result
+    }
+
+
     fun getAllWorldInfos(context: Context): List<WorldInfo> {
         if(worldInfoCache.isEmpty()) {
             loadAllWorldInfo(context)

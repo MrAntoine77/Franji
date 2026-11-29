@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.navigation.NavController
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
+import fr.mrantoine.franji.ui.screens.main.home.CategoryListScreen
 
 enum class KanaState {
     CategoryLsit,
@@ -64,8 +65,9 @@ fun KanaScreen(
                 categoryPath = ""
                 kanaId = ""
                 keyboardController?.hide()
-                KanaCategoryListScreen(
+                CategoryListScreen (
                     modifier = Modifier.padding(innerPadding),
+                    categories = listOf("kana"),
                     onClick = { arg ->
                         state = KanaState.Category
                         categoryPath = arg

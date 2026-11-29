@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.navigation.NavController
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
+import fr.mrantoine.franji.ui.screens.main.home.CategoryListScreen
 
 enum class VocabState {
     CategoryLsit,
@@ -61,8 +62,9 @@ fun VocabScreen(
                 vocabId = ""
                 categoryPath = ""
                 keyboardController?.hide()
-                VocabCategoryListScreen(
+                CategoryListScreen (
                     modifier = Modifier.padding(innerPadding),
+                    categories = listOf("vocab"),
                     onClick = { arg ->
                         state = VocabState.Category
                         categoryPath = arg

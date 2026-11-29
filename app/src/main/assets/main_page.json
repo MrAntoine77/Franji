@@ -1,29 +1,68 @@
 {
-    "Kanji": {
-        "width": 200,
-        "height": 200,
-        "items": [
-            {"path": "Kanji/Monde1/Total", "img": "default1_200x200", "color":"0xFFFF0000"},
-            {"path": "Kanji/Monde2/Total", "img": "default2_200x200", "color":"FF00FFFF"},
-            {"path": "Kanji/Monde3/Total", "img": "default3_200x200", "color":"FF00FF00"}
-        ]
-    },
-    "Vocabulaire": {
-        "width": 250,
-        "height": 100,
-        "items": [
-            {"path": "Vocab/Monde1/Total", "img": "default3_250x100", "color":"FF00FF00"},
-            {"path": "Vocab/Monde2/Total", "img": "default1_250x100", "color":"FFFF0000"},
-            {"path": "Vocab/Monde3/Total", "img": "default2_250x100", "color":"FF00FFFF"}
-        ]
-    },
-    "Grammaire": {
-        "width": 150,
-        "height": 250,
-        "items": [
-            {"path": "Grammar/Monde1/Total", "img": "default2_150x250", "color":"FF00FFFF"},
-            {"path": "Grammar/Monde2/Total", "img": "default3_150x250", "color":"FF00FF00"},
-            {"path": "Grammar/Monde3/Total", "img": "default1_150x250", "color":"FFFF0000"}
-        ]
-    }
+  "Kana": {
+    "name": "Kana",
+    "description": "Révisez les fondamentaux de l'écriture japonaise",
+    "categories": ["kana", "total"],
+    "thumbnail": "quizz/w1_thumbnail.png",
+    "packs": [
+      "Kana/Hiragana",
+      "Kana/Katakana"
+    ]
+  },
+  "Quizz": {
+    "name": "Mondes",
+    "description": "Explorez les 20 mondes du jeu",
+    "categories": ["kanji", "vocab", "grammar", "total"],
+    "thumbnail": "quizz/w1_thumbnail.png",
+    "packs": [
+      "Quizz/Monde_1",
+      "Quizz/Monde_2",
+      "Quizz/Monde_3",
+      "Quizz/Monde_4",
+      "Quizz/Monde_5",
+      "Quizz/Monde_6",
+      "Quizz/Monde_7",
+      "Quizz/Monde_8",
+      "Quizz/Monde_9",
+      "Quizz/Monde_10",
+      "Quizz/Monde_11",
+      "Quizz/Monde_12",
+      "Quizz/Monde_13",
+      "Quizz/Monde_14",
+      "Quizz/Monde_15",
+      "Quizz/Monde_16",
+      "Quizz/Monde_17",
+      "Quizz/Monde_18",
+      "Quizz/Monde_19",
+      "Quizz/Monde_20"
+    ]
+  },
+  "Kanji/JLPT": {
+    "name": "JLPT",
+    "description": "Étudiez les kanji par niveau, du N5 au N1",
+    "categories": ["kanji"],
+    "thumbnail": "quizz/w1_thumbnail.png",
+    "packs": []
+  },
+  "Kanji/Themes": {
+    "name": "Thèmes",
+    "description": "Apprenez les kanji regroupés par thème",
+    "categories": ["kanji"],
+    "thumbnail": "quizz/w1_thumbnail.png",
+    "packs": []
+  },
+  "Kanji/Radicaux": {
+    "name": "Composants et radicaux",
+    "description": "Maîtrisez les kanji essentiels à la grammaire",
+    "categories": ["kanji"],
+    "thumbnail": "quizz/w1_thumbnail.png",
+    "packs": []
+  },
+  "Kanji/Favoris": {
+    "name": "Favoris",
+    "description": "Retrouvez les kanji que vous avez mis de côté",
+    "categories": ["kanji"],
+    "thumbnail": "quizz/w1_thumbnail.png",
+    "packs": []
+  }
 }
