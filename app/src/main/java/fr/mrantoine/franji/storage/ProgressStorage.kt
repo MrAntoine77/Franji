@@ -47,23 +47,15 @@ object ProgressStorage {
 
     }
 
-
     fun loadAll(context: Context
     ) {
         val levels = CategoryStorage.getKeys(context, "Quizz")
         print(levels)
-        levels.forEachIndexed { index, path ->
-            val debugValue = when (index) {
-                0 -> 0.78f
-                1 -> 1.0f
-                else -> 0f
-            }
-            progressCache.putIfAbsent(path, debugValue)
+        levels.forEach { path ->
+            progressCache.putIfAbsent(path, 0f)
         }
         saveCache(context)
     }
-
-
 
 
 
