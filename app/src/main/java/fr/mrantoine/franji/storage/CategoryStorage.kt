@@ -21,7 +21,7 @@ data class CategoryCache(
 @Serializable
 data class WorldInfo(
     val title: String = "",
-    val thumbnail: String = "quizz/w1_thumbnail.png",
+    val thumbnail: String = "",
 )
 
 
@@ -31,14 +31,7 @@ object CategoryStorage {
 
 
     private val keysCache = mutableMapOf<String, Array<String>>()
-
     private val worldInfoCache = mutableMapOf<String,WorldInfo>()
-
-
-
-
-
-
 
 
 
@@ -117,7 +110,7 @@ object CategoryStorage {
 
 
 
-    fun getWorlds(
+    fun getWorldPaths(
         context: Context,
         prefix: String = ""
     ): Array<String> {
@@ -164,65 +157,66 @@ object CategoryStorage {
     }
 
 
-    fun getWorldInfos(context: Context): List<WorldInfo> {
+    fun getAllWorldInfos(context: Context): List<WorldInfo> {
+        if(worldInfoCache.isEmpty()) {
+            loadAllWorldInfo(context)
+        }
+        return worldInfoCache.values.toList()
+    }
+
+    fun getWorldInfo(path: String): WorldInfo? {
+        worldInfoCache[path]?.let { return it }
+        return null
+    }
+
+    fun loadAllKeys(context: Context) {
+        val jsonString = context.assets.open(categories_path)
+            .bufferedReader()
+            .use { it.readText() }
+
+        val map: Map<String, List<String>> =
+            Json.decodeFromString(jsonString)
+
+        val result: Map<String, Array<String>> =
+            map.mapValues { it.value.toTypedArray() }
+
+        getKeys(context)
+        getKeys(context, "Kanji")
+        getKeys(context, "Grammar")
+        getKeys(context, "Kana")
+        getKeys(context, "Vocab")
+        loadAllQuizzKeys(context)
+
+
+
+        result.forEach { (key, value) ->
+            categoryByPathCache[key] = value
+        }
+    }
+
+
+
+    fun loadAllWorldInfo(context: Context) {
         val jsonString = context.assets.open(worldInfo_path)
             .bufferedReader()
             .use { it.readText() }
 
         val map: Map<String, WorldInfo> = Json.decodeFromString(jsonString)
 
-        return map.values.toList()
-    }
-
-    fun getWorldInfo(path: String): WorldInfo? {
-
-        if(path in worldInfoCache) {
-            return worldInfoCache[path]
-        } else {
-            return null
+        map.forEach { key, worldInfo ->
+            worldInfoCache[key] = worldInfo
         }
     }
-
-
-
 
     fun loadAll(context: Context) {
         if(categoryByPathCache.isEmpty()) {
-            val jsonString = context.assets.open(categories_path)
-                .bufferedReader()
-                .use { it.readText() }
-
-            val map: Map<String, List<String>> =
-                Json.decodeFromString(jsonString)
-
-            val result: Map<String, Array<String>> =
-                map.mapValues { it.value.toTypedArray() }
-
-            getKeys(context)
-            getKeys(context, "Kanji")
-            getKeys(context, "Grammar")
-            getKeys(context, "Kana")
-            getKeys(context, "Vocab")
-            loadAllQuizzKeys(context)
-
-
-
-            result.forEach { (key, value) ->
-                categoryByPathCache[key] = value
-            }
+            loadAllKeys(context)
         }
         if(worldInfoCache.isEmpty()) {
-            val jsonString = context.assets.open(worldInfo_path)
-                .bufferedReader()
-                .use { it.readText() }
-
-            val map: Map<String, WorldInfo> = Json.decodeFromString(jsonString)
-
-            map.forEach { key, worldInfo ->
-                worldInfoCache[key] = worldInfo
-            }
+            loadAllWorldInfo(context)
         }
     }
+
 
     private val cache_file_path = "categories_cache.json"
 

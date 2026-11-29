@@ -55,7 +55,7 @@ fun QuizzWorldListScreen(
     navController: NavController,
 ) {
     var worldPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
-    var worldFirsts by remember { mutableStateOf<List<WorldInfo>>(emptyList()) }
+    var worldInfos by remember { mutableStateOf<List<WorldInfo>>(emptyList()) }
     var worldProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
 
     val context = LocalContext.current
@@ -157,8 +157,8 @@ fun QuizzWorldListScreen(
     }
 
     LaunchedEffect(Unit) {
-        worldPaths = CategoryStorage.getWorlds(context, "Quizz")
-        worldFirsts = CategoryStorage.getWorldInfos(context)
+        worldPaths = CategoryStorage.getWorldPaths(context, "Quizz")
+        worldInfos = CategoryStorage.getAllWorldInfos(context)
         worldProgress = worldPaths.associateWith { path ->
             ProgressStorage.getProgressByPrefix("$path/")
         }
@@ -204,7 +204,7 @@ fun QuizzWorldListScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                itemsIndexed(worldFirsts) { index, world ->
+                itemsIndexed(worldInfos) { index, world ->
                     val worldPath = worldPaths[index]
                     val progress = worldProgress[worldPath]
                     WorldCard(
