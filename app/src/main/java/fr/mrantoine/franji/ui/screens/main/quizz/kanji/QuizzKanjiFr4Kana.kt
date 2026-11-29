@@ -28,6 +28,7 @@ import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.KanjiGrid4Fr
+import fr.mrantoine.franji.ui.components.KanjiGrid4Kana
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.components.navigation.ThemedButton
@@ -98,7 +99,7 @@ fun QuizzKanjiFr4Kana(
             ) {
                 FlowerDivider()
                 Spacer(modifier = Modifier.height(8.dp))
-                KanjiGrid4Fr(
+                KanjiGrid4Kana(
                     items = guess_list,
                     selectedIds = selectedIds,
                     kanjiId = kanjiId,

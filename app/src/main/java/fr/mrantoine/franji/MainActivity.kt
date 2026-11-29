@@ -35,6 +35,7 @@ import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabState
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzLevelListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzWorldListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzPlayingScreen
+import fr.mrantoine.franji.ui.screens.main.quizz.QuizzRecapScreen
 import fr.mrantoine.franji.ui.screens.main.settings.SettingsScreen
 
 
@@ -126,6 +127,14 @@ sealed class Screen(val route: String) {
         const val ARG_IMAGE = "worldImage"
         fun route(worldPath: String, worldName: String, worldProgress: Float, worldImage: String) =
             "quizz_level_list/${Uri.encode(worldPath)}/${Uri.encode(worldName)}/$worldProgress/${Uri.encode(worldImage)}"
+    }
+
+    data object QuizzRecap : Screen("quizz_recap/{progress}/{levelPath}/{newScore}") {
+        const val ARG_PROGRESS = "progress"
+        const val ARG_PATH = "levelPath"
+        const val ARG_NEWSCORE = "newScore"
+        fun route(progress: Float, levelPath: String, newScore: Boolean) =
+            "quizz_recap/$progress/${Uri.encode(levelPath)}/$newScore"
     }
 
 
@@ -395,6 +404,33 @@ class MainActivity : ComponentActivity() {
 
                         QuizzLevelListScreen(navController, worldPath, worldName, worldProgress, worldImage)
                     }
+
+
+                    composable(
+                        route = Screen.QuizzRecap.route,
+                        arguments = listOf(
+                            navArgument(Screen.QuizzRecap.ARG_PROGRESS) { type = NavType.FloatType },
+                            navArgument(Screen.QuizzRecap.ARG_PATH) { type = NavType.StringType },
+                            navArgument(Screen.QuizzRecap.ARG_NEWSCORE) { type = NavType.BoolType },
+                        )
+                    ) { backStackEntry ->
+                        val progress = backStackEntry.arguments
+                            ?.getFloat(Screen.QuizzRecap.ARG_PROGRESS) ?: 0f
+
+
+                        val levelPath = backStackEntry.arguments
+                            ?.getString(Screen.QuizzRecap.ARG_PATH)
+                            ?.let { Uri.decode(it) } ?: ""
+
+                        val newScore = backStackEntry.arguments
+                            ?.getBoolean(Screen.QuizzRecap.ARG_NEWSCORE) ?: false
+
+                        QuizzRecapScreen(navController, progress, levelPath, newScore)
+                    }
+
+
+
+
 
                     composable(
                         route = Screen.QuizzPlaying.route,

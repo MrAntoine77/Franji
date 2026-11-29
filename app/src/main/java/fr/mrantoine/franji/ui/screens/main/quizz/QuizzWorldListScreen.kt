@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
@@ -151,11 +152,6 @@ fun QuizzWorldListScreen(
 
     }
 
-
-
-
-
-
     BackHandler {
         // TODO
     }
@@ -164,7 +160,7 @@ fun QuizzWorldListScreen(
         worldPaths = CategoryStorage.getWorlds(context, "Quizz")
         worldFirsts = CategoryStorage.getWorldfirsts(context)
         worldProgress = worldPaths.associateWith { path ->
-            CategoryStorage.getProgress(context, "$path/")
+            ProgressStorage.getProgressByPrefix("$path/")
         }
     }
 

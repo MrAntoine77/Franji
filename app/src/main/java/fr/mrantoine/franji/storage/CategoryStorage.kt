@@ -16,7 +16,6 @@ import java.time.ZoneId
 data class CategoryCache(
     val keys:       Map<String, Array<String>>,
     val categories: Map<String, Array<String>>,
-    val progress:   Map<String, ProgressWorld>
 )
 
 
@@ -27,46 +26,11 @@ data class WorldInfo(
 )
 
 
-
-@Serializable
-data class ProgressWorld(
-    //id, progress
-    var cards: Map<String, Long>
-)
-
-
 object CategoryStorage {
     private val categories_path = "categories.json"
     private val worldInfo_path = "worldInfo.json"
     private val levelfirst_path = "levelfirst.json"
 
-    private val progressCache = mutableMapOf<String, ProgressWorld>()
-
-
-    fun getProgress(
-        context: Context,
-        path: String,
-        fullpath: Boolean = false
-    ): Float {
-        val keys = if(fullpath) getKeysFullpath(
-            context = context,
-            path = path,
-            )
-        else getKeys(
-            context = context,
-            prefix = path,
-        )
-        var total = 0
-        var count = 0
-        keys.forEach { key ->
-            val progress = progressCache[key]
-            if(progress != null) {
-                count += progress.cards.count { it.value != 0L }
-                total += progress.cards.size
-            }
-        }
-        return if(total > 0) count.toFloat() / total.toFloat() else 0f
-    }
 
     private val keysCache = mutableMapOf<String, Array<String>>()
     fun getKeys(
@@ -143,70 +107,6 @@ object CategoryStorage {
 
 
 
-
-
-    fun getKeysFullpath(
-        context: Context,
-        path: String = "",
-    ): Array<String> {
-
-        keysCache[path]?.let { return it }
-
-        val keys = mutableListOf<String>()
-
-        context.assets.open(categories_path).use { input ->
-            JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { reader ->
-
-                reader.beginObject()
-
-                while (reader.hasNext()) {
-                    val name = reader.nextName()
-
-                    if (name == path) {
-                        keys.add(name)
-                    }
-
-                    reader.skipValue()
-                }
-
-                reader.endObject()
-            }
-        }
-
-        val result = keys.toTypedArray()
-
-        if (result.isNotEmpty()) {
-            keysCache[path] = result
-        }
-
-        return result
-    }
-
-
-    fun resetCard(context: Context, path: String, id: String) {
-        val world = progressCache[path]
-        if (world != null) {
-            world.cards = world.cards.toMutableMap().apply {
-                put(id, 0L)
-            }
-        }
-        saveCache(context)
-    }
-
-    fun updateCard(context: Context, path: String, id: String) {
-        val world = progressCache[path]
-        if (world != null) {
-            val epoch = LocalDate.now()
-                .atStartOfDay(ZoneId.systemDefault())
-                .toEpochSecond()
-
-            world.cards = world.cards.toMutableMap().apply {
-                put(id, epoch)
-            }
-        }
-
-        saveCache(context)
-    }
 
     fun getWorlds(
         context: Context,
@@ -301,17 +201,6 @@ object CategoryStorage {
                 categoryByPathCache[key] = value
             }
         }
-        if(progressCache.isEmpty()) {
-            val keys = getKeys(context, "Quizz")
-
-            keys.forEach { key ->
-                val ids = getCategoryByPath(context, key)
-                progressCache[key] = ProgressWorld(
-                    cards = ids.associateWith { 0L }
-                )
-
-            }
-        }
     }
 
     private val cache_file_path = "categories_cache.json"
@@ -331,8 +220,7 @@ object CategoryStorage {
 
         val serializableCache = CategoryCache(
             keys = keysCache.toMap(),
-            categories = categoryByPathCache.toMap(),
-            progress = progressCache.toMap()
+            categories = categoryByPathCache.toMap()
         )
 
         val jsonString = Json.encodeToString(serializableCache)
@@ -352,9 +240,6 @@ object CategoryStorage {
 
             categoryByPathCache.clear()
             categoryByPathCache.putAll(loadedCache.categories)
-
-            progressCache.clear()
-            progressCache.putAll(loadedCache.progress)
         } catch (e: Exception) {
             e.printStackTrace()
         }

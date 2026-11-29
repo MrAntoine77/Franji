@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.ProgressBar
@@ -92,7 +93,7 @@ fun QuizzLevelListScreen(
 
         levelPaths = CategoryStorage.getKeys(context, "$worldPath/")
         levelProgress = levelPaths.associateWith { path ->
-            CategoryStorage.getProgress(context, path, true)
+            ProgressStorage.getProgressFullPath(path)
         }
 
 
@@ -238,7 +239,6 @@ fun QuizzLevelListScreen(
                                     }
                                 }
 
-                                // Complète la dernière ligne pour garder des cases de même taille
                                 repeat(5 - rowItems.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
@@ -249,176 +249,3 @@ fun QuizzLevelListScreen(
         }
     }
 }
-
-
-@Composable
-fun QuizzLevelListScreen_old(
-    navController: NavController,
-    worldPath: String,
-    worldColor: Long
-) {
-    var levelPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
-    var levelFirsts by remember { mutableStateOf<List<WorldInfo>>(emptyList()) }
-    var levelProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
-
-    val context = LocalContext.current
-
-
-    BackHandler {
-        navController.navigate(Screen.QuizzWorldList.route)
-    }
-
-    LaunchedEffect(Unit) {
-
-        levelPaths = CategoryStorage.getKeys(context, "$worldPath/")
-
-        levelFirsts = CategoryStorage.getLevelFirsts(context, worldPath)
-
-        levelProgress = levelPaths.associateWith { path ->
-            CategoryStorage.getProgress(context, path, true)
-        }
-
-
-    }
-    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-
-        topBar = {
-            Column(
-                modifier = Modifier
-                    .background(MaterialTheme.colorScheme.background)
-                    .statusBarsPadding())
-            {
-                TopBar(
-                    title = worldPath.split("/").getOrNull(1)?.replace("_", " ") ?: "",
-                    showBack = true,
-                    onBackClick =  { backDispatcher?.onBackPressed() },
-                    navController = navController
-                )
-            }
-        },
-        bottomBar = {
-            BottomBar(
-                selectedIndex = 1,
-                navController = navController
-            )
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(innerPadding)
-        ) {
-            levelPaths.forEachIndexed { index, path ->
-                LevelCard(
-                    navController = navController,
-                    path = path,
-                    worldColor = worldColor,
-                    levelProgress = levelProgress,
-                    levelFirsts = levelFirsts,
-                    index = index
-                )
-            }
-        }
-    }
-}
-
-
-@Composable
-fun LevelCard(
-    navController: NavController,
-    path: String,
-    worldColor: Long,
-    levelProgress: Map<String, Float>,
-    levelFirsts: List<WorldInfo>,
-    index: Int
-) {
-    val accent = Color(worldColor)
-    val accentDark = lerp(accent, Color.Black, 0.25f)
-    val first = levelFirsts[index]
-    val progress = levelProgress[path] ?: 0f
-    val title = path.split("/")[2].replace("_", " ")
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 12.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable { navController.navigate(Screen.QuizzPlaying.route(path)) }
-            .background(Brush.horizontalGradient(listOf(accent, accentDark)))
-            .padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Progression circulaire
-        Box(
-            modifier = Modifier.size(60.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            CircularProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxSize(),
-                color = Color.White,
-                trackColor = Color.White.copy(alpha = 0.25f),
-                strokeWidth = 5.dp,
-                strokeCap = StrokeCap.Round
-            )
-            Text(
-                text = "${(progress * 100).toInt()}%",
-                color = Color.White,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        Spacer(Modifier.width(16.dp))
-
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                text = title,
-                color = Color.White,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-            /*Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                first.kanji?.let {
-                    StatChip(it, "Kanji", first.kanji_count, Modifier.weight(1f))
-                }
-                first.vocab?.let {
-                    StatChip(it.shorten(), "Vocab", first.vocab_count, Modifier.weight(1f))
-                }
-                first.grammar?.let {
-                    StatChip(it.shorten(), "Gram.", first.grammar_count, Modifier.weight(1f))
-                }
-            }*/
-        }
-    }
-}
-
-@Composable
-private fun StatChip(
-    symbol: String,
-    label: String,
-    count: Any?,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color.White.copy(alpha = 0.18f))
-            .padding(vertical = 6.dp, horizontal = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = symbol, color = Color.White, fontSize = 18.sp, maxLines = 1)
-        Text(text = label, color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp)
-        Text(
-            text = "0/$count",
-            color = Color.White,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold
-        )
-    }
-}
-
-private fun String.shorten() = if (length > 5) take(4) + "…" else this

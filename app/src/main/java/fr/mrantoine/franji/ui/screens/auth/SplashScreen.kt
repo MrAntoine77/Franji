@@ -56,6 +56,7 @@ fun SplashScreen(
                 GrammarStorage.clearCache(context)
                 MainPageStorage.clearCache(context)
                 ConversationStorage.clearCache(context)
+                ProgressStorage.clearCache(context)
             }
             CategoryStorage.loadCache(context)
             KanjiStorage.loadCache(context)
@@ -65,6 +66,7 @@ fun SplashScreen(
             GrammarStorage.loadCache(context)
             MainPageStorage.loadCache(context)
             ConversationStorage.loadCache(context)
+            ProgressStorage.loadCache(context)
 
             CategoryStorage.loadAll(context)
             KanjiStorage.loadAll(context)
@@ -74,6 +76,7 @@ fun SplashScreen(
             GrammarStorage.loadAll(context)
             MainPageStorage.loadAll(context)
             ConversationStorage.loadAll(context)
+            ProgressStorage.loadAll(context)
 
             CategoryStorage.saveCache(context)
             KanjiStorage.saveCache(context)
@@ -83,6 +86,7 @@ fun SplashScreen(
             GrammarStorage.saveCache(context)
             MainPageStorage.saveCache(context)
             ConversationStorage.saveCache(context)
+            ProgressStorage.saveCache(context)
 
             TtsStorage.init(context)
         }
