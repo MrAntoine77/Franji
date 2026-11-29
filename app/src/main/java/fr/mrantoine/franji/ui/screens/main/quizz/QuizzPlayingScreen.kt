@@ -87,7 +87,7 @@ fun buildQuizz(
     val result = mutableListOf<QuizzElement>()
 
     listId.forEach { id ->
-        if (id.startsWith("kanji")) {
+        /*if (id.startsWith("kanji")) {
             result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr9Jp))
             result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Fr))
             result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr4Kana))
@@ -104,10 +104,10 @@ fun buildQuizz(
                 result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Fr4Kana))
                 result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Jp4Kana))
             }
-        }
+        }*/
         if (id.startsWith("grammar")) {
             result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Fr3Jp))
-            result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Jp4Fr))
+            //result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Jp4Fr))
         }
     }
     return result.shuffled()

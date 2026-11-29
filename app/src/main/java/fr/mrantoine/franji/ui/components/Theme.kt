@@ -223,28 +223,35 @@ fun ThemeButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     secondary: Boolean = false,
-    fontSize: TextUnit = 24.sp
+    fontSize: TextUnit = 24.sp,
+    enabled: Boolean = true
 ) {
     val shape = RoundedCornerShape(100.dp)
+
+
+    val borderColor = if(!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+    val bgColor = if(!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.background
+    val textColor = if(!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary, shape)
-            .padding(3.dp)
-            .background(if (secondary) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.background, shape)
+            .background(borderColor, shape)
+            .padding(4.dp)
+            .background(bgColor, shape)
             .clip(shape)
             .clickable(
+                enabled = enabled,
                 role = Role.Button,
                 onClick = onClick
             )
-            .padding(PaddingValues(horizontal = 16.dp, vertical = 16.dp)),
+            .padding(12.dp),
         contentAlignment = Alignment.Center
     ) {
         HighlightedText(
             text = text,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onBackground,
+            color = textColor,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
             lineHeight = fontSize * 1.4f

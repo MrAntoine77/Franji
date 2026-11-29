@@ -7,13 +7,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -33,7 +30,7 @@ import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.theme.Dimens
 
@@ -239,7 +236,8 @@ fun CardsRecapScreen(
                 contentAlignment = Alignment.Center
             ) {
                 cardsList.shuffle()
-                ThemedButton(
+                ThemeButton(
+                    secondary = true,
                     onClick = { navController.navigate(Screen.CardsPlaying.route(cardsList, title, mode)) },
                     text = "Commencer la révision (~${formatDuration(total_cards * seconds_per_cards)})"
                 )

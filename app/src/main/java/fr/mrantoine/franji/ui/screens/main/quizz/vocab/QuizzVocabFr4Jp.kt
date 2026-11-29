@@ -26,10 +26,9 @@ import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.VocabGrid4Jp
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun QuizzVocabFr4Jp(
@@ -79,7 +78,8 @@ fun QuizzVocabFr4Jp(
                 onClick = { TtsStorage.speak(vocab.lecture) },
             )
             Spacer(modifier = Modifier.weight(1f))
-            ThemedButton(
+            ThemeButton(
+                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()

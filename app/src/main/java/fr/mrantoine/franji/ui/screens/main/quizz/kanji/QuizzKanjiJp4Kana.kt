@@ -24,11 +24,10 @@ import fr.mrantoine.franji.storage.LottieStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
-import fr.mrantoine.franji.ui.components.KanjiGrid4Fr
 import fr.mrantoine.franji.ui.components.KanjiGrid4Kana
 import fr.mrantoine.franji.ui.components.Lottie
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 
 @Composable
 fun QuizzKanjiJp4Kana(
@@ -55,6 +54,7 @@ fun QuizzKanjiJp4Kana(
     Column(
         modifier = Modifier
             .padding(horizontal = 16.dp)
+            .padding(bottom = 16.dp)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -72,7 +72,8 @@ fun QuizzKanjiJp4Kana(
                 onClick = { TtsStorage.speak(kanji.main_lecture.kana) },
             )
             Spacer(modifier = Modifier.weight(1f))
-            ThemedButton(
+            ThemeButton(
+                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()

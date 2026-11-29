@@ -38,7 +38,7 @@ import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
 import fr.mrantoine.franji.ui.components.PickButton
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.theme.Dimens
 import java.util.UUID
 
@@ -143,8 +143,9 @@ fun selectableCardFlow(
         }
         Spacer(modifier = Modifier.height(24.dp))
         val enabled = (selected.all { it.id != null })
-        ThemedButton(
+        ThemeButton(
             text = "Valider",
+            enabled = enabled,
             onClick = {
                 val labels = selected.map { it.label }
                 for (i in selected.indices) {
@@ -155,9 +156,9 @@ fun selectableCardFlow(
                         onReveal(true)
                     }
                 }
-            },
-            enabled = enabled
+            }
         )
+
         Spacer(modifier = Modifier.height(24.dp))
     }
 }
@@ -281,7 +282,8 @@ fun QuizzGrammarFr3Jp(
                         fontSize = 20.sp
                     )
                     Spacer(modifier = Modifier.weight(1f))
-                    ThemedButton(
+                    ThemeButton(
+                        secondary = true,
                         text = "Suivant",
                         onClick = {
                             onNext()

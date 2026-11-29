@@ -28,9 +28,8 @@ import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.GrammarGrid4Fr
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun QuizzGrammarJp4Fr(
@@ -106,7 +105,8 @@ fun QuizzGrammarJp4Fr(
                 fontSize = 20.sp
             )
             Spacer(modifier = Modifier.weight(1f))
-            ThemedButton(
+            ThemeButton(
+                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()

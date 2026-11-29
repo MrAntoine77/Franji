@@ -125,7 +125,7 @@ fun SplashScreen(
                     modifier = Modifier
                         .aspectRatio(1f)
                         .clip(CircleShape)
-                        .background(Color.White),
+                        .background(MaterialTheme.colorScheme.background),
                     contentAlignment = Alignment.Center
                 ) {
 
@@ -150,14 +150,14 @@ fun SplashScreen(
 
             Text(
                 text = "Mura Studio",
-                color = Color.White,
+                color = MaterialTheme.colorScheme.background,
                 fontSize = 48.sp
             )
         }
 
         if (showLoader) {
             CircularProgressIndicator(
-                color = Color.White,
+                color = MaterialTheme.colorScheme.background,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 80.dp)

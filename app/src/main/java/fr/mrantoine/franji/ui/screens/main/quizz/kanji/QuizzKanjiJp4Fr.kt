@@ -28,8 +28,8 @@ import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.KanjiGrid4Fr
 import fr.mrantoine.franji.ui.components.Lottie
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 
 @Composable
 fun QuizzKanjiJp4Fr(
@@ -56,6 +56,7 @@ fun QuizzKanjiJp4Fr(
     Column(
         modifier = Modifier
             .padding(horizontal = 16.dp)
+            .padding(bottom = 16.dp)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -79,7 +80,8 @@ fun QuizzKanjiJp4Fr(
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.weight(1f))
-            ThemedButton(
+            ThemeButton(
+                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()

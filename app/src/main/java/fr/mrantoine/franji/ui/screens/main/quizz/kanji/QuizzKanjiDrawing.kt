@@ -27,8 +27,8 @@ import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.DrawArea
 import fr.mrantoine.franji.ui.components.Lottie
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.components.navigation.ThemedButton
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
@@ -80,7 +80,8 @@ fun QuizzKanjiDrawing(
                 onClick = { TtsStorage.speak(kanji.main_lecture.kana) }
             )
             Spacer(modifier = Modifier.weight(1f))
-            ThemedButton(
+            ThemeButton(
+                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()
