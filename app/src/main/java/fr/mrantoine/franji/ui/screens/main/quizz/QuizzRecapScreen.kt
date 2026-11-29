@@ -2,6 +2,7 @@ package fr.mrantoine.franji.ui.screens.main.quizz
 
 
 import android.graphics.BitmapFactory
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -56,6 +57,7 @@ import fr.mrantoine.franji.ui.screens.main.cards.types.kanji.CardKanjiThemeScree
 import fr.mrantoine.franji.ui.screens.main.cards.types.kanji.CardKanjiVersionScreen
 import fr.mrantoine.franji.ui.screens.main.cards.types.vocab.CardVocabThemeScreen
 import fr.mrantoine.franji.ui.screens.main.cards.types.vocab.CardVocabVersionScreen
+import fr.mrantoine.franji.ui.screens.main.home.kana.KanaState
 import fr.mrantoine.franji.ui.theme.Dimens
 
 
@@ -66,6 +68,13 @@ fun QuizzRecapScreen(
     levelPath: String,
     newScore: Boolean
 ) {
+
+    BackHandler {
+        navController.navigate(Screen.QuizzLevelList.route(
+            worldPath = levelPath.substringBeforeLast('/'),
+        ))
+    }
+
     val context = LocalContext.current
     val flowerBitmap = remember {
         context.assets.open("conversation_flower.png").use {
