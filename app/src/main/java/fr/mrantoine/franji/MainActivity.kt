@@ -119,10 +119,13 @@ sealed class Screen(val route: String) {
 
     data object QuizzWorldList : Screen("quizz_world_list")
 
-    data object QuizzLevelList : Screen("quizz_level_list/{worldPath}/{color}") {
-        const val ARG_WORLD = "worldPath"
-        const val ARG_COLOR = "color"
-        fun route(worldPath: String, color: Long) = "quizz_level_list/${Uri.encode(worldPath)}/${color}"
+    data object QuizzLevelList : Screen("quizz_level_list/{worldPath}/{worldName}/{worldProgress}/{worldImage}") {
+        const val ARG_PATH = "worldPath"
+        const val ARG_WORLD = "worldName"
+        const val ARG_PROGRESS = "worldProgress"
+        const val ARG_IMAGE = "worldImage"
+        fun route(worldPath: String, worldName: String, worldProgress: Float, worldImage: String) =
+            "quizz_level_list/${Uri.encode(worldPath)}/${Uri.encode(worldName)}/$worldProgress/${Uri.encode(worldImage)}"
     }
 
 
@@ -367,20 +370,30 @@ class MainActivity : ComponentActivity() {
                     composable(
                         route = Screen.QuizzLevelList.route,
                         arguments = listOf(
+                            navArgument(Screen.QuizzLevelList.ARG_PATH) { type = NavType.StringType },
                             navArgument(Screen.QuizzLevelList.ARG_WORLD) { type = NavType.StringType },
-                            navArgument(Screen.QuizzLevelList.ARG_COLOR) { type = NavType.LongType }
+                            navArgument(Screen.QuizzLevelList.ARG_PROGRESS) { type = NavType.FloatType },
+                            navArgument(Screen.QuizzLevelList.ARG_IMAGE) { type = NavType.StringType }
                         )
                     ) { backStackEntry ->
 
-
                         val worldPath = backStackEntry.arguments
+                            ?.getString(Screen.QuizzLevelList.ARG_PATH)
+                            ?.let { Uri.decode(it) } ?: ""
+
+
+                        val worldName = backStackEntry.arguments
                             ?.getString(Screen.QuizzLevelList.ARG_WORLD)
                             ?.let { Uri.decode(it) } ?: ""
 
-                        val worldColor = backStackEntry.arguments
-                            ?.getLong(Screen.QuizzLevelList.ARG_COLOR) ?: 0L
+                        val worldProgress = backStackEntry.arguments
+                            ?.getFloat(Screen.QuizzLevelList.ARG_PROGRESS) ?: 0f
 
-                        QuizzLevelListScreen(navController, worldPath, worldColor)
+                        val worldImage = backStackEntry.arguments
+                            ?.getString(Screen.QuizzLevelList.ARG_IMAGE)
+                            ?.let { Uri.decode(it) } ?: ""
+
+                        QuizzLevelListScreen(navController, worldPath, worldName, worldProgress, worldImage)
                     }
 
                     composable(

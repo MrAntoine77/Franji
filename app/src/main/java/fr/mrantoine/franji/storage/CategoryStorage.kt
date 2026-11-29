@@ -1,9 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
-import android.icu.text.CaseMap
 import android.util.JsonReader
-import androidx.compose.runtime.key
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -23,14 +21,9 @@ data class CategoryCache(
 
 
 @Serializable
-data class FirstElement(
+data class WorldInfo(
     val title: String,
-    val kanji: String? = null,
-    val vocab: String? = null,
-    val grammar: String? = null,
-    val kanji_count: Int,
-    val vocab_count: Int,
-    val grammar_count: Int
+    val thumbnail: String = "quizz/w1_thumbnail.png",
 )
 
 
@@ -44,7 +37,7 @@ data class ProgressWorld(
 
 object CategoryStorage {
     private val categories_path = "categories.json"
-    private val worldfirst_path = "worldfirst.json"
+    private val worldInfo_path = "worldInfo.json"
     private val levelfirst_path = "levelfirst.json"
 
     private val progressCache = mutableMapOf<String, ProgressWorld>()
@@ -262,22 +255,22 @@ object CategoryStorage {
     }
 
 
-    fun getWorldfirsts(context: Context): List<FirstElement> {
-        val jsonString = context.assets.open(worldfirst_path)
+    fun getWorldfirsts(context: Context): List<WorldInfo> {
+        val jsonString = context.assets.open(worldInfo_path)
             .bufferedReader()
             .use { it.readText() }
 
-        val map: Map<String, FirstElement> = Json.decodeFromString(jsonString)
+        val map: Map<String, WorldInfo> = Json.decodeFromString(jsonString)
 
         return map.values.toList()
     }
 
-    fun getLevelFirsts(context: Context, world: String): List<FirstElement> {
+    fun getLevelFirsts(context: Context, world: String): List<WorldInfo> {
         val jsonString = context.assets.open(levelfirst_path)
             .bufferedReader()
             .use { it.readText() }
 
-        val map: Map<String, FirstElement> = Json.decodeFromString(jsonString)
+        val map: Map<String, WorldInfo> = Json.decodeFromString(jsonString)
 
         return map.values.filter { it.title.startsWith("$world/") }
     }

@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -120,16 +121,39 @@ fun SpeechBubble(
 @Composable
 fun FlowerDivider(
     modifier: Modifier = Modifier,
+    text: String? = null,
     flowerSize: Dp = 16.dp,
     lineThickness: Dp = 2.dp,
-    lineColor: Color = MaterialTheme.colorScheme.secondary,
-    spacing: Dp = 8.dp
+    color: Color = MaterialTheme.colorScheme.secondary,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
+    spacing: Dp = 8.dp,
 ) {
     val context = LocalContext.current
+
     val flowerBitmap = remember {
-        context.assets.open("conversations/conversation_flower.png").use {
+        context.assets.open("conversation_flower.png").use {
             BitmapFactory.decodeStream(it).asImageBitmap()
         }
+    }
+
+    @Composable
+    fun Flower() {
+        Image(
+            bitmap = flowerBitmap,
+            contentDescription = if (text == null) "Flower divider" else null,
+            modifier = Modifier.size(flowerSize),
+            contentScale = ContentScale.Fit,
+            colorFilter = ColorFilter.tint(color)
+        )
+    }
+
+    @Composable
+    fun Line(modifier: Modifier) {
+        Box(
+            modifier = modifier
+                .height(lineThickness)
+                .background(color, CircleShape)
+        )
     }
 
     Row(
@@ -137,27 +161,22 @@ fun FlowerDivider(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing)
     ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(lineThickness)
-                .background(lineColor, CircleShape)
-        )
+        Line(Modifier.weight(1f))
 
-        Image(
-            bitmap = flowerBitmap,
-            contentDescription = "Flower divider",
-            modifier = Modifier.size(flowerSize),
-            contentScale = ContentScale.Fit,
-            colorFilter = ColorFilter.tint(lineColor)
-        )
+        Flower()
 
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(lineThickness)
-                .background(lineColor, CircleShape)
-        )
+        if (text != null) {
+            Text(
+                text = text,
+                color = textColor,
+                maxLines = 1,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Flower()
+        }
+
+        Line(Modifier.weight(1f))
     }
 }
 

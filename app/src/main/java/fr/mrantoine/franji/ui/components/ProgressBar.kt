@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -18,7 +19,9 @@ fun ProgressBar(
     progress: Float,
     modifier: Modifier = Modifier,
     height: Dp = 8.dp,
-    cornerRadius: Dp = 999.dp
+    cornerRadius: Dp = 999.dp,
+    color: Color = MaterialTheme.colorScheme.secondary,
+    bgColor: Color = MaterialTheme.colorScheme.secondary.copy(alpha=.4f)
 ) {
     val clampedProgress = progress.coerceIn(0f, 1f)
 
@@ -27,13 +30,13 @@ fun ProgressBar(
             .fillMaxWidth()
             .height(height)
             .clip(RoundedCornerShape(cornerRadius))
-            .background(Color(0x55FFFFFF))
+            .background(bgColor)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxHeight()
                 .fillMaxWidth(clampedProgress)
-                .background(Color.White)
+                .background(color)
         )
     }
 }
