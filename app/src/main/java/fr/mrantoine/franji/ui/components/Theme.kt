@@ -218,6 +218,44 @@ fun ChoiceButton(
 
 
 @Composable
+fun ThemeButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    secondary: Boolean = false,
+    fontSize: TextUnit = 24.sp
+) {
+    val shape = RoundedCornerShape(100.dp)
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary, shape)
+            .padding(3.dp)
+            .background(if (secondary) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.background, shape)
+            .clip(shape)
+            .clickable(
+                role = Role.Button,
+                onClick = onClick
+            )
+            .padding(PaddingValues(horizontal = 16.dp, vertical = 16.dp)),
+        contentAlignment = Alignment.Center
+    ) {
+        HighlightedText(
+            text = text,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onBackground,
+            fontSize = fontSize,
+            textAlign = TextAlign.Center,
+            lineHeight = fontSize * 1.4f
+        )
+    }
+}
+
+
+
+
+@Composable
 fun ChoiceGridButton(
     text: String,
     onClick: () -> Unit,

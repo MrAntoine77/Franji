@@ -19,13 +19,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -38,12 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -64,25 +56,24 @@ import fr.mrantoine.franji.ui.components.navigation.TopBar
 fun QuizzLevelListScreen(
     navController: NavController,
     worldPath: String,
-    worldName: String,
-    worldProgres: Float,
-    worldImage: String
 ) {
+
+
+
+    var worldInfo by remember { mutableStateOf<WorldInfo>(WorldInfo()) }
 
 
 
 
     var levelPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
     var levelProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
+    var worldProgress by remember { mutableStateOf<Float>(0f) }
+
 
     val context = LocalContext.current
 
 
-    val thumbnailBitmap = remember(worldImage) {
-        context.assets.open(worldImage).use {
-            BitmapFactory.decodeStream(it).asImageBitmap()
-        }
-    }
+
 
 
     BackHandler {
@@ -90,7 +81,9 @@ fun QuizzLevelListScreen(
     }
 
     LaunchedEffect(Unit) {
+        worldInfo = CategoryStorage.getWorldInfo(worldPath)?: WorldInfo()
 
+        worldProgress = ProgressStorage.getProgressByPrefix("$worldPath/")
         levelPaths = CategoryStorage.getKeys(context, "$worldPath/")
         levelProgress = levelPaths.associateWith { path ->
             ProgressStorage.getProgressFullPath(path)
@@ -110,7 +103,7 @@ fun QuizzLevelListScreen(
                     .statusBarsPadding())
             {
                 TopBar(
-                    title = worldName,
+                    title = worldInfo.title,
                     showBack = true,
                     onBackClick =  { backDispatcher?.onBackPressed() },
                     navController = navController
@@ -124,128 +117,135 @@ fun QuizzLevelListScreen(
             )
         }
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(innerPadding)
-        ) {
-            Image(
-                bitmap = thumbnailBitmap,
-                contentDescription = "world thumbnail",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Column(modifier = Modifier.padding(16.dp)) {
-                val cardShape = RoundedCornerShape(24.dp)
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(cardShape)
-                        .background(color = MaterialTheme.colorScheme.background)
-                        .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = "${(worldProgres * 100).toInt()} %",
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        ProgressBar(
-                            height = 16.dp,
-                            progress = worldProgres,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+        if(worldInfo.thumbnail != "") {
+            val thumbnailBitmap = remember(worldInfo.thumbnail) {
+                context.assets.open(worldInfo.thumbnail).use {
+                    BitmapFactory.decodeStream(it).asImageBitmap()
                 }
-                Spacer(modifier = Modifier.height(8.dp))
-                FlowerDivider(
-                    text = "Niveaux"
+            }
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(innerPadding)
+            ) {
+                Image(
+                    bitmap = thumbnailBitmap,
+                    contentDescription = "world thumbnail",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Column(modifier = Modifier.padding(16.dp)) {
+                    val cardShape = RoundedCornerShape(24.dp)
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(cardShape)
-                        .background(color = MaterialTheme.colorScheme.background)
-                        .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
-                ) {
-                    Column(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                            .clip(cardShape)
+                            .background(color = MaterialTheme.colorScheme.background)
+                            .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
                     ) {
-                        levelPaths.toList().withIndex().chunked(5).forEach { rowItems ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                rowItems.forEach { (index, path) ->
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .aspectRatio(1f)
-                                            .clip(cardShape)
-                                            .background(color = MaterialTheme.colorScheme.background)
-                                            .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
-                                            .clickable { navController.navigate(Screen.QuizzPlaying.route(path)) },
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        val progress = levelProgress[path]
-                                        val flowerBitmap = remember {
-                                            context.assets.open("conversation_flower.png").use {
-                                                BitmapFactory.decodeStream(it).asImageBitmap()
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "${(worldProgress * 100).toInt()} %",
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            ProgressBar(
+                                height = 16.dp,
+                                progress = worldProgress,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FlowerDivider(
+                        text = "Niveaux"
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(cardShape)
+                            .background(color = MaterialTheme.colorScheme.background)
+                            .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            levelPaths.toList().withIndex().chunked(5).forEach { rowItems ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    rowItems.forEach { (index, path) ->
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .aspectRatio(1f)
+                                                .clip(cardShape)
+                                                .background(color = MaterialTheme.colorScheme.background)
+                                                .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+                                                .clickable { navController.navigate(Screen.QuizzPlaying.route(path)) },
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            val progress = levelProgress[path]
+                                            val flowerBitmap = remember {
+                                                context.assets.open("conversation_flower.png").use {
+                                                    BitmapFactory.decodeStream(it).asImageBitmap()
+                                                }
                                             }
-                                        }
-                                        if(progress != null) {
-                                            val stars = when {
-                                                progress >= 1f -> 3
-                                                progress >= .75f -> 2
-                                                progress >= .50f -> 1
-                                                else -> 0
-                                            }
-                                            Column(
-                                                horizontalAlignment = Alignment.CenterHorizontally
-                                            ) {
-                                                Text(
-                                                    text = "${index + 1}",
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    fontSize = 18.sp
-                                                )
-                                                Row(
-                                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                    verticalAlignment = Alignment.CenterVertically
+                                            if(progress != null) {
+                                                val stars = when {
+                                                    progress >= 1f -> 3
+                                                    progress >= .75f -> 2
+                                                    progress >= .50f -> 1
+                                                    else -> 0
+                                                }
+                                                Column(
+                                                    horizontalAlignment = Alignment.CenterHorizontally
                                                 ) {
-                                                    repeat(3) { i ->
-                                                        Image(
-                                                            bitmap = flowerBitmap,
-                                                            contentDescription = "Flower divider",
-                                                            modifier = Modifier.size(16.dp),
-                                                            contentScale = ContentScale.Fit,
-                                                            colorFilter = ColorFilter.tint(
-                                                                if (i < stars) MaterialTheme.colorScheme.secondary
-                                                                else MaterialTheme.colorScheme.surface
+                                                    Text(
+                                                        text = "${index + 1}",
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        fontSize = 18.sp
+                                                    )
+                                                    Row(
+                                                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                                        verticalAlignment = Alignment.CenterVertically
+                                                    ) {
+                                                        repeat(3) { i ->
+                                                            Image(
+                                                                bitmap = flowerBitmap,
+                                                                contentDescription = "Flower divider",
+                                                                modifier = Modifier.size(16.dp),
+                                                                contentScale = ContentScale.Fit,
+                                                                colorFilter = ColorFilter.tint(
+                                                                    if (i < stars) MaterialTheme.colorScheme.secondary
+                                                                    else MaterialTheme.colorScheme.surface
+                                                                )
                                                             )
-                                                        )
+                                                        }
                                                     }
                                                 }
                                             }
                                         }
                                     }
-                                }
 
-                                repeat(5 - rowItems.size) { Spacer(Modifier.weight(1f)) }
+                                    repeat(5 - rowItems.size) { Spacer(Modifier.weight(1f)) }
+                                }
                             }
                         }
                     }
                 }
-            }
 
+            }
         }
     }
 }

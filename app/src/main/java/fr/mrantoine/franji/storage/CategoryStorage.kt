@@ -9,19 +9,18 @@ import java.io.File
 import kotlin.collections.mutableMapOf
 import org.json.JSONObject
 import java.io.InputStreamReader
-import java.time.LocalDate
-import java.time.ZoneId
 
 @Serializable
 data class CategoryCache(
     val keys:       Map<String, Array<String>>,
     val categories: Map<String, Array<String>>,
+    val worldInfo: Map<String, WorldInfo>
 )
 
 
 @Serializable
 data class WorldInfo(
-    val title: String,
+    val title: String = "",
     val thumbnail: String = "quizz/w1_thumbnail.png",
 )
 
@@ -29,10 +28,20 @@ data class WorldInfo(
 object CategoryStorage {
     private val categories_path = "categories.json"
     private val worldInfo_path = "worldInfo.json"
-    private val levelfirst_path = "levelfirst.json"
 
 
     private val keysCache = mutableMapOf<String, Array<String>>()
+
+    private val worldInfoCache = mutableMapOf<String,WorldInfo>()
+
+
+
+
+
+
+
+
+
     fun getKeys(
         context: Context,
         prefix: String = "",
@@ -155,7 +164,7 @@ object CategoryStorage {
     }
 
 
-    fun getWorldfirsts(context: Context): List<WorldInfo> {
+    fun getWorldInfos(context: Context): List<WorldInfo> {
         val jsonString = context.assets.open(worldInfo_path)
             .bufferedReader()
             .use { it.readText() }
@@ -165,15 +174,16 @@ object CategoryStorage {
         return map.values.toList()
     }
 
-    fun getLevelFirsts(context: Context, world: String): List<WorldInfo> {
-        val jsonString = context.assets.open(levelfirst_path)
-            .bufferedReader()
-            .use { it.readText() }
+    fun getWorldInfo(path: String): WorldInfo? {
 
-        val map: Map<String, WorldInfo> = Json.decodeFromString(jsonString)
-
-        return map.values.filter { it.title.startsWith("$world/") }
+        if(path in worldInfoCache) {
+            return worldInfoCache[path]
+        } else {
+            return null
+        }
     }
+
+
 
 
     fun loadAll(context: Context) {
@@ -201,6 +211,17 @@ object CategoryStorage {
                 categoryByPathCache[key] = value
             }
         }
+        if(worldInfoCache.isEmpty()) {
+            val jsonString = context.assets.open(worldInfo_path)
+                .bufferedReader()
+                .use { it.readText() }
+
+            val map: Map<String, WorldInfo> = Json.decodeFromString(jsonString)
+
+            map.forEach { key, worldInfo ->
+                worldInfoCache[key] = worldInfo
+            }
+        }
     }
 
     private val cache_file_path = "categories_cache.json"
@@ -208,6 +229,7 @@ object CategoryStorage {
     fun clearCache(context: Context) {
         keysCache.clear()
         categoryByPathCache.clear()
+        worldInfoCache.clear()
 
         val cacheFile = File(context.filesDir, cache_file_path)
         if (cacheFile.exists()) {
@@ -220,7 +242,8 @@ object CategoryStorage {
 
         val serializableCache = CategoryCache(
             keys = keysCache.toMap(),
-            categories = categoryByPathCache.toMap()
+            categories = categoryByPathCache.toMap(),
+            worldInfo = worldInfoCache.toMap()
         )
 
         val jsonString = Json.encodeToString(serializableCache)
@@ -240,6 +263,9 @@ object CategoryStorage {
 
             categoryByPathCache.clear()
             categoryByPathCache.putAll(loadedCache.categories)
+
+            worldInfoCache.clear()
+            worldInfoCache.putAll(loadedCache.worldInfo)
         } catch (e: Exception) {
             e.printStackTrace()
         }

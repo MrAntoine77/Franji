@@ -48,7 +48,6 @@ import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
-import kotlin.math.roundToInt
 
 
 @Composable
@@ -101,10 +100,7 @@ fun QuizzWorldListScreen(
                 .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
                 .clickable {
                     navController.navigate(Screen.QuizzLevelList.route(
-                        worldPath = path,
-                        worldName = world.title,
-                        worldProgress = progress?: 0f,
-                        worldImage = world.thumbnail
+                        worldPath = path
                     ))
                 }
         ) {
@@ -114,7 +110,6 @@ fun QuizzWorldListScreen(
                     .fillMaxWidth()
                     .aspectRatio(imageRatio)
                     .clip(imageShape)
-                    //.border(2.dp, Color.White.copy(alpha = 0.7f), imageShape)
                     .padding(4.dp)
             ) {
 
@@ -122,7 +117,12 @@ fun QuizzWorldListScreen(
                     bitmap = thumbnailBitmap,
                     contentDescription = "${world.title} thumbnail",
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().clip(imageShape).border(2.dp, Color.White.copy(alpha = 0.7f), imageShape)
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(imageShape)
+                        .border(3.dp, Color.White.copy(alpha = 0.30f), imageShape)
+                        .border(2.dp, Color.White.copy(alpha = 0.30f), imageShape)
+                        .border(1.dp, Color.White.copy(alpha = 0.30f), imageShape)
                 )
 
                 Text(
@@ -158,7 +158,7 @@ fun QuizzWorldListScreen(
 
     LaunchedEffect(Unit) {
         worldPaths = CategoryStorage.getWorlds(context, "Quizz")
-        worldFirsts = CategoryStorage.getWorldfirsts(context)
+        worldFirsts = CategoryStorage.getWorldInfos(context)
         worldProgress = worldPaths.associateWith { path ->
             ProgressStorage.getProgressByPrefix("$path/")
         }
