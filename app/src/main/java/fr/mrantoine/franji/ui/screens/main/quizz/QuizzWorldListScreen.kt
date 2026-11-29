@@ -88,7 +88,7 @@ fun QuizzWorldListScreen(
         val textShape = RoundedCornerShape(
             topStart = 0.dp,
             topEnd = 0.dp,
-            bottomEnd = 12.dp,
+            bottomEnd = 16.dp,
             bottomStart = 0.dp
         )
 
@@ -113,27 +113,30 @@ fun QuizzWorldListScreen(
                     .padding(4.dp)
             ) {
 
-                Image(
-                    bitmap = thumbnailBitmap,
-                    contentDescription = "${world.title} thumbnail",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(imageShape)
-                        .border(3.dp, Color.White.copy(alpha = 0.30f), imageShape)
-                        .border(2.dp, Color.White.copy(alpha = 0.30f), imageShape)
-                        .border(1.dp, Color.White.copy(alpha = 0.30f), imageShape)
-                )
+                Column() {
+                    Text(
+                        text = world.title,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier
+                            .padding(horizontal = 13.dp)
+                    )
+                    Image(
+                        bitmap = thumbnailBitmap,
+                        contentDescription = "${world.title} thumbnail",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(imageShape)
+                            .border(3.dp, Color.White.copy(alpha = 0.30f), imageShape)
+                            .border(2.dp, Color.White.copy(alpha = 0.30f), imageShape)
+                            .border(1.dp, Color.White.copy(alpha = 0.30f), imageShape)
+                    )
 
-                Text(
-                    text = world.title,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .background(MaterialTheme.colorScheme.background, textShape)
-                        .padding(horizontal = 10.dp)
-                )
+                }
+
+
+
 
 
                 Text(
@@ -191,7 +194,7 @@ fun QuizzWorldListScreen(
     ) { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(innerPadding).padding(8.dp)
+                .padding(innerPadding).padding(16.dp)
         ) {
             FlowerDivider(
                 text = "Mondes"
@@ -199,10 +202,10 @@ fun QuizzWorldListScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Fixed(1),
                 modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 itemsIndexed(worldInfos) { index, world ->
                     val worldPath = worldPaths[index]
