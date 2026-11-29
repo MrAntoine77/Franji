@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -162,7 +163,25 @@ fun SettingsScreen(
                         )
                         Switch(
                             checked = item.checked,
-                            onCheckedChange = null
+                            onCheckedChange = null,
+                            colors = SwitchColors(
+                                checkedThumbColor = MaterialTheme.colorScheme.background,
+                                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                                checkedBorderColor = MaterialTheme.colorScheme.primary,
+                                checkedIconColor = MaterialTheme.colorScheme.primary,
+                                uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
+                                uncheckedTrackColor = MaterialTheme.colorScheme.surface,
+                                uncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
+                                uncheckedIconColor = MaterialTheme.colorScheme.tertiary,
+                                disabledCheckedThumbColor = MaterialTheme.colorScheme.background,
+                                disabledCheckedTrackColor = MaterialTheme.colorScheme.primary,
+                                disabledCheckedBorderColor = MaterialTheme.colorScheme.primary,
+                                disabledCheckedIconColor =  MaterialTheme.colorScheme.primary,
+                                disabledUncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
+                                disabledUncheckedTrackColor = MaterialTheme.colorScheme.surface,
+                                disabledUncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
+                                disabledUncheckedIconColor = MaterialTheme.colorScheme.tertiary
+                            )
                         )
                     }
                 }

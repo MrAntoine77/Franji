@@ -62,7 +62,8 @@ fun CategoryBar(
         "Kanji",
         "Kana",
         "Vocabulaire",
-        "Grammaire"
+        "Grammaire",
+        "Tout"
     )
     Column(modifier = modifier) {
         Row(

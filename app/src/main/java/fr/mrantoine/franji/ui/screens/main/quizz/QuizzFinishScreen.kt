@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -24,14 +22,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -42,27 +35,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
-import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
 import fr.mrantoine.franji.ui.components.ProgressBar
 import fr.mrantoine.franji.ui.components.ThemeButton
-import fr.mrantoine.franji.ui.components.navigation.EaseBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
-import fr.mrantoine.franji.ui.screens.main.cards.types.grammar.CardGrammarThemeScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.grammar.CardGrammarVersionScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.kana.CardKanaThemeScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.kana.CardKanaVersionScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.kanji.CardKanjiThemeScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.kanji.CardKanjiVersionScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.vocab.CardVocabThemeScreen
-import fr.mrantoine.franji.ui.screens.main.cards.types.vocab.CardVocabVersionScreen
-import fr.mrantoine.franji.ui.screens.main.home.kana.KanaState
-import fr.mrantoine.franji.ui.theme.Dimens
 
 
 @Composable
-fun QuizzRecapScreen(
+fun QuizzFinishScreen(
     navController: NavController,
     progress: Float,
     levelPath: String,
