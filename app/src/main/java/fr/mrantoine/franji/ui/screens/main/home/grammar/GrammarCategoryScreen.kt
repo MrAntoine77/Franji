@@ -2,6 +2,7 @@ package fr.mrantoine.franji.ui.screens.main.home.grammar
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,62 +30,69 @@ import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.theme.Dimens
 
+
+
+@Composable
+fun GrammarCategoryItemScreen(
+    grammar: Grammar,
+    onClick: (String) -> Unit
+) {
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    onClick(grammar.id)
+                }
+                .padding(
+                    top = Dimens.s,
+                    bottom = Dimens.s
+                ),
+        ) {
+            Text(
+                text = "${grammar.title} - ${grammar.subtitle}",
+                fontSize = 16.sp,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        HorizontalDivider(
+            color = MaterialTheme.colorScheme.secondary,
+        )
+    }
+}
+
 @Composable
 fun GrammarCategoryScreen(
     modifier: Modifier,
     categoryPath: String,
     onClick: (String) -> Unit,
 ) {
-    var grammar_list_id by remember { mutableStateOf(emptyArray<String>()) }
-    val grammar_list = remember { mutableStateListOf<Grammar>() }
+    val grammarList = remember { mutableStateListOf<Grammar>() }
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        grammar_list_id = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "grammar")
-        grammar_list_id.forEach { grammarId ->
-            grammar_list.add(GrammarStorage.getGrammarById(context, grammarId))
+        val ids = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "grammar")
+        ids.forEach { grammarId ->
+            grammarList.add(GrammarStorage.getGrammarById(context, grammarId))
         }
     }
 
-    Box(
-        modifier = modifier
+    LazyColumn(
+        modifier = Modifier
+            .padding(16.dp)
     ) {
-        LazyColumn(
-            modifier = Modifier
-                .padding(16.dp)
-        ) {
+        item {
+            FlowerDivider(
+                text = categoryPath.lastSegment().spaced(),
+            )
+        }
+        grammarList.forEach { grammar ->
             item {
-                FlowerDivider(
-                    text = categoryPath.lastSegment().spaced(),
+                GrammarCategoryItemScreen(
+                    grammar = grammar,
+                    onClick = onClick
                 )
             }
-
-            grammar_list.forEach { grammar ->
-                item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onClick(grammar.id)
-                            }
-                            .padding(
-                                top = Dimens.s,
-                                bottom = Dimens.s
-                            ),
-                    ) {
-                        Text(
-                            text = "${grammar.title} - ${grammar.subtitle}",
-                            fontSize = 16.sp,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.secondary,
-                        thickness = 1.dp
-                    )
-                }
-            }
-
         }
     }
 }

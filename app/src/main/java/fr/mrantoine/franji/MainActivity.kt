@@ -24,6 +24,8 @@ import fr.mrantoine.franji.ui.screens.main.cards.CardsRecapScreen
 import fr.mrantoine.franji.ui.screens.main.cards.Mode
 import fr.mrantoine.franji.ui.screens.main.conversation.ConversationListScreen
 import fr.mrantoine.franji.ui.screens.main.conversation.ConversationPlayingScreen
+import fr.mrantoine.franji.ui.screens.main.home.All.AllScreen
+import fr.mrantoine.franji.ui.screens.main.home.All.AllState
 import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarScreen
 import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarState
 import fr.mrantoine.franji.ui.screens.main.home.kana.KanaScreen
@@ -93,6 +95,19 @@ sealed class Screen(val route: String) {
             val encodedCategoryPath = Uri.encode(categoryPath)
             val encodedGrammarId = Uri.encode(grammarId)
             return "grammar_list/$encodedState/$encodedCategoryPath/$encodedGrammarId"
+        }
+    }
+
+    data object AllList : Screen("all_list/{state}/{categoryPath}/{itemId}") {
+        const val ARG_STATE = "state"
+        const val ARG_CATEGORY_PATH = "categoryPath"
+        const val ARG_ITEM_ID = "itemId"
+
+        fun route(state: AllState, categoryPath: String, itemId: String): String {
+            val encodedState = Uri.encode(state.toString())
+            val encodedCategoryPath = Uri.encode(categoryPath)
+            val encodedItemId = Uri.encode(itemId)
+            return "all_list/$encodedState/$encodedCategoryPath/$encodedItemId"
         }
     }
 
@@ -312,6 +327,39 @@ class MainActivity : ComponentActivity() {
                             categoryPath = categoryPath,
                             state = state,
                             grammarId = grammarId
+                        )
+                    }
+
+                    composable(
+                        route = Screen.AllList.route,
+                        arguments = listOf(
+                            navArgument(Screen.AllList.ARG_CATEGORY_PATH) { type = NavType.StringType },
+                            navArgument(Screen.AllList.ARG_ITEM_ID) { type = NavType.StringType },
+                            navArgument(Screen.AllList.ARG_STATE) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
+
+                        val categoryPath = backStackEntry.arguments
+                            ?.getString(Screen.AllList.ARG_CATEGORY_PATH)
+                            ?.let { Uri.decode(it) }
+                            ?: ""
+
+                        val itemId = backStackEntry.arguments
+                            ?.getString(Screen.AllList.ARG_ITEM_ID)
+                            ?.let { Uri.decode(it) }
+                            ?: ""
+
+                        val state: AllState = backStackEntry.arguments
+                            ?.getString(Screen.AllList.ARG_STATE)
+                            ?.let { Uri.decode(it) }
+                            ?.let { AllState.valueOf(it) }
+                            ?: AllState.CategoryLsit
+
+                        AllScreen(
+                            navController = navController,
+                            categoryPath = categoryPath,
+                            state = state,
+                            itemId = itemId
                         )
                     }
 

@@ -30,20 +30,53 @@ import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
+fun VocabCategoryItemScreen (
+    vocab: Vocab,
+    onClick: (String) -> Unit
+) {
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    onClick(vocab.id)
+                }
+                .padding(vertical = Dimens.s)
+        ) {
+            Text(
+                text = vocab.jp,
+                fontSize = 20.sp,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = vocab.fr,
+                fontSize = 20.sp,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.End
+            )
+        }
+
+        HorizontalDivider(
+            color = MaterialTheme.colorScheme.secondary
+        )
+    }
+}
+
+
+
+@Composable
 fun VocabCategoryScreen(
     modifier: Modifier,
     categoryPath: String,
     onClick: (String) -> Unit,
 ) {
 
-    var vocabListId by remember { mutableStateOf(emptyArray<String>()) }
     val vocabList = remember { mutableStateListOf<Vocab>() }
     val context = LocalContext.current
 
     LaunchedEffect(categoryPath) {
-        vocabListId = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "vocab")
-        vocabList.clear()
-        vocabListId.forEach { vocabId ->
+        val ids = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "vocab")
+        ids.forEach { vocabId ->
             vocabList.add(VocabStorage.getVocabById(context, vocabId))
         }
     }
@@ -52,44 +85,18 @@ fun VocabCategoryScreen(
         modifier = modifier
             .padding(16.dp)
     ) {
-
         item {
             FlowerDivider(
                 text = categoryPath.lastSegment().spaced(),
             )
         }
-
         vocabList.forEach { vocab ->
             item {
-                Column {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onClick(vocab.id)
-                            }
-                            .padding(vertical = Dimens.s)
-                    ) {
-                        Text(
-                            text = vocab.jp,
-                            fontSize = 20.sp,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text(
-                            text = vocab.fr,
-                            fontSize = 20.sp,
-                            modifier = Modifier.weight(1f),
-                            textAlign = TextAlign.End
-                        )
-                    }
-
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.onBackground,
-                        thickness = 1.dp
-                    )
-                }
+                VocabCategoryItemScreen(
+                    vocab = vocab,
+                    onClick = onClick
+                )
             }
         }
     }
-
 }

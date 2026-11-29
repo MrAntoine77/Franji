@@ -32,6 +32,31 @@ import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.theme.Dimens
 
+
+@Composable
+fun KanjiCategoryContentScreen(
+    kanji: Kanji,
+    onClick: (String) -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .aspectRatio(1f)
+            .padding(Dimens.s)
+            .clickable {
+                onClick(kanji.id)
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = kanji.kanji,
+            fontSize = 32.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+    }
+}
+
+
+
 @Composable
 fun KanjiCategoryScreen(
     modifier: Modifier,
@@ -48,6 +73,7 @@ fun KanjiCategoryScreen(
             KanjiStorage.getKanjiById(context, id)
         }
     }
+
 
     Box(
         modifier = modifier
@@ -68,22 +94,10 @@ fun KanjiCategoryScreen(
             }
 
             items(kanjiList, key = { it.id }) { kanji ->
-
-                Box(
-                    modifier = Modifier
-                        .aspectRatio(1f)
-                        .padding(Dimens.s)
-                        .clickable {
-                            onClick(kanji.id)
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = kanji.kanji,
-                        fontSize = 32.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
+                KanjiCategoryContentScreen(
+                    kanji = kanji,
+                    onClick = onClick
+                )
             }
 
         }

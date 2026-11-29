@@ -52,24 +52,15 @@ import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.spaced
 
 
-/**
- * Empêche le scroll de se propager au parent quand cet élément
- * atteint le début ou la fin de sa liste (drag ET fling).
- *
- * À placer AVANT verticalScroll dans la chaîne de modifiers.
- */
+
 fun Modifier.blockParentScroll(): Modifier = composed {
     val connection = remember {
         object : NestedScrollConnection {
-            // Après que l'enfant a scrollé : on consomme le reste du drag
-            // (supprime cet override si tu veux laisser le drag lent passer au parent)
             override fun onPostScroll(
                 consumed: Offset,
                 available: Offset,
                 source: NestedScrollSource
             ): Offset = available
-
-            // Après le fling de l'enfant : on consomme la vélocité restante
             override suspend fun onPostFling(
                 consumed: Velocity,
                 available: Velocity
@@ -151,7 +142,7 @@ fun DropdownList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 190.dp)
-                        .blockParentScroll()          // <-- empêche le scroll de passer au parent
+                        .blockParentScroll()
                         .verticalScroll(rememberScrollState())
                         .padding(bottom = 8.dp)
                 ) {

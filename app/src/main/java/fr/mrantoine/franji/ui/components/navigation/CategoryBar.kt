@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
+import fr.mrantoine.franji.ui.screens.main.home.All.AllState
 import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarState
 import fr.mrantoine.franji.ui.screens.main.home.kana.KanaState
 import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiState
@@ -80,6 +81,7 @@ fun CategoryBar(
                             1 -> navController.navigate(Screen.KanaList.route(KanaState.CategoryLsit, "", ""))
                             2 -> navController.navigate(Screen.VocabList.route(VocabState.CategoryLsit, "", ""))
                             3 -> navController.navigate(Screen.GrammarList.route(GrammarState.CategoryLsit, "", ""))
+                            4 -> navController.navigate(Screen.AllList.route(AllState.CategoryLsit, "", ""))
                             else -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
                         }
                     },
