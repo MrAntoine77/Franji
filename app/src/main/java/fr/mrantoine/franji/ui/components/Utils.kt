@@ -10,7 +10,7 @@ fun String.formatKana(lowercase: Boolean = false): String =
     if(SettingsStorage.isRomaji()) Wanakana.toRomaji(this, upcaseKatakana = !lowercase) else this
 
 fun String.lastSegment(): String =
-    substringAfterLast('/').replace('_', ' ')
+    substringAfterLast('/')
 
 
 fun String.dropLastSegments(n: Int = 1): String =

@@ -48,7 +48,7 @@ fun FranjiTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = QuestTypography,
         content = content
     )
 }

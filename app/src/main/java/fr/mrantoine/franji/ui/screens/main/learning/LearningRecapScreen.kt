@@ -33,7 +33,10 @@ import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.formatDuration
+import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.navigation.TopBar
+import fr.mrantoine.franji.ui.components.spaced
+import fr.mrantoine.franji.ui.screens.main.quizz.QuizCategoryStats
 import fr.mrantoine.franji.ui.theme.Dimens
 
 
@@ -55,7 +58,7 @@ fun LearningRecapScreen(
     }
 
 
-    val title = cardsPath.replace("/", " ")
+    val title = cardsPath.lastSegment().spaced()
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
 
     BackHandler() {
@@ -84,9 +87,9 @@ fun LearningRecapScreen(
         )
         {
             Text(
-                text = title.uppercase(),
+                text = title,
                 fontSize = 24.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.Bold
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -94,84 +97,15 @@ fun LearningRecapScreen(
             val total = cardsList.size
             val total_cards = if(mode == Mode.BOTH) (total * 2) else total
             val seconds_per_cards = 5
-            val totalKana = cardsList.count { it.startsWith("kana") }
+            //val totalKana = cardsList.count { it.startsWith("kana") }
             val totalKanji = cardsList.count { it.startsWith("kanji") }
             val totalVocab = cardsList.count { it.startsWith("vocab") }
             val totalGrammar = cardsList.count { it.startsWith("grammar") }
 
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Total de kanjis"
-                )
-                Text(
-                    text = if(mode == Mode.BOTH) (totalKanji * 2).toString() else totalKanji.toString(),
-                )
-
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Total de kanas"
-                )
-                Text(
-                    text = if(mode == Mode.BOTH) (totalKana * 2).toString() else totalKana.toString(),
-                )
-
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Total de mots de vocabulaire"
-                )
-                Text(
-                    text = if(mode == Mode.BOTH) (totalVocab * 2).toString() else totalVocab.toString(),
-                )
-
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Total de leçons de grammaire"
-                )
-                Text(
-                    text = if(mode == Mode.BOTH) (totalGrammar * 2).toString() else totalGrammar.toString(),
-                )
-
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Total de cartes",
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = total_cards.toString(),
-                    fontWeight = FontWeight.Bold
-                )
-
-            }
+            QuizCategoryStats(
+                totalKanji, totalVocab, totalGrammar
+            )
             Spacer(modifier = Modifier.height(16.dp))
 
 

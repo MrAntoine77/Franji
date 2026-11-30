@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 
@@ -52,7 +53,8 @@ fun TopBar(
 
             Text(
                 text = title,
-                fontSize = 18.sp
+                fontSize = 20.sp,
+                fontWeight = FontWeight.SemiBold
             )
 
             if (showMenu) {

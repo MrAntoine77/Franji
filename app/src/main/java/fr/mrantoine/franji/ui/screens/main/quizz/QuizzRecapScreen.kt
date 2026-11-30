@@ -9,13 +9,16 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -54,7 +57,7 @@ import fr.mrantoine.franji.ui.components.spaced
 
 
 @Composable
-private fun QuizCategoryStats(
+fun QuizCategoryStats(
     kanjiCount: Int,
     vocabCount: Int,
     grammarCount: Int
@@ -70,46 +73,37 @@ private fun QuizCategoryStats(
             )
             .padding(8.dp)
     ) {
+
+        val stats = listOfNotNull(
+            kanjiCount.takeIf { it > 0 }?.let { it to "Kanji" },
+            vocabCount.takeIf { it > 0 }?.let { it to "Vocabulaire" },
+            grammarCount.takeIf { it > 0 }?.let { it to "Grammaire" }
+        )
+
         Row(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
         ) {
-            if(kanjiCount > 0) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = kanjiCount.toString(),
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
+            stats.forEachIndexed { index, (count, label) ->
+                if (index > 0) {
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .fillMaxHeight()
+                            .background(MaterialTheme.colorScheme.surface)
                     )
-                    Text("Kanji")
                 }
-            }
-            if(vocabCount > 0) {
                 Column(
                     modifier = Modifier.weight(1f),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = vocabCount.toString(),
+                        text = count.toString(),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold
                     )
-                    Text("Vocabulaire")
-                }
-            }
-            if(grammarCount > 0) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = grammarCount.toString(),
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text("Grammaire")
+                    Text(label)
                 }
             }
         }
@@ -223,6 +217,7 @@ fun QuizzRecapScreen(
                                 fontSize = 24.sp,
                                 fontWeight = FontWeight.Bold,
                             )
+                            Spacer(modifier = Modifier.width(16.dp))
 
                             ProgressBar(
                                 modifier = Modifier.weight(1f),

@@ -224,7 +224,9 @@ fun ThemeButton(
     modifier: Modifier = Modifier,
     secondary: Boolean = false,
     fontSize: TextUnit = 24.sp,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    fontWeight: FontWeight = FontWeight.SemiBold,
+    padding: Dp = 12.dp
 ) {
     val shape = RoundedCornerShape(100.dp)
 
@@ -237,7 +239,7 @@ fun ThemeButton(
         modifier = modifier
             .fillMaxWidth()
             .background(borderColor, shape)
-            .padding(4.dp)
+            .padding(2.dp)
             .background(bgColor, shape)
             .clip(shape)
             .clickable(
@@ -245,12 +247,12 @@ fun ThemeButton(
                 role = Role.Button,
                 onClick = onClick
             )
-            .padding(12.dp),
+            .padding(padding),
         contentAlignment = Alignment.Center
     ) {
         HighlightedText(
             text = text,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = fontWeight,
             color = textColor,
             fontSize = fontSize,
             textAlign = TextAlign.Center,

@@ -26,8 +26,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
@@ -38,6 +40,7 @@ import fr.mrantoine.franji.storage.KanjiStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
@@ -66,24 +69,26 @@ fun CategoryTabSwitch(
     ) {
         CategoryTab.entries.forEach { tab ->
             val buttonModifier = Modifier.weight(1f)
-            val padding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
-
             if (tab == selected) {
-                Button(
+
+                ThemeButton(
+                    padding = 10.dp,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Normal,
+                    secondary = true,
+                    text = tab.label,
                     onClick = { onSelect(tab) },
-                    modifier = buttonModifier,
-                    contentPadding = padding
-                ) {
-                    Text(text = tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                    modifier = buttonModifier
+                )
             } else {
-                OutlinedButton(
+                ThemeButton(
+                    padding = 10.dp,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Normal,
+                    text = tab.label,
                     onClick = { onSelect(tab) },
-                    modifier = buttonModifier,
-                    contentPadding = padding
-                ) {
-                    Text(text = tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                    modifier = buttonModifier
+                )
             }
         }
     }
