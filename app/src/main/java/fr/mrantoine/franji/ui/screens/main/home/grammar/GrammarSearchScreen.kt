@@ -67,27 +67,11 @@ fun GrammarSearchScreen(
                 LazyColumn {
 
                     grammarList.forEach { grammar ->
+
                         item {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable {
-                                        onClick(grammar.id)
-                                    }
-                                    .padding(
-                                        top = Dimens.s,
-                                        bottom = Dimens.s
-                                    ),
-                            ) {
-                                Text(
-                                    text = "${grammar.title} - ${grammar.subtitle}",
-                                    fontSize = 16.sp,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                            HorizontalDivider(
-                                color = MaterialTheme.colorScheme.secondary,
-                                thickness = 1.dp
+                            GrammarCategoryItemScreen(
+                                grammar = grammar,
+                                onClick = onClick
                             )
                         }
                     }

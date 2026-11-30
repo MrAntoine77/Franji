@@ -71,22 +71,10 @@ fun KanjiSearchScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     items(kanjiList, key = { it.id }) { kanji ->
-
-                        Box(
-                            modifier = Modifier
-                                .aspectRatio(1f)
-                                .padding(Dimens.s)
-                                .clickable {
-                                    onClick(kanji.id)
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = kanji.kanji,
-                                fontSize = 32.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
+                        KanjiCategoryItemScreen(
+                            kanji = kanji,
+                            onClick = onClick
+                        )
                     }
                 }
             }

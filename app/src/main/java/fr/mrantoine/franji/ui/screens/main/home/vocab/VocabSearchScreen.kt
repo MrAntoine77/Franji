@@ -69,33 +69,10 @@ fun VocabSearchScreen(
                 LazyColumn {
                     vocabList.forEach { vocab ->
                         item {
-                            Column {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            onClick(vocab.id)
-                                        }
-                                        .padding(vertical = Dimens.s)
-                                ) {
-                                    Text(
-                                        text = vocab.jp,
-                                        fontSize = 20.sp,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    Text(
-                                        text = vocab.fr,
-                                        fontSize = 20.sp,
-                                        modifier = Modifier.weight(1f),
-                                        textAlign = TextAlign.End
-                                    )
-                                }
-
-                                HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.secondary,
-                                    thickness = 1.dp
-                                )
-                            }
+                            VocabCategoryItemScreen(
+                                vocab = vocab,
+                                onClick = onClick
+                            )
                         }
                     }
                 }
