@@ -149,7 +149,7 @@ fun SplashScreen(
             Spacer(modifier = Modifier.height(Dimens.s))
 
             Text(
-                text = "Mura Studio",
+                text = "Franji",
                 color = MaterialTheme.colorScheme.background,
                 fontSize = 48.sp
             )
