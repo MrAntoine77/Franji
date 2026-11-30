@@ -22,6 +22,7 @@ data class CategoryCache(
 data class WorldInfo(
     val title: String = "",
     val thumbnail: String = "",
+    val sticker: String = ""
 )
 
 

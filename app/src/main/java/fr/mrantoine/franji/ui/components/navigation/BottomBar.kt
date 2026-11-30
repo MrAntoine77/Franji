@@ -82,7 +82,6 @@ fun BottomBar(
             val items = listOf(
                 "Accueil" to Icons.Outlined.Home,
                 "Quizz" to Icons.Default.PlayArrow,
-                "Révision" to Icons.Default.Menu,
                 "Conversation" to Icons.Default.Face
 
             )
@@ -96,8 +95,7 @@ fun BottomBar(
                         when(index) {
                             0 -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
                             1 -> navController.navigate(Screen.QuizzWorldList.route)
-                            2 -> navController.navigate(Screen.CardsList.route)
-                            3 -> navController.navigate(Screen.ConversationList.route)
+                            2 -> navController.navigate(Screen.ConversationList.route)
                             else -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
                         }
                     },

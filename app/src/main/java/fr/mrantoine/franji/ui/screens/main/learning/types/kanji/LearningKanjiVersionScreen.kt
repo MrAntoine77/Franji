@@ -1,7 +1,5 @@
-package fr.mrantoine.franji.ui.screens.main.cards.types.kanji
+package fr.mrantoine.franji.ui.screens.main.learning.types.kanji
 
-import android.speech.tts.TextToSpeech
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,26 +30,25 @@ import fr.mrantoine.franji.storage.LottieStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
-import fr.mrantoine.franji.ui.components.DrawArea
 import fr.mrantoine.franji.ui.components.Lecture
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
-fun CardKanjiThemeScreen(
+fun LearningKanjiVersionScreen(
     cardId: String,
     isRevealed: MutableState<Boolean>
 ) {
 
-    var lottie by remember { mutableStateOf("{}") }
+    var lottie by remember { mutableStateOf<String>("{}") }
     var kanji by remember { mutableStateOf(Kanji()) }
     val scrollState = rememberLazyListState()
     val context = LocalContext.current
 
-    val hint = kanji.main_lecture.fr
+    val hint = kanji.kanji
     val jp = kanji.main_lecture.kana.formatKana()
-
+    val fr: String =  kanji.main_lecture.fr
 
     LaunchedEffect(cardId) {
         lottie = LottieStorage.getLottieById(context, cardId)
@@ -71,22 +68,19 @@ fun CardKanjiThemeScreen(
         textColor = MaterialTheme.colorScheme.onPrimary
     )
     Spacer(modifier = Modifier.height(Dimens.s))
-    Text(
+    ClickableAnimatedText(
         text = hint,
         fontSize = 32.sp,
         lineHeight = 40.sp,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        onClick = { TtsStorage.speak( jp) }
     )
     HorizontalDivider(
         color = MaterialTheme.colorScheme.secondary,
         thickness = 1.dp,
         modifier = Modifier.fillMaxWidth()
     )
-
-    if(!isRevealed.value){
-        DrawArea(kanji.angles, isRevealed, lottie)
-    }
     if(isRevealed.value) {
         LazyColumn(
             modifier = Modifier
@@ -110,6 +104,14 @@ fun CardKanjiThemeScreen(
                             .padding(bottom = 16.dp),
                         textAlign = TextAlign.Center,
                         onClick = { TtsStorage.speak(jp) }
+                    )
+                    Text(
+                        text = fr,
+                        fontSize = 32.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = Dimens.l),
+                        textAlign = TextAlign.Center
                     )
 
                 }

@@ -122,7 +122,7 @@ fun ConversationListScreen(
         },
         bottomBar = {
             BottomBar(
-                selectedIndex = 3,
+                selectedIndex = 2,
                 navController = navController
             )
         }

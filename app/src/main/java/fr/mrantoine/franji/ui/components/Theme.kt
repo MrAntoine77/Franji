@@ -229,9 +229,9 @@ fun ThemeButton(
     val shape = RoundedCornerShape(100.dp)
 
 
-    val borderColor = if(!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
-    val bgColor = if(!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.background
-    val textColor = if(!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground
+    val borderColor = if(!enabled) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+    val bgColor = if(!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background
+    val textColor = if(!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.primary
 
     Box(
         modifier = modifier

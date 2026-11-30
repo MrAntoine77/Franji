@@ -1,7 +1,5 @@
-package fr.mrantoine.franji.ui.screens.main.cards.types.grammar
+package fr.mrantoine.franji.ui.screens.main.learning.types.grammar
 
-import android.speech.tts.TextToSpeech
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +12,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -23,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -32,19 +28,14 @@ import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.Grammar
 import fr.mrantoine.franji.storage.GrammarItem
 import fr.mrantoine.franji.storage.GrammarStorage
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
-import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
-import fr.mrantoine.franji.ui.components.HighlightedText
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.theme.Dimens
-import org.w3c.dom.Text
-import java.util.Locale
 
 @Composable
-fun CardGrammarVersionScreen(
+fun LearningGrammarThemeScreen(
     cardId: String,
     isRevealed: MutableState<Boolean>
 ) {
@@ -66,7 +57,7 @@ fun CardGrammarVersionScreen(
         }
     }
 
-    val hint = grammarExample.jp
+    val hint = grammarExample.fr
 
     CardTypeTag(
         text = "Grammaire",
@@ -74,18 +65,17 @@ fun CardGrammarVersionScreen(
         textColor = MaterialTheme.colorScheme.onPrimary
     )
     Spacer(modifier = Modifier.height(Dimens.s))
-    ClickableAnimatedText(
+    Text(
         text = hint,
         fontSize = 32.sp,
         lineHeight = 40.sp,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
-        onClick = { TtsStorage.speak(grammarExample.lecture) }
+        modifier = Modifier.fillMaxWidth()
     )
     HorizontalDivider(
         color = MaterialTheme.colorScheme.secondary,
         thickness = 1.dp,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth()
     )
 
 
@@ -97,7 +87,7 @@ fun CardGrammarVersionScreen(
         ) {
 
             item {
-                val translation = grammarExample.fr
+                val translation = grammarExample.jp
                 val lecture = grammarExample.lecture
                 val desc = grammar.desc
                 val title = grammar.title
@@ -106,23 +96,24 @@ fun CardGrammarVersionScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.padding(horizontal = 16.dp)
                 ) {
-                    Text(
+                    ClickableAnimatedText(
                         text = translation,
-                        fontSize = 32.sp,
-                        lineHeight = 40.sp,
+                        fontSize = 40.sp,
+                        lineHeight = 48.sp,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = Dimens.l),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        onClick = { TtsStorage.speak(lecture) }
+
                     )
                     ClickableAnimatedText(
                         text = lecture.formatKana(),
                         fontSize = 20.sp,
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
+                            .fillMaxWidth(),
                         textAlign = TextAlign.Center,
-                        onClick = { TtsStorage.speak(grammarExample.lecture) }
+                        onClick = { TtsStorage.speak(lecture) }
                     )
                     Text(
                         text = title,

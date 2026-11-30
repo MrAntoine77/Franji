@@ -18,10 +18,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
-import fr.mrantoine.franji.ui.screens.main.cards.CardsListScreen
-import fr.mrantoine.franji.ui.screens.main.cards.CardsPlayingScreen
-import fr.mrantoine.franji.ui.screens.main.cards.CardsRecapScreen
-import fr.mrantoine.franji.ui.screens.main.cards.Mode
+import fr.mrantoine.franji.ui.screens.main.learning.LearningPlayingScreen
+import fr.mrantoine.franji.ui.screens.main.learning.LearningRecapScreen
+import fr.mrantoine.franji.ui.screens.main.learning.Mode
 import fr.mrantoine.franji.ui.screens.main.conversation.ConversationListScreen
 import fr.mrantoine.franji.ui.screens.main.conversation.ConversationPlayingScreen
 import fr.mrantoine.franji.ui.screens.main.home.All.AllScreen
@@ -38,6 +37,7 @@ import fr.mrantoine.franji.ui.screens.main.quizz.QuizzLevelListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzWorldListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzPlayingScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzFinishScreen
+import fr.mrantoine.franji.ui.screens.main.quizz.QuizzRecapScreen
 import fr.mrantoine.franji.ui.screens.main.settings.SettingsScreen
 
 
@@ -111,21 +111,20 @@ sealed class Screen(val route: String) {
         }
     }
 
-    data object CardsList : Screen("cards_list")
-    data object CardsRecap : Screen("cards_recap/{cardsPath}") {
-        const val ARG = "cardsPath"
-        fun route(cardsPath: String) = "cards_recap/${Uri.encode(cardsPath)}"
+    data object LearningRecap : Screen("learning_recap/{learningPath}") {
+        const val ARG = "learningPath"
+        fun route(learningPath: String) = "learning_recap/${Uri.encode(learningPath)}"
     }
-    data object CardsPlaying : Screen("cards_playing/{idArray}/{title}/{mode}") {
-        const val ARG_CARDS = "idArray"
+    data object LearningPlaying : Screen("learning_playing/{title}/{categoryPath}/{mode}") {
         const val ARG_TITLE = "title"
+        const val ARG_PATH = "categoryPath"
         const val ARG_MODE = "mode"
 
-        fun route(idArray: Array<String>, title: String, mode: Mode): String {
-            val encodedCards = Uri.encode(idArray.joinToString(","))
+        fun route(title: String, categoryPath: String, mode: Mode): String {
             val encodedTitle = Uri.encode(title)
+            val encodedPath = Uri.encode(categoryPath)
             val encodedMode = Uri.encode(mode.toString())
-            return "cards_playing/$encodedCards/$encodedTitle/$encodedMode"
+            return "learning_playing/$encodedTitle/$encodedPath/$encodedMode"
         }
     }
     data object QuizzPlaying : Screen("quizz_playing/{categoryPath}") {
@@ -139,6 +138,12 @@ sealed class Screen(val route: String) {
         const val ARG_PATH = "worldPath"
         fun route(worldPath: String) =
             "quizz_level_list/${Uri.encode(worldPath)}"
+    }
+
+    data object QuizzRecap : Screen("quizz_recap/{levelPath}") {
+        const val ARG_PATH = "levelPath"
+        fun route(levelPath: String) =
+            "quizz_recap/${Uri.encode(levelPath)}"
     }
 
     data object QuizzFinish : Screen("quizz_finish/{progress}/{levelPath}/{newScore}") {
@@ -363,57 +368,52 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    composable(Screen.CardsList.route) {
-                        CardsListScreen(navController)
-                    }
-
                     composable(
-                        route = Screen.CardsRecap.route,
-                        arguments = listOf(navArgument(Screen.CardsRecap.ARG) {
+                        route = Screen.LearningRecap.route,
+                        arguments = listOf(navArgument(Screen.LearningRecap.ARG) {
                             type = NavType.StringType
                         })
                     ) { backStackEntry ->
 
-                        val cardsPath = backStackEntry.arguments
-                            ?.getString(Screen.CardsRecap.ARG)
+                        val learningPath = backStackEntry.arguments
+                            ?.getString(Screen.LearningRecap.ARG)
                             ?.let { Uri.decode(it) } ?: ""
 
-                        CardsRecapScreen(navController, cardsPath)
+                        LearningRecapScreen(navController, learningPath)
                     }
 
                     composable(
-                        route = Screen.CardsPlaying.route,
+                        route = Screen.LearningPlaying.route,
                         arguments = listOf(
-                            navArgument(Screen.CardsPlaying.ARG_CARDS) { type = NavType.StringType },
-                            navArgument(Screen.CardsPlaying.ARG_TITLE) { type = NavType.StringType },
-                            navArgument(Screen.CardsPlaying.ARG_MODE) { type = NavType.StringType }
+                            navArgument(Screen.LearningPlaying.ARG_TITLE) { type = NavType.StringType },
+                            navArgument(Screen.LearningPlaying.ARG_PATH) { type = NavType.StringType },
+                            navArgument(Screen.LearningPlaying.ARG_MODE) { type = NavType.StringType }
                         )
                     ) { backStackEntry ->
 
-                        val cardsPlayingString = backStackEntry.arguments
-                            ?.getString(Screen.CardsPlaying.ARG_CARDS)
-                            ?.let { Uri.decode(it) }
-                            ?: ""
 
                         val title = backStackEntry.arguments
-                            ?.getString(Screen.CardsPlaying.ARG_TITLE)
+                            ?.getString(Screen.LearningPlaying.ARG_TITLE)
                             ?.let { Uri.decode(it) }
                             ?: ""
 
+                        val categoryPath = backStackEntry.arguments
+                            ?.getString(Screen.LearningPlaying.ARG_PATH)
+                            ?.let { Uri.decode(it) }
+                            ?: ""
+
+
                         val mode: Mode = backStackEntry.arguments
-                            ?.getString(Screen.CardsPlaying.ARG_MODE)
+                            ?.getString(Screen.LearningPlaying.ARG_MODE)
                             ?.let { Uri.decode(it) }
                             ?.let { Mode.valueOf(it) }
                             ?: Mode.VERSION
 
-                        val idList: MutableList<String> =
-                            if (cardsPlayingString.isEmpty()) mutableListOf()
-                            else cardsPlayingString.split(",").toMutableList()
 
-                        CardsPlayingScreen(
+                        LearningPlayingScreen(
                             navController = navController,
-                            idList = idList,
                             title = title,
+                            categoryPath = categoryPath,
                             mode = mode
                         )
                     }
@@ -435,6 +435,19 @@ class MainActivity : ComponentActivity() {
                         QuizzLevelListScreen(navController, worldPath)
                     }
 
+                    composable(
+                        route = Screen.QuizzRecap.route,
+                        arguments = listOf(
+                            navArgument(Screen.QuizzRecap.ARG_PATH) { type = NavType.StringType },
+                        )
+                    ) { backStackEntry ->
+
+                        val levelPath = backStackEntry.arguments
+                            ?.getString(Screen.QuizzRecap.ARG_PATH)
+                            ?.let { Uri.decode(it) } ?: ""
+
+                        QuizzRecapScreen(navController, levelPath)
+                    }
 
                     composable(
                         route = Screen.QuizzFinish.route,

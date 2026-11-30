@@ -57,23 +57,12 @@ fun QuizzLevelListScreen(
     navController: NavController,
     worldPath: String,
 ) {
-
-
-
     var worldInfo by remember { mutableStateOf<WorldInfo>(WorldInfo()) }
-
-
-
-
     var levelPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
     var levelProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
     var worldProgress by remember { mutableStateOf<Float>(0f) }
 
-
     val context = LocalContext.current
-
-
-
 
 
     BackHandler {
@@ -192,7 +181,7 @@ fun QuizzLevelListScreen(
                                                 .clip(cardShape)
                                                 .background(color = MaterialTheme.colorScheme.background)
                                                 .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
-                                                .clickable { navController.navigate(Screen.QuizzPlaying.route(path)) },
+                                                .clickable { navController.navigate(Screen.QuizzRecap.route(path)) },
                                             contentAlignment = Alignment.Center
                                         ) {
                                             val progress = levelProgress[path]

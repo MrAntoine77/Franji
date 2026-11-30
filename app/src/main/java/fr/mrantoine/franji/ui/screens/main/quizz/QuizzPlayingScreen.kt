@@ -85,13 +85,13 @@ fun buildQuizz(
         if (id.startsWith("kanji")) {
             result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr9Jp))
             result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Fr))
-            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr4Kana))
+            /*result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr4Kana))
             result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Kana))
             if(SettingsStorage.isDrawLessons()) {
                 result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Drawing))
-            }
+            }*/
         }
-        if (id.startsWith("vocab")) {
+        /*if (id.startsWith("vocab")) {
             val vocab = VocabStorage.getVocabById(context, id)
             result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Fr4Jp))
             result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Jp4Fr))
@@ -103,7 +103,7 @@ fun buildQuizz(
         if (id.startsWith("grammar")) {
             result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Fr3Jp))
             result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Jp4Fr))
-        }
+        }*/
     }
     return result.shuffled()
 }

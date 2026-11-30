@@ -1,7 +1,5 @@
-package fr.mrantoine.franji.ui.screens.main.cards.types.vocab
+package fr.mrantoine.franji.ui.screens.main.learning.types.vocab
 
-import android.speech.tts.TextToSpeech
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +12,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -23,12 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
@@ -36,10 +31,9 @@ import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.theme.Dimens
-import java.util.Locale
 
 @Composable
-fun CardVocabVersionScreen(
+fun LearningVocabThemeScreen(
     cardId: String,
     isRevealed: MutableState<Boolean>
 ) {
@@ -59,7 +53,7 @@ fun CardVocabVersionScreen(
         }
     }
 
-    val hint = vocab.jp
+    val hint = vocab.fr
 
     CardTypeTag(
         text = "Vocabulaire",
@@ -67,13 +61,12 @@ fun CardVocabVersionScreen(
         textColor = MaterialTheme.colorScheme.onPrimary
     )
     Spacer(modifier = Modifier.height(Dimens.s))
-    ClickableAnimatedText(
+    Text(
         text = hint,
         fontSize = 32.sp,
         lineHeight = 40.sp,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
-        onClick = { TtsStorage.speak( vocab.lecture) }
+        modifier = Modifier.fillMaxWidth()
     )
     HorizontalDivider(
         color = MaterialTheme.colorScheme.secondary,
@@ -88,19 +81,20 @@ fun CardVocabVersionScreen(
         ) {
 
             item {
-                val fr = vocab.fr
+                val translation = vocab.jp
                 val lecture = vocab.lecture
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
-                        text = fr,
-                        fontSize = 32.sp,
-                        lineHeight = 40.sp,
+                    ClickableAnimatedText(
+                        text = translation,
+                        fontSize = 48.sp,
+                        lineHeight = 56.sp,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = Dimens.l),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        onClick = { TtsStorage.speak( lecture) }
                     )
                     ClickableAnimatedText(
                         text = lecture.formatKana(),

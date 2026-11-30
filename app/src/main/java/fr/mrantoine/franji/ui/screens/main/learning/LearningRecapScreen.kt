@@ -1,6 +1,7 @@
-package fr.mrantoine.franji.ui.screens.main.cards
+package fr.mrantoine.franji.ui.screens.main.learning
 
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,40 +32,16 @@ import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.ThemeButton
+import fr.mrantoine.franji.ui.components.formatDuration
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.theme.Dimens
 
 
 
-fun formatDuration(seconds: Int): String {
-    return when {
-        seconds < 60 -> {
-            "${seconds}s"
-        }
-        seconds < 3600 -> {
-            val minutes = seconds / 60
-            val remainingSeconds = seconds % 60
-            if (remainingSeconds == 0) {
-                "${minutes}min"
-            } else {
-                "${minutes}min ${remainingSeconds}s"
-            }
-        }
-        else -> {
-            val hours = seconds / 3600
-            val minutes = (seconds % 3600) / 60
 
-            if (minutes == 0) {
-                "${hours}h"
-            } else {
-                "${hours}h ${minutes}min"
-            }
-        }
-    }
-}
 
 @Composable
-fun CardsRecapScreen(
+fun LearningRecapScreen(
     navController: NavController,
     cardsPath: String
 ) {
@@ -79,8 +56,11 @@ fun CardsRecapScreen(
 
 
     val title = cardsPath.replace("/", " ")
-
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+
+    BackHandler() {
+        navController.navigate(Screen.QuizzRecap.route(cardsPath))
+    }
 
 
     Scaffold(
@@ -238,7 +218,7 @@ fun CardsRecapScreen(
                 cardsList.shuffle()
                 ThemeButton(
                     secondary = true,
-                    onClick = { navController.navigate(Screen.CardsPlaying.route(cardsList, title, mode)) },
+                    onClick = { navController.navigate(Screen.LearningPlaying.route(title, cardsPath, mode)) },
                     text = "Commencer la révision (~${formatDuration(total_cards * seconds_per_cards)})"
                 )
             }

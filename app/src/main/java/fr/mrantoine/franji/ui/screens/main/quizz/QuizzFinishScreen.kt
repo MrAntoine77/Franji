@@ -161,21 +161,19 @@ fun QuizzFinishScreen(
             )
             Spacer(modifier = Modifier.height(16.dp))
 
-            val text = when {
+            val missingStars = when {
                 stars == 0 -> "Encore {${50 - score} %}\npour la 1ère étoile !"
                 stars == 1 -> "Encore {${75 - score} %}\npour la 2ème étoile !"
                 stars == 2 -> "Encore {${100 - score} %}\npour la 3ème étoile !"
                 stars == 3 -> "Parfait !"
-            else -> ""
-        }
-
-
+                else -> ""
+            }
             HighlightedText(
-                text = text,
+                text = missingStars,
                 textAlign = TextAlign.Center,
-                fontSize = 24.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
-                lineHeight = 24.sp * 1.4
+                lineHeight = 20.sp * 1.4
             )
             Spacer(modifier = Modifier.height(16.dp))
 

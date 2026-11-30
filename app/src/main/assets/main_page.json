@@ -3,7 +3,7 @@
     "name": "Kana",
     "description": "Révisez les fondamentaux de l'écriture japonaise",
     "categories": ["kana", "total"],
-    "thumbnail": "quizz/w1_thumbnail.png",
+    "thumbnail": "quizz/world1_thumbnail.png",
     "packs": [
       "Kana/Hiragana",
       "Kana/Katakana"
@@ -13,7 +13,7 @@
     "name": "Mondes",
     "description": "Explorez les 20 mondes du jeu",
     "categories": ["kanji", "vocab", "grammar", "total"],
-    "thumbnail": "quizz/w1_thumbnail.png",
+    "thumbnail": "quizz/world1_thumbnail.png",
     "packs": [
       "Quizz/Monde_1",
       "Quizz/Monde_2",
@@ -41,28 +41,28 @@
     "name": "JLPT",
     "description": "Étudiez les kanji par niveau, du N5 au N1",
     "categories": ["kanji"],
-    "thumbnail": "quizz/w1_thumbnail.png",
+    "thumbnail": "quizz/world1_thumbnail.png",
     "packs": []
   },
   "Kanji/Themes": {
     "name": "Thèmes",
     "description": "Apprenez les kanji regroupés par thème",
     "categories": ["kanji"],
-    "thumbnail": "quizz/w1_thumbnail.png",
+    "thumbnail": "quizz/world1_thumbnail.png",
     "packs": []
   },
   "Kanji/Radicaux": {
     "name": "Composants et radicaux",
     "description": "Maîtrisez les kanji essentiels à la grammaire",
     "categories": ["kanji"],
-    "thumbnail": "quizz/w1_thumbnail.png",
+    "thumbnail": "quizz/world1_thumbnail.png",
     "packs": []
   },
   "Kanji/Favoris": {
     "name": "Favoris",
     "description": "Retrouvez les kanji que vous avez mis de côté",
     "categories": ["kanji"],
-    "thumbnail": "quizz/w1_thumbnail.png",
+    "thumbnail": "quizz/world1_thumbnail.png",
     "packs": []
   }
 }
