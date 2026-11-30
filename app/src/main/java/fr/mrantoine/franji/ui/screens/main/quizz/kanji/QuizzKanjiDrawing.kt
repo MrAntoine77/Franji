@@ -56,8 +56,7 @@ fun QuizzKanjiDrawing(
 
     Column(
         modifier = Modifier
-            .padding(16.dp)
-            .fillMaxSize(),
+            .fillMaxSize().padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(64.dp))
@@ -94,6 +93,12 @@ fun QuizzKanjiDrawing(
                 isRevealed = isRevealed,
                 lottie = lottie,
                 onReveal =  { TtsStorage.speak(kanji.main_lecture.kana) }
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            ThemeButton(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                text = "Passer",
+                onClick = { isRevealed.value = true }
             )
         }
     }
