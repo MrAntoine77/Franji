@@ -11,17 +11,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
-import fr.mrantoine.franji.ui.screens.main.home.All.AllState
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarState
-import fr.mrantoine.franji.ui.screens.main.home.kana.KanaState
-import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiState
-import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabState
 
 @Composable
 fun CategoryBarItem(
@@ -77,12 +71,12 @@ fun CategoryBar(
                     isSelected = index == selectedCategoryIndex,
                     onClick = {
                         when(index) {
-                            0 -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
-                            1 -> navController.navigate(Screen.KanaList.route(KanaState.CategoryLsit, "", ""))
-                            2 -> navController.navigate(Screen.VocabList.route(VocabState.CategoryLsit, "", ""))
-                            3 -> navController.navigate(Screen.GrammarList.route(GrammarState.CategoryLsit, "", ""))
-                            4 -> navController.navigate(Screen.AllList.route(AllState.CategoryLsit, "", ""))
-                            else -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
+                            0 -> navController.navigate(Screen.KanjiCategoryList.route)
+                            1 -> navController.navigate(Screen.KanaCategoryList.route)
+                            2 -> navController.navigate(Screen.VocabCategoryList.route)
+                            3 -> navController.navigate(Screen.GrammarCategoryList.route)
+                            4 -> navController.navigate(Screen.AllCategoryList.route)
+                            else -> navController.navigate(Screen.KanjiCategoryList)
                         }
                     },
                     modifier = Modifier.weight(1f),

@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
-import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiState
 
 @Composable
 fun BottomBarItem(
@@ -93,10 +92,10 @@ fun BottomBar(
                     isSelected = index == selectedIndex,
                     onClick = {
                         when(index) {
-                            0 -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
+                            0 -> navController.navigate(Screen.KanjiCategoryList.route)
                             1 -> navController.navigate(Screen.QuizzWorldList.route)
                             2 -> navController.navigate(Screen.ConversationList.route)
-                            else -> navController.navigate(Screen.KanjiList.route(KanjiState.CategoryLsit, "", ""))
+                            else -> navController.navigate(Screen.KanjiCategoryList.route)
                         }
                     },
                     modifier = Modifier.weight(1f)

@@ -14,12 +14,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,16 +41,16 @@ import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiState
+import fr.mrantoine.franji.ui.components.navigation.BottomBar
+import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
+import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 
 
 @Composable
 fun VocabInfoScreen(
     navController: NavController,
-    modifier: Modifier,
     vocabId: String
 ) {
-
     val scrollState = rememberLazyListState()
     var vocab by remember { mutableStateOf(Vocab()) }
     val context = LocalContext.current
@@ -56,97 +58,116 @@ fun VocabInfoScreen(
     LaunchedEffect(Unit) {
         vocab = VocabStorage.getVocabById(context, vocabId)
     }
-
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize(),
-        state = scrollState,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        item {
-            ClickableAnimatedText(
-                text = vocab.jp,
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                onClick = { TtsStorage.speak(vocab.lecture) }
-
+    var searchText by rememberSaveable { mutableStateOf("") }
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            HomeTopBar(
+                text = searchText,
+                onSearchChanged = { text ->
+                    navController.navigate(Screen.AllSearch.route(
+                        defaultSearchText = text,
+                        defaultSelectedTab = CategoryTab.VOCAB
+                    ))
+                },
+                navController = navController,
+                selectedCategoryIndex = 2
             )
-            Spacer(modifier = Modifier.height(16.dp))
-            ClickableAnimatedText(
-                text = vocab.lecture.formatKana(),
-                fontSize = 16.sp,
-                textAlign = TextAlign.Center,
-                onClick = { TtsStorage.speak(vocab.lecture) },
+        },
+        bottomBar = {
+            BottomBar(
+                selectedIndex = 0,
+                navController = navController
             )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = vocab.fr,
-                fontSize = 20.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-
         }
-        if(vocab.kanji.isNotEmpty()) {
+    ) { innerPadding ->
+
+        LazyColumn(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize(),
+            state = scrollState,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             item {
-                Spacer(modifier = Modifier.height(16.dp))
-                Box(modifier = Modifier.padding(16.dp)) {
-                    FlowerDivider()
-                }
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "Kanjis :",
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp),
-                    textAlign = TextAlign.Start
+                ClickableAnimatedText(
+                    text = vocab.jp,
+                    fontSize = 48.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    onClick = { TtsStorage.speak(vocab.lecture) }
 
                 )
+                Spacer(modifier = Modifier.height(16.dp))
+                ClickableAnimatedText(
+                    text = vocab.lecture.formatKana(),
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Center,
+                    onClick = { TtsStorage.speak(vocab.lecture) },
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = vocab.fr,
+                    fontSize = 20.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+
             }
-            vocab.kanji.forEach { kanjiId ->
+            if(vocab.kanji.isNotEmpty()) {
                 item {
-                    Column {
-                        var kanji by remember { mutableStateOf(Kanji()) }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Box(modifier = Modifier.padding(16.dp)) {
+                        FlowerDivider()
+                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = "Kanjis :",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp),
+                        textAlign = TextAlign.Start
 
-                        LaunchedEffect(Unit) {
-                            kanji = KanjiStorage.getKanjiById(context, kanjiId)
-                        }
+                    )
+                }
+                vocab.kanji.forEach { kanjiId ->
+                    item {
+                        Column {
+                            var kanji by remember { mutableStateOf(Kanji()) }
 
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    navController.navigate(Screen.KanjiList.route(
-                                        state = KanjiState.Info,
-                                        categoryPath = "",
-                                        kanjiId = kanjiId
-                                    ))
+                            LaunchedEffect(Unit) {
+                                kanji = KanjiStorage.getKanjiById(context, kanjiId)
+                            }
 
-                                }
-                                .padding(vertical = 8.dp, horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = kanji.kanji,
-                                fontSize = 36.sp,
-                                fontWeight = FontWeight.Bold
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        navController.navigate(Screen.KanjiInfo.route(kanji.id))
+                                    }
+                                    .padding(vertical = 8.dp, horizontal = 16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = kanji.kanji,
+                                    fontSize = 36.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = kanji.lectures.fr.firstOrNull() ?: "",
+                                    fontSize = 20.sp,
+                                    fontStyle = FontStyle.Italic
+                                )
+                            }
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.onBackground,
+                                thickness = 1.dp
                             )
-                            Text(
-                                text = kanji.lectures.fr.firstOrNull() ?: "",
-                                fontSize = 20.sp,
-                                fontStyle = FontStyle.Italic
-                            )
                         }
-                        HorizontalDivider(
-                            color = MaterialTheme.colorScheme.onBackground,
-                            thickness = 1.dp
-                        )
                     }
                 }
             }
         }
-
     }
 }

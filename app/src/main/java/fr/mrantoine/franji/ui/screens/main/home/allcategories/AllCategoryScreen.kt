@@ -13,7 +13,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.Grammar
 import fr.mrantoine.franji.storage.GrammarStorage
@@ -35,21 +39,23 @@ import fr.mrantoine.franji.storage.Vocab
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.lastSegment
+import fr.mrantoine.franji.ui.components.navigation.BottomBar
+import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarCategoryItemScreen
 import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiCategoryItemScreen
 import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabCategoryItemScreen
 
 
-private enum class CategoryTab(val label: String) {
+enum class CategoryTab(val label: String) {
     KANJI("Kanji"),
-    GRAMMAR("Grammaire"),
     VOCAB("Vocabulaire"),
+    GRAMMAR("Grammaire")
 }
 
 
 @Composable
-private fun CategoryTabSwitch(
+fun CategoryTabSwitch(
     selected: CategoryTab,
     onSelect: (CategoryTab) -> Unit,
     modifier: Modifier = Modifier,
@@ -83,12 +89,69 @@ private fun CategoryTabSwitch(
     }
 }
 
+@Composable
+fun AllCategorySelection(
+    navController: NavController,
+    selectedTab: CategoryTab,
+    kanjiList: List<Kanji>,
+    vocabList: List<Vocab>,
+    grammarList: List<Grammar>
+) {
+    when (selectedTab) {
+        CategoryTab.KANJI -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(5),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(kanjiList, key = { "kanji_${it.id}" }) { kanji ->
+                    KanjiCategoryItemScreen(
+                        kanji = kanji,
+                        onClick = {
+                            navController.navigate(Screen.KanjiInfo.route(kanji.id))
+                        }
+                    )
+                }
+            }
+        }
+
+        CategoryTab.VOCAB -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(1),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(vocabList, key = { "vocab_${it.id}" }) { vocab ->
+                    VocabCategoryItemScreen(
+                        vocab = vocab,
+                        onClick = {
+                            navController.navigate(Screen.VocabInfo.route(vocab.id))
+                        }
+                    )
+                }
+            }
+        }
+
+        CategoryTab.GRAMMAR -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(1),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(grammarList, key = { "grammar_${it.id}" }) { grammar ->
+                    GrammarCategoryItemScreen(
+                        grammar = grammar,
+                        onClick = {
+                            navController.navigate(Screen.GrammarInfo.route(grammar.id))
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
 fun AllCategoryScreen(
-    modifier: Modifier,
+    navController: NavController,
     categoryPath: String,
-    onClick: (String) -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -115,66 +178,53 @@ fun AllCategoryScreen(
         }
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        FlowerDivider(
-            text = categoryPath.lastSegment().spaced(),
-        )
 
-        Spacer(modifier = Modifier.height(12.dp))
+    var searchText by rememberSaveable { mutableStateOf("") }
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            HomeTopBar(
+                text = searchText,
+                onSearchChanged = { text ->
+                    searchText = text
+                },
+                navController = navController,
+                selectedCategoryIndex = 4
+            )
+        },
+        bottomBar = {
+            BottomBar(
+                selectedIndex = 0,
+                navController = navController
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
+        ) {
+            FlowerDivider(
+                text = categoryPath.lastSegment().spaced(),
+            )
 
-        CategoryTabSwitch(
-            selected = selectedTab,
-            onSelect = { selectedTab = it }
-        )
+            Spacer(modifier = Modifier.height(12.dp))
 
-        Spacer(modifier = Modifier.height(12.dp))
+            CategoryTabSwitch(
+                selected = selectedTab,
+                onSelect = { selectedTab = it }
+            )
 
-        when (selectedTab) {
-            CategoryTab.KANJI -> {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(5),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(kanjiList, key = { "kanji_${it.id}" }) { kanji ->
-                        KanjiCategoryItemScreen(
-                            kanji = kanji,
-                            onClick = onClick
-                        )
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(12.dp))
 
-            CategoryTab.GRAMMAR -> {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(1),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(grammarList, key = { "grammar_${it.id}" }) { grammar ->
-                        GrammarCategoryItemScreen(
-                            grammar = grammar,
-                            onClick = onClick
-                        )
-                    }
-                }
-            }
-
-            CategoryTab.VOCAB -> {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(1),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(vocabList, key = { "vocab_${it.id}" }) { vocab ->
-                        VocabCategoryItemScreen(
-                            vocab = vocab,
-                            onClick = onClick
-                        )
-                    }
-                }
-            }
+            AllCategorySelection(
+                navController = navController,
+                selectedTab = selectedTab,
+                kanjiList = kanjiList,
+                vocabList = vocabList,
+                grammarList = grammarList
+            )
         }
     }
 }

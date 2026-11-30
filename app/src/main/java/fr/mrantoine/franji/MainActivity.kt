@@ -23,16 +23,22 @@ import fr.mrantoine.franji.ui.screens.main.learning.LearningRecapScreen
 import fr.mrantoine.franji.ui.screens.main.learning.Mode
 import fr.mrantoine.franji.ui.screens.main.conversation.ConversationListScreen
 import fr.mrantoine.franji.ui.screens.main.conversation.ConversationPlayingScreen
-import fr.mrantoine.franji.ui.screens.main.home.All.AllScreen
-import fr.mrantoine.franji.ui.screens.main.home.All.AllState
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarScreen
-import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarState
-import fr.mrantoine.franji.ui.screens.main.home.kana.KanaScreen
-import fr.mrantoine.franji.ui.screens.main.home.kana.KanaState
-import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiScreen
-import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiState
-import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabScreen
-import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabState
+import fr.mrantoine.franji.ui.screens.main.home.All.AllCategoryListScreen
+import fr.mrantoine.franji.ui.screens.main.home.allcategories.AllCategoryScreen
+import fr.mrantoine.franji.ui.screens.main.home.allcategories.AllSearchScreen
+import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
+import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarCategoryListScreen
+import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarCategoryScreen
+import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarInfoScreen
+import fr.mrantoine.franji.ui.screens.main.home.kana.KanaCategoryListScreen
+import fr.mrantoine.franji.ui.screens.main.home.kana.KanaCategoryScreen
+import fr.mrantoine.franji.ui.screens.main.home.kana.KanaInfoScreen
+import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiCategoryListScreen
+import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiCategoryScreen
+import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiInfoScreen
+import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabCategoryListScreen
+import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabCategoryScreen
+import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabInfoScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzLevelListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzWorldListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzPlayingScreen
@@ -47,69 +53,86 @@ sealed class Screen(val route: String) {
     data object Settings : Screen("settings")
 
 
+    data object AllCategoryList : Screen("all_category_list")
 
-    data object KanjiList : Screen("kanji_list/{state}/{categoryPath}/{kanjiId}") {
-        const val ARG_STATE = "state"
+    data object AllCategory : Screen("all_category/{categoryPath}") {
         const val ARG_CATEGORY_PATH = "categoryPath"
+        fun route(categoryPath: String): String {
+            return "all_category/${Uri.encode(categoryPath)}"
+        }
+    }
+
+    data object AllSearch : Screen("all_search/{defaultSearchText}/{defaultSelectedTab}") {
+        const val ARG_DEFAULT_SEARCH_TEXT = "defaultSearchText"
+        const val ARG_DEFAULT_SELECTED_TAB = "defaultSelectedTab"
+        fun route(defaultSearchText: String, defaultSelectedTab: CategoryTab): String {
+            return "all_search/${Uri.encode(defaultSearchText)}/${Uri.encode(defaultSelectedTab.toString())}"
+        }
+    }
+
+    data object KanjiCategoryList : Screen("kanji_category_list")
+
+    data object KanjiCategory : Screen("kanji_category/{categoryPath}") {
+        const val ARG_CATEGORY_PATH = "categoryPath"
+        fun route(categoryPath: String): String {
+            return "kanji_category/${Uri.encode(categoryPath)}"
+        }
+    }
+
+    data object KanjiInfo : Screen("kanji_info/{kanjiId}") {
         const val ARG_KANJI_ID = "kanjiId"
-
-        fun route(state: KanjiState, categoryPath: String, kanjiId: String): String {
-            val encodedState = Uri.encode(state.toString())
-            val encodedCategoryPath = Uri.encode(categoryPath)
-            val encodedKanjiId = Uri.encode(kanjiId)
-            return "kanji_list/$encodedState/$encodedCategoryPath/$encodedKanjiId"
+        fun route(kanjiId: String): String {
+            return "kanji_info/${Uri.encode(kanjiId)}"
         }
     }
-    data object KanaList : Screen("kana_list/{state}/{categoryPath}/{kanaId}") {
-        const val ARG_STATE = "state"
+
+    data object KanaCategoryList : Screen("kana_category_list")
+
+    data object KanaCategory : Screen("kana_category/{categoryPath}") {
         const val ARG_CATEGORY_PATH = "categoryPath"
+        fun route(categoryPath: String): String {
+            return "kana_category/${Uri.encode(categoryPath)}"
+        }
+    }
+
+    data object KanaInfo : Screen("kana_info/{kanaId}") {
         const val ARG_KANA_ID = "kanaId"
-
-        fun route(state: KanaState, categoryPath: String, kanaId: String): String {
-            val encodedState = Uri.encode(state.toString())
-            val encodedCategoryPath = Uri.encode(categoryPath)
-            val encodeKanaId = Uri.encode(kanaId)
-            return "kana_list/$encodedState/$encodedCategoryPath/$encodeKanaId"
+        fun route(kanaId: String): String {
+            return "kana_info/${Uri.encode(kanaId)}"
         }
     }
 
-    data object VocabList : Screen("vocab_list/{state}/{categoryPath}/{vocabId}") {
-        const val ARG_STATE = "state"
+    data object VocabCategoryList : Screen("vocab_category_list")
+
+    data object VocabCategory : Screen("vocab_category/{categoryPath}") {
         const val ARG_CATEGORY_PATH = "categoryPath"
+        fun route(categoryPath: String): String {
+            return "vocab_category/${Uri.encode(categoryPath)}"
+        }
+    }
+    data object VocabInfo : Screen("vocab_info/{vocabId}") {
         const val ARG_VOCAB_ID = "vocabId"
-
-        fun route(state: VocabState, categoryPath: String, vocabId: String): String {
-            val encodedState = Uri.encode(state.toString())
-            val encodedCategoryPath = Uri.encode(categoryPath)
-            val encodedVocabId = Uri.encode(vocabId)
-            return "vocab_list/$encodedState/$encodedCategoryPath/$encodedVocabId"
+        fun route(vocabId: String): String {
+            return "vocab_info/${Uri.encode(vocabId)}"
         }
     }
-    data object GrammarList : Screen("grammar_list/{state}/{categoryPath}/{grammarId}") {
-        const val ARG_STATE = "state"
+
+    data object GrammarCategoryList : Screen("grammar_category_list")
+
+    data object GrammarCategory : Screen("grammar_category/{categoryPath}") {
         const val ARG_CATEGORY_PATH = "categoryPath"
+        fun route(categoryPath: String): String {
+            return "grammar_category/${Uri.encode(categoryPath)}"
+        }
+    }
+    data object GrammarInfo : Screen("grammar_info/{grammarId}") {
         const val ARG_GRAMMAR_ID = "grammarId"
-
-        fun route(state: GrammarState, categoryPath: String, grammarId: String): String {
-            val encodedState = Uri.encode(state.toString())
-            val encodedCategoryPath = Uri.encode(categoryPath)
-            val encodedGrammarId = Uri.encode(grammarId)
-            return "grammar_list/$encodedState/$encodedCategoryPath/$encodedGrammarId"
+        fun route(grammarId: String): String {
+            return "grammar_info/${Uri.encode(grammarId)}"
         }
     }
 
-    data object AllList : Screen("all_list/{state}/{categoryPath}/{itemId}") {
-        const val ARG_STATE = "state"
-        const val ARG_CATEGORY_PATH = "categoryPath"
-        const val ARG_ITEM_ID = "itemId"
 
-        fun route(state: AllState, categoryPath: String, itemId: String): String {
-            val encodedState = Uri.encode(state.toString())
-            val encodedCategoryPath = Uri.encode(categoryPath)
-            val encodedItemId = Uri.encode(itemId)
-            return "all_list/$encodedState/$encodedCategoryPath/$encodedItemId"
-        }
-    }
 
     data object LearningRecap : Screen("learning_recap/{learningPath}") {
         const val ARG = "learningPath"
@@ -206,167 +229,215 @@ class MainActivity : ComponentActivity() {
                         SettingsScreen(navController)
                     }
 
+                    composable(Screen.AllCategoryList.route) {
+                        AllCategoryListScreen(navController)
+                    }
+
                     composable(
-                        route = Screen.KanjiList.route,
+                        route = Screen.AllCategory.route,
                         arguments = listOf(
-                            navArgument(Screen.KanjiList.ARG_CATEGORY_PATH) { type = NavType.StringType },
-                            navArgument(Screen.KanjiList.ARG_KANJI_ID) { type = NavType.StringType },
-                            navArgument(Screen.KanjiList.ARG_STATE) { type = NavType.StringType }
+                            navArgument(Screen.AllCategory.ARG_CATEGORY_PATH) { type = NavType.StringType }
                         )
                     ) { backStackEntry ->
 
                         val categoryPath = backStackEntry.arguments
-                            ?.getString(Screen.KanjiList.ARG_CATEGORY_PATH)
+                            ?.getString(Screen.AllCategory.ARG_CATEGORY_PATH)
                             ?.let { Uri.decode(it) }
                             ?: ""
+
+                        AllCategoryScreen(
+                            navController = navController,
+                            categoryPath = categoryPath
+                        )
+                    }
+
+                    composable(
+                        route = Screen.AllSearch.route,
+                        arguments = listOf(
+                            navArgument(Screen.AllSearch.ARG_DEFAULT_SEARCH_TEXT) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
+
+                        val defaultSearchText = backStackEntry.arguments
+                            ?.getString(Screen.AllSearch.ARG_DEFAULT_SEARCH_TEXT)
+                            ?.let { Uri.decode(it) }
+                            ?: ""
+
+                        val defaultSelectedTab: CategoryTab = backStackEntry.arguments
+                            ?.getString(Screen.AllSearch.ARG_DEFAULT_SELECTED_TAB)
+                            ?.let { Uri.decode(it) }
+                            ?.let { CategoryTab.valueOf(it) }
+                            ?: CategoryTab.KANJI
+
+                        AllSearchScreen(
+                            navController = navController,
+                            defaultSearchText = defaultSearchText,
+                            defaultSelectedTab = defaultSelectedTab
+                        )
+                    }
+
+
+                    composable(Screen.KanjiCategoryList.route) {
+                        KanjiCategoryListScreen(navController)
+                    }
+
+                    composable(
+                        route = Screen.KanjiCategory.route,
+                        arguments = listOf(
+                            navArgument(Screen.KanjiCategory.ARG_CATEGORY_PATH) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
+
+                        val categoryPath = backStackEntry.arguments
+                            ?.getString(Screen.KanjiCategory.ARG_CATEGORY_PATH)
+                            ?.let { Uri.decode(it) }
+                            ?: ""
+
+                        KanjiCategoryScreen(
+                            navController = navController,
+                            categoryPath = categoryPath
+                        )
+                    }
+
+                    composable(
+                        route = Screen.KanjiInfo.route,
+                        arguments = listOf(
+                            navArgument(Screen.KanjiInfo.ARG_KANJI_ID) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
 
                         val kanjiId = backStackEntry.arguments
-                            ?.getString(Screen.KanjiList.ARG_KANJI_ID)
+                            ?.getString(Screen.KanjiInfo.ARG_KANJI_ID)
                             ?.let { Uri.decode(it) }
                             ?: ""
 
-                        val state: KanjiState = backStackEntry.arguments
-                            ?.getString(Screen.KanjiList.ARG_STATE)
-                            ?.let { Uri.decode(it) }
-                            ?.let { KanjiState.valueOf(it) }
-                            ?: KanjiState.CategoryLsit
-
-                        KanjiScreen(
+                        KanjiInfoScreen(
                             navController = navController,
-                            categoryPath = categoryPath,
-                            state = state,
                             kanjiId = kanjiId
                         )
                     }
+
+
+                    composable(Screen.KanaCategoryList.route) {
+                        KanaCategoryListScreen(navController)
+                    }
+
                     composable(
-                        route = Screen.KanaList.route,
+                        route = Screen.KanaCategory.route,
                         arguments = listOf(
-                            navArgument(Screen.KanaList.ARG_CATEGORY_PATH) { type = NavType.StringType },
-                            navArgument(Screen.KanaList.ARG_KANA_ID) { type = NavType.StringType },
-                            navArgument(Screen.KanaList.ARG_STATE) { type = NavType.StringType }
+                            navArgument(Screen.KanaCategory.ARG_CATEGORY_PATH) { type = NavType.StringType }
                         )
                     ) { backStackEntry ->
 
                         val categoryPath = backStackEntry.arguments
-                            ?.getString(Screen.KanaList.ARG_CATEGORY_PATH)
+                            ?.getString(Screen.KanaCategory.ARG_CATEGORY_PATH)
                             ?.let { Uri.decode(it) }
                             ?: ""
+
+                        KanaCategoryScreen(
+                            navController = navController,
+                            categoryPath = categoryPath
+                        )
+                    }
+
+                    composable(
+                        route = Screen.KanaInfo.route,
+                        arguments = listOf(
+                            navArgument(Screen.KanaInfo.ARG_KANA_ID) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
 
                         val kanaId = backStackEntry.arguments
-                            ?.getString(Screen.KanaList.ARG_KANA_ID)
+                            ?.getString(Screen.KanaInfo.ARG_KANA_ID)
                             ?.let { Uri.decode(it) }
                             ?: ""
 
-                        val state: KanaState = backStackEntry.arguments
-                            ?.getString(Screen.KanaList.ARG_STATE)
-                            ?.let { Uri.decode(it) }
-                            ?.let { KanaState.valueOf(it) }
-                            ?: KanaState.CategoryLsit
-
-                        KanaScreen(
+                        KanaInfoScreen(
                             navController = navController,
-                            categoryPath = categoryPath,
-                            state = state,
                             kanaId = kanaId
                         )
                     }
+
+                    composable(Screen.VocabCategoryList.route) {
+                        VocabCategoryListScreen(navController)
+                    }
+
                     composable(
-                        route = Screen.VocabList.route,
+                        route = Screen.VocabCategory.route,
                         arguments = listOf(
-                            navArgument(Screen.VocabList.ARG_CATEGORY_PATH) { type = NavType.StringType },
-                            navArgument(Screen.VocabList.ARG_VOCAB_ID) { type = NavType.StringType },
-                            navArgument(Screen.VocabList.ARG_STATE) { type = NavType.StringType }
+                            navArgument(Screen.VocabCategory.ARG_CATEGORY_PATH) { type = NavType.StringType }
                         )
                     ) { backStackEntry ->
 
                         val categoryPath = backStackEntry.arguments
-                            ?.getString(Screen.VocabList.ARG_CATEGORY_PATH)
+                            ?.getString(Screen.VocabCategory.ARG_CATEGORY_PATH)
                             ?.let { Uri.decode(it) }
                             ?: ""
+
+                        VocabCategoryScreen(
+                            navController = navController,
+                            categoryPath = categoryPath
+                        )
+                    }
+
+                    composable(
+                        route = Screen.VocabInfo.route,
+                        arguments = listOf(
+                            navArgument(Screen.VocabInfo.ARG_VOCAB_ID) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
 
                         val vocabId = backStackEntry.arguments
-                            ?.getString(Screen.VocabList.ARG_VOCAB_ID)
+                            ?.getString(Screen.VocabInfo.ARG_VOCAB_ID)
                             ?.let { Uri.decode(it) }
                             ?: ""
 
-                        val state: VocabState = backStackEntry.arguments
-                            ?.getString(Screen.VocabList.ARG_STATE)
-                            ?.let { Uri.decode(it) }
-                            ?.let { VocabState.valueOf(it) }
-                            ?: VocabState.CategoryLsit
-
-                        VocabScreen(
+                        VocabInfoScreen(
                             navController = navController,
-                            categoryPath = categoryPath,
-                            state = state,
                             vocabId = vocabId
                         )
                     }
+
+                    composable(Screen.GrammarCategoryList.route) {
+                        GrammarCategoryListScreen(navController)
+                    }
+
                     composable(
-                        route = Screen.GrammarList.route,
+                        route = Screen.GrammarCategory.route,
                         arguments = listOf(
-                            navArgument(Screen.GrammarList.ARG_CATEGORY_PATH) { type = NavType.StringType },
-                            navArgument(Screen.GrammarList.ARG_GRAMMAR_ID) { type = NavType.StringType },
-                            navArgument(Screen.GrammarList.ARG_STATE) { type = NavType.StringType }
+                            navArgument(Screen.GrammarCategory.ARG_CATEGORY_PATH) { type = NavType.StringType }
                         )
                     ) { backStackEntry ->
 
                         val categoryPath = backStackEntry.arguments
-                            ?.getString(Screen.GrammarList.ARG_CATEGORY_PATH)
+                            ?.getString(Screen.GrammarCategory.ARG_CATEGORY_PATH)
                             ?.let { Uri.decode(it) }
                             ?: ""
+
+                        GrammarCategoryScreen(
+                            navController = navController,
+                            categoryPath = categoryPath
+                        )
+                    }
+
+                    composable(
+                        route = Screen.GrammarInfo.route,
+                        arguments = listOf(
+                            navArgument(Screen.GrammarInfo.ARG_GRAMMAR_ID) { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
 
                         val grammarId = backStackEntry.arguments
-                            ?.getString(Screen.GrammarList.ARG_GRAMMAR_ID)
+                            ?.getString(Screen.GrammarInfo.ARG_GRAMMAR_ID)
                             ?.let { Uri.decode(it) }
                             ?: ""
 
-                        val state: GrammarState = backStackEntry.arguments
-                            ?.getString(Screen.GrammarList.ARG_STATE)
-                            ?.let { Uri.decode(it) }
-                            ?.let { GrammarState.valueOf(it) }
-                            ?: GrammarState.CategoryLsit
-
-                        GrammarScreen(
+                        GrammarInfoScreen(
                             navController = navController,
-                            categoryPath = categoryPath,
-                            state = state,
                             grammarId = grammarId
                         )
                     }
 
-                    composable(
-                        route = Screen.AllList.route,
-                        arguments = listOf(
-                            navArgument(Screen.AllList.ARG_CATEGORY_PATH) { type = NavType.StringType },
-                            navArgument(Screen.AllList.ARG_ITEM_ID) { type = NavType.StringType },
-                            navArgument(Screen.AllList.ARG_STATE) { type = NavType.StringType }
-                        )
-                    ) { backStackEntry ->
-
-                        val categoryPath = backStackEntry.arguments
-                            ?.getString(Screen.AllList.ARG_CATEGORY_PATH)
-                            ?.let { Uri.decode(it) }
-                            ?: ""
-
-                        val itemId = backStackEntry.arguments
-                            ?.getString(Screen.AllList.ARG_ITEM_ID)
-                            ?.let { Uri.decode(it) }
-                            ?: ""
-
-                        val state: AllState = backStackEntry.arguments
-                            ?.getString(Screen.AllList.ARG_STATE)
-                            ?.let { Uri.decode(it) }
-                            ?.let { AllState.valueOf(it) }
-                            ?: AllState.CategoryLsit
-
-                        AllScreen(
-                            navController = navController,
-                            categoryPath = categoryPath,
-                            state = state,
-                            itemId = itemId
-                        )
-                    }
 
                     composable(
                         route = Screen.LearningRecap.route,

@@ -200,7 +200,6 @@ private fun DropdownList(
     }
 }
 
-
 @Composable
 fun CategoryListScreen(
     modifier: Modifier,
@@ -222,10 +221,7 @@ fun CategoryListScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-
-
         maps.forEach { (path, page) ->
-
             DropdownList(
                 context = context,
                 page = page,
