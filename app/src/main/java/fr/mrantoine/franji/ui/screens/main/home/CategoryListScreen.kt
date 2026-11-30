@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.mrantoine.franji.storage.MainPageItem
 import fr.mrantoine.franji.storage.MainPageStorage
+import fr.mrantoine.franji.ui.components.borderGradient
 import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.spaced
@@ -102,12 +103,14 @@ private fun DropdownList(
                         modifier = Modifier.weight(1f),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        val imageShape = RoundedCornerShape(24.dp)
                         Image(
                             bitmap = loadAsset(page.thumbnail, context),
                             contentDescription = null,
                             modifier = Modifier
                                 .height(64.dp)
-                                .clip(RoundedCornerShape(24.dp)),
+                                .clip(imageShape)
+                                .borderGradient(shape = imageShape),
                             contentScale = ContentScale.FillHeight
                         )
 
