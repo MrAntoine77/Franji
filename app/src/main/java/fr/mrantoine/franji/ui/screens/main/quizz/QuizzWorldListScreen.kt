@@ -66,7 +66,8 @@ fun QuizzWorldListScreen(
     fun WorldCard(
         world: WorldInfo,
         path: String,
-        progress: Float?
+        progress: Float?,
+        index: Int
     ) {
         val context = LocalContext.current
 
@@ -109,7 +110,7 @@ fun QuizzWorldListScreen(
 
                 Column {
                     Text(
-                        text = world.title,
+                        text = "$index. ${world.title}",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier
@@ -128,11 +129,6 @@ fun QuizzWorldListScreen(
                     )
 
                 }
-
-
-
-
-
                 Text(
                     text = "$progressPercent %",
                     style = MaterialTheme.typography.labelMedium,
@@ -207,7 +203,8 @@ fun QuizzWorldListScreen(
                     WorldCard(
                         world = world,
                         path = worldPath,
-                        progress = progress
+                        progress = progress,
+                        index = index + 1
                     )
                 }
             }
