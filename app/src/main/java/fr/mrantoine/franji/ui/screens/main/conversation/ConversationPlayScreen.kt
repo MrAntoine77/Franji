@@ -1,6 +1,5 @@
 package fr.mrantoine.franji.ui.screens.main.conversation
 
-import android.graphics.BitmapFactory
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -21,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +41,7 @@ import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.InfoBox
 import fr.mrantoine.franji.ui.components.SpeechBubble
 import fr.mrantoine.franji.ui.components.formatKana
+import fr.mrantoine.franji.ui.components.loadAsset
 
 @Composable
 fun ConversationPlayingScreen(
@@ -52,9 +51,6 @@ fun ConversationPlayingScreen(
     var waiting by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
-    fun loadAsset(path: String) = context.assets.open(path).use {
-        BitmapFactory.decodeStream(it).asImageBitmap()
-    }
 
     var conversation by remember { mutableStateOf(Conversation()) }
     var clickedChoices by remember { mutableStateOf<Set<ConversationElement>>(emptySet()) }
@@ -173,7 +169,7 @@ fun ConversationPlayingScreen(
                     .padding(innerPadding)
             ) {
                 Image(
-                    bitmap = loadAsset("conversations/bottom.png"),
+                    bitmap = loadAsset("conversations/bottom.png", context),
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -188,14 +184,14 @@ fun ConversationPlayingScreen(
                             .clipToBounds()
                     ) {
                         Image(
-                            bitmap = loadAsset("conversations/${convId}/background.png"),
+                            bitmap = loadAsset("conversations/${convId}/background.png", context),
                             contentDescription = null,
                             contentScale = ContentScale.FillWidth,
                             modifier = Modifier.align(Alignment.TopCenter)
                         )
 
                         Image(
-                            bitmap = loadAsset("conversations/${convId}/character.png"),
+                            bitmap = loadAsset("conversations/${convId}/character.png", context),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
@@ -206,9 +202,9 @@ fun ConversationPlayingScreen(
 
                         Box(
                             modifier = Modifier.padding(12.dp).align(Alignment.CenterEnd)
-                                .fillMaxWidth(0.7f).offset(y = -45.dp)
+                                .fillMaxWidth(0.7f).offset(y = (-45).dp)
                         ) {
-                            SpeechBubble() {
+                            SpeechBubble {
                                 ClickableAnimatedText(
                                     text = question.formatKana(true),
                                     fontSize = 17.sp,
@@ -222,7 +218,7 @@ fun ConversationPlayingScreen(
 
                         Box(modifier = Modifier.align(Alignment.BottomCenter)) {
                             Image(
-                                bitmap = loadAsset("conversations/${convId}/delimiter.png"),
+                                bitmap = loadAsset("conversations/${convId}/delimiter.png", context),
                                 contentDescription = null,
                                 contentScale = ContentScale.FillWidth,
                                 modifier = Modifier.fillMaxWidth()
