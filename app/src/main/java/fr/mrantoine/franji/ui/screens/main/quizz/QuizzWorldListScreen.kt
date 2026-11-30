@@ -46,6 +46,8 @@ import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.borderGradient
+import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 
@@ -103,7 +105,7 @@ fun QuizzWorldListScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(imageRatio)
+                    //.aspectRatio(imageRatio)
                     .clip(imageShape)
                     .padding(4.dp)
             ) {
@@ -114,19 +116,19 @@ fun QuizzWorldListScreen(
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
-                            .padding(horizontal = 13.dp)
+                            .padding(8.dp)
                     )
+
                     Image(
                         bitmap = thumbnailBitmap,
                         contentDescription = "${world.title} thumbnail",
-                        contentScale = ContentScale.Crop,
+                        contentScale = ContentScale.FillWidth,
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
                             .clip(imageShape)
-                            .border(3.dp, Color.White.copy(alpha = 0.30f), imageShape)
-                            .border(2.dp, Color.White.copy(alpha = 0.30f), imageShape)
-                            .border(1.dp, Color.White.copy(alpha = 0.30f), imageShape)
+                            .borderGradient(shape = imageShape)
                     )
+
 
                 }
                 Text(

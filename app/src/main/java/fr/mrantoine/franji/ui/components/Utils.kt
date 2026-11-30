@@ -2,7 +2,15 @@ package fr.mrantoine.franji.ui.components
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.border
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.unit.dp
 import dev.esnault.wanakana.core.Wanakana
 import fr.mrantoine.franji.storage.SettingsStorage
 
@@ -18,6 +26,14 @@ fun String.dropLastSegments(n: Int = 1): String =
 
 fun String.spaced(): String =
     replace('_', ' ')
+
+
+
+@Composable
+fun Modifier.borderGradient(color: Color = MaterialTheme.colorScheme.background, shape: Shape = RectangleShape) = this
+    .border(3.dp, color.copy(alpha = 0.15f), shape)
+    .border(2.dp, color.copy(alpha = 0.30f), shape)
+    .border(1.dp, color.copy(alpha = 0.50f), shape)
 
 fun loadAsset(path: String, context: Context) = context.assets.open(path).use {
     BitmapFactory.decodeStream(it).asImageBitmap()
