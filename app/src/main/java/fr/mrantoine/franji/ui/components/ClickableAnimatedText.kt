@@ -31,7 +31,7 @@ fun ClickableAnimatedText(
     modifier: Modifier = Modifier,
     fontSize: TextUnit = 16.sp,
     lineHeight: TextUnit = 16.sp,
-    fontWeight: FontWeight = FontWeight.Normal,
+    fontWeight: FontWeight = FontWeight.SemiBold,
     fontStyle: FontStyle = FontStyle.Normal,
     textAlign: TextAlign = TextAlign.Start,
     gradientDuration: Int = 1800,
