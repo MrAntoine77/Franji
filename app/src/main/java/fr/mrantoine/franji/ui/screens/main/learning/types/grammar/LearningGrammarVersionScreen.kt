@@ -33,7 +33,6 @@ import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun LearningGrammarVersionScreen(
@@ -65,7 +64,7 @@ fun LearningGrammarVersionScreen(
         color = MaterialTheme.colorScheme.primary,
         textColor = MaterialTheme.colorScheme.onPrimary
     )
-    Spacer(modifier = Modifier.height(Dimens.s))
+    Spacer(modifier = Modifier.height(8.dp))
     ClickableAnimatedText(
         text = hint,
         fontSize = 32.sp,
@@ -102,7 +101,7 @@ fun LearningGrammarVersionScreen(
                         lineHeight = 40.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = Dimens.l),
+                            .padding(top = 24.dp),
                         textAlign = TextAlign.Center
                     )
                     ClickableAnimatedText(
@@ -120,7 +119,7 @@ fun LearningGrammarVersionScreen(
                         lineHeight = 24.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = Dimens.l),
+                            .padding(top = 24.dp),
                         textAlign = TextAlign.Start
                     )
                     Text(
@@ -139,7 +138,7 @@ fun LearningGrammarVersionScreen(
                         lineHeight = 24.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = Dimens.l),
+                            .padding(top = 24.dp),
                         textAlign = TextAlign.Justify
                     )
                 }

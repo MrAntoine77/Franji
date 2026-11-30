@@ -31,7 +31,6 @@ import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun LearningVocabThemeScreen(
@@ -61,7 +60,7 @@ fun LearningVocabThemeScreen(
         color = MaterialTheme.colorScheme.primary,
         textColor = MaterialTheme.colorScheme.onPrimary
     )
-    Spacer(modifier = Modifier.height(Dimens.s))
+    Spacer(modifier = Modifier.height(8.dp))
     Text(
         text = hint,
         fontSize = 32.sp,
@@ -92,7 +91,7 @@ fun LearningVocabThemeScreen(
                         lineHeight = 56.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = Dimens.l),
+                            .padding(top = 24.dp),
                         textAlign = TextAlign.Center,
                         onClick = { TtsStorage.speak( lecture) }
                     )
@@ -101,7 +100,7 @@ fun LearningVocabThemeScreen(
                         fontSize = 20.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = Dimens.l),
+                            .padding(top = 24.dp),
                         textAlign = TextAlign.Center,
                         onClick = { TtsStorage.speak( lecture) }
                     )

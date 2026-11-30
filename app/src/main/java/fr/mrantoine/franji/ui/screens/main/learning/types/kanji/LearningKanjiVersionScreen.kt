@@ -34,7 +34,6 @@ import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.Lecture
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun LearningKanjiVersionScreen(
@@ -68,7 +67,7 @@ fun LearningKanjiVersionScreen(
         color = MaterialTheme.colorScheme.primary,
         textColor = MaterialTheme.colorScheme.onPrimary
     )
-    Spacer(modifier = Modifier.height(Dimens.s))
+    Spacer(modifier = Modifier.height(8.dp))
     ClickableAnimatedText(
         text = hint,
         fontSize = 32.sp,
@@ -110,7 +109,7 @@ fun LearningKanjiVersionScreen(
                         fontSize = 32.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = Dimens.l),
+                            .padding(bottom = 24.dp),
                         textAlign = TextAlign.Center
                     )
 

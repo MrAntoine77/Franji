@@ -34,7 +34,6 @@ import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun VocabCategoryItemScreen (
@@ -48,7 +47,7 @@ fun VocabCategoryItemScreen (
                 .clickable {
                     onClick()
                 }
-                .padding(vertical = Dimens.s)
+                .padding(vertical = 8.dp)
         ) {
             Text(
                 text = vocab.jp,

@@ -54,11 +54,6 @@ import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizCategoryStats
-import fr.mrantoine.franji.ui.theme.Dimens
-
-
-
-
 
 
 @Composable
@@ -142,7 +137,7 @@ fun LearningRecapScreen(
 
         Column(
             modifier = Modifier
-                .padding(Dimens.l)
+                .padding(24.dp)
                 .fillMaxWidth()
                 .padding(innerPadding),
             horizontalAlignment = Alignment.CenterHorizontally

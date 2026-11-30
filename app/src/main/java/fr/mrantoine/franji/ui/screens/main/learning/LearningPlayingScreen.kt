@@ -39,7 +39,6 @@ import fr.mrantoine.franji.ui.screens.main.learning.types.kanji.LearningKanjiThe
 import fr.mrantoine.franji.ui.screens.main.learning.types.kanji.LearningKanjiVersionScreen
 import fr.mrantoine.franji.ui.screens.main.learning.types.vocab.LearningVocabThemeScreen
 import fr.mrantoine.franji.ui.screens.main.learning.types.vocab.LearningVocabVersionScreen
-import fr.mrantoine.franji.ui.theme.Dimens
 
 enum class Mode {
     THEME,
@@ -186,7 +185,7 @@ fun LearningPlayingScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(Dimens.s))
+            Spacer(modifier = Modifier.height(8.dp))
 
             val current = cardsList.firstOrNull()
             if (current != null) {

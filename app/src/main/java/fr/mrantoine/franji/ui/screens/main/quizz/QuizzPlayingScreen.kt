@@ -37,7 +37,9 @@ import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
+import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.navigation.TopBar
+import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.quizz.grammar.QuizzGrammarFr3Jp
 import fr.mrantoine.franji.ui.screens.main.quizz.grammar.QuizzGrammarJp4Fr
 import fr.mrantoine.franji.ui.screens.main.quizz.kanji.QuizzKanjiDrawing
@@ -49,7 +51,6 @@ import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabFr4Jp
 import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabFr4Kana
 import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabJp4Fr
 import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabJp4Kana
-import fr.mrantoine.franji.ui.theme.Dimens
 import kotlinx.coroutines.delay
 import kotlin.math.ceil
 
@@ -135,7 +136,7 @@ fun QuizzProgressDots(
         state = listState,
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = Dimens.s),
+            .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         items(count = total) { i ->
@@ -173,12 +174,12 @@ fun QuizzPlayingScreen(
 
     BackHandler {
         if (backPressedOnce) {
-            navController.navigate(Screen.QuizzWorldList.route)
+            navController.navigate(Screen.QuizzRecap.route(categoryPath))
         } else {
             backPressedOnce = true
             Toast.makeText(
                 context,
-                "Appuyez encore pour quitter. Les données non sauvegardées seront perdues.",
+                "Appuyez encore pour quitter (données perdues).",
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -190,7 +191,7 @@ fun QuizzPlayingScreen(
             val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             TopBar(
                 modifier = Modifier.statusBarsPadding(),
-                title = categoryPath.uppercase().replace("/", " "),
+                title = categoryPath.lastSegment().spaced(),
                 showBack = true,
                 showMenu = false,
                 onBackClick = { backDispatcher?.onBackPressed() },
@@ -257,7 +258,7 @@ fun QuizzPlayingScreen(
         Column(
             modifier = Modifier
                 .padding(innerPadding)
-                .padding(horizontal = Dimens.s)
+                .padding(horizontal = 8.dp)
         ) {
             QuizzProgressDots(
                 total = quizzList.size,

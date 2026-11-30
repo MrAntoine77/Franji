@@ -29,7 +29,6 @@ import fr.mrantoine.franji.ui.components.DrawArea
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun QuizzKanjiDrawing(
@@ -61,7 +60,7 @@ fun QuizzKanjiDrawing(
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(Dimens.xxxl))
+        Spacer(modifier = Modifier.height(64.dp))
 
         Text(
             text = kanji.main_lecture.fr.replaceFirstChar { it.uppercase() },

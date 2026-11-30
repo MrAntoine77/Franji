@@ -32,7 +32,6 @@ import fr.mrantoine.franji.storage.Grammar
 import fr.mrantoine.franji.storage.Kanji
 import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.Vocab
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun KanjiGrid9Jp(

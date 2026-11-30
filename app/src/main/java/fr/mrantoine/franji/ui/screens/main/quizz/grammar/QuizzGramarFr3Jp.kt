@@ -39,7 +39,6 @@ import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
 import fr.mrantoine.franji.ui.components.PickButton
 import fr.mrantoine.franji.ui.components.ThemeButton
-import fr.mrantoine.franji.ui.theme.Dimens
 import java.util.UUID
 
 private data class SelectableItem(
@@ -222,7 +221,7 @@ fun QuizzGrammarFr3Jp(
                     textAlign = TextAlign.Center,
                     fontSize = 28.sp
                 )
-                Spacer(modifier = Modifier.width(Dimens.s))
+                Spacer(modifier = Modifier.width(8.dp))
                 if(!isRevealed) {
                     HighlightedText(
                         text = splitAndMask(grammarItem.jp).joinToString(" "),
@@ -231,7 +230,7 @@ fun QuizzGrammarFr3Jp(
                         fontSize = 32.sp,
                         lineHeight = 36.sp
                         )
-                    Spacer(modifier = Modifier.width(Dimens.s))
+                    Spacer(modifier = Modifier.width(8.dp))
                     selectableCardFlow(
                         items = elementsList,
                         target = grammarItem.elements.jp,

@@ -19,7 +19,6 @@ import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.*
 import fr.mrantoine.franji.ui.components.Lottie
-import fr.mrantoine.franji.ui.theme.Dimens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -147,7 +146,7 @@ fun SplashScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(Dimens.s))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = "Franji",

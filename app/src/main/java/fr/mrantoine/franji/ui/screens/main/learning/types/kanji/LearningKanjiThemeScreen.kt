@@ -35,7 +35,6 @@ import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.Lecture
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun LearningKanjiThemeScreen(
@@ -69,7 +68,7 @@ fun LearningKanjiThemeScreen(
         color = MaterialTheme.colorScheme.primary,
         textColor = MaterialTheme.colorScheme.onPrimary
     )
-    Spacer(modifier = Modifier.height(Dimens.s))
+    Spacer(modifier = Modifier.height(8.dp))
     Text(
         text = hint,
         fontSize = 32.sp,

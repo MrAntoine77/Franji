@@ -37,7 +37,6 @@ import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
-import fr.mrantoine.franji.ui.theme.Dimens
 
 
 @Composable
@@ -48,7 +47,7 @@ fun KanjiCategoryItemScreen(
     Box(
         modifier = Modifier
             .aspectRatio(1f)
-            .padding(Dimens.s)
+            .padding(8.dp)
             .clickable {
                 onClick()
             },

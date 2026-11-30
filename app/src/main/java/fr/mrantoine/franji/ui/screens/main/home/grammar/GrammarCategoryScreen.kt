@@ -35,8 +35,6 @@ import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
-import fr.mrantoine.franji.ui.theme.Dimens
-
 
 
 @Composable
@@ -52,8 +50,8 @@ fun GrammarCategoryItemScreen(
                     onClick()
                 }
                 .padding(
-                    top = Dimens.s,
-                    bottom = Dimens.s
+                    top = 8.dp,
+                    bottom = 8.dp
                 ),
         ) {
             Text(

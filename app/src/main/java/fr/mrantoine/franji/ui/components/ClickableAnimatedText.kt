@@ -40,7 +40,6 @@ fun ClickableAnimatedText(
     var isClicked by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    // Animation de couleur
     val animatedColor by animateColorAsState(
         targetValue = if (isClicked) clickedColor else color,
         animationSpec = tween(

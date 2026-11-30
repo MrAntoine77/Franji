@@ -40,7 +40,6 @@ import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun KanjiInfoScreen(
@@ -131,7 +130,7 @@ fun KanjiInfoScreen(
                                         Screen.VocabInfo.route(vocabId)
                                     )
                                 }
-                                .padding(vertical = Dimens.s, horizontal = 16.dp),
+                                .padding(vertical = 8.dp, horizontal = 16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             HighlightedText(

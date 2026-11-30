@@ -20,7 +20,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import fr.mrantoine.franji.ui.theme.Dimens
 
 @Composable
 fun CardTypeTag(
@@ -39,7 +38,7 @@ fun CardTypeTag(
                     color = color,
                     shape = RoundedCornerShape(16.dp)
                 )
-                .padding(horizontal = Dimens.s),
+                .padding(horizontal = 8.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
