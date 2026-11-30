@@ -78,7 +78,7 @@
     {
         "id": "vocab8",
         "fr": "ouvrir",
-        "jp": "開ける・明ける",
+        "jp": "開ける",
         "lecture": "あける",
         "kanji": [
             "kanji116",
@@ -341,7 +341,7 @@
     {
         "id": "vocab16",
         "fr": "tiède, chaud",
-        "jp": "温かい・暖かい",
+        "jp": "温かい",
         "lecture": "あたたかい",
         "kanji": [
             "kanji865",
@@ -652,7 +652,7 @@
         "id": "vocab34",
         "fr": "excès, trop plein, surplus",
         "jp": "余り",
-        "lecture": "あんまり・あまり",
+        "lecture": "あまり",
         "kanji": [
             "kanji857"
         ],
@@ -662,7 +662,7 @@
         "id": "vocab35",
         "fr": "plaisant, agréable, bien",
         "jp": "良い",
-        "lecture": "いい・よい",
+        "lecture": "いい",
         "kanji": [
             "kanji464"
         ],
@@ -682,7 +682,7 @@
         "id": "vocab37",
         "fr": "aller",
         "jp": "行く",
-        "lecture": "いく・ゆく",
+        "lecture": "いく",
         "kanji": [
             "kanji50"
         ],
@@ -1333,7 +1333,7 @@
     {
         "id": "vocab53",
         "fr": "désagréable, déplaisant",
-        "jp": "嫌・否",
+        "jp": "嫌",
         "lecture": "いや",
         "kanji": [
             "kanji2157",
@@ -1447,8 +1447,8 @@
     },
     {
         "id": "vocab62",
-        "fr": "maison (sa), chez soi",
-        "jp": "家・内",
+        "fr": "sa maison, chez soi",
+        "jp": "内",
         "lecture": "うち",
         "kanji": [
             "kanji385",
@@ -1945,7 +1945,7 @@
         "id": "vocab93",
         "fr": "avant-hier",
         "jp": "一昨日",
-        "lecture": "おととい・いっさくじつ",
+        "lecture": "おととい",
         "kanji": [
             "kanji1",
             "kanji2520",
@@ -2075,7 +2075,7 @@
         "id": "vocab94",
         "fr": "l'année avant l'année dernière, il y a 2 ans",
         "jp": "一昨年",
-        "lecture": "おととし・いっさくねん",
+        "lecture": "おととし",
         "kanji": [
             "kanji1",
             "kanji2520",
@@ -3092,7 +3092,7 @@
     },
     {
         "id": "vocab132",
-        "fr": "famille (sa), maison (sa)",
+        "fr": "sa famille, sa maison",
         "jp": "家庭",
         "lecture": "かてい",
         "kanji": [
