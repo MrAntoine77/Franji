@@ -98,7 +98,10 @@ fun QuizzKanjiDrawing(
             ThemeButton(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 text = "Passer",
-                onClick = { isRevealed.value = true }
+                onClick = {
+                    isRevealed.value = true
+                    TtsStorage.speak(kanji.main_lecture.kana)
+                }
             )
         }
     }

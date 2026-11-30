@@ -38,6 +38,7 @@ import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
 import fr.mrantoine.franji.ui.components.ProgressBar
+import fr.mrantoine.franji.ui.components.SideConfetti
 import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 
@@ -201,5 +202,8 @@ fun QuizzFinishScreen(
                 flowerSize = 24.dp
             )
         }
+    }
+    if(stars == 3) {
+        SideConfetti()
     }
 }
