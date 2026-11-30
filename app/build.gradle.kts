@@ -68,7 +68,8 @@ dependencies {
     // Kana
     implementation("dev.esnault.wanakana:wanakana-core:1.1.1")
 
-
+    //Icons
+    implementation("androidx.compose.material:material-icons-extended")
 
     // Ktor client
     implementation("io.ktor:ktor-client-core:2.3.5")

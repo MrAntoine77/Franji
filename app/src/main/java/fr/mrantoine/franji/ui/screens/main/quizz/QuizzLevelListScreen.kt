@@ -131,7 +131,7 @@ fun QuizzLevelListScreen(
                             .fillMaxWidth()
                             .clip(cardShape)
                             .background(color = MaterialTheme.colorScheme.background)
-                            .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+                            .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 8.dp),
@@ -160,7 +160,7 @@ fun QuizzLevelListScreen(
                             .fillMaxWidth()
                             .clip(cardShape)
                             .background(color = MaterialTheme.colorScheme.background)
-                            .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+                            .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
                     ) {
                         Column(
                             modifier = Modifier
@@ -180,7 +180,7 @@ fun QuizzLevelListScreen(
                                                 .aspectRatio(1f)
                                                 .clip(cardShape)
                                                 .background(color = MaterialTheme.colorScheme.background)
-                                                .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+                                                .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
                                                 .clickable { navController.navigate(Screen.QuizzRecap.route(path)) },
                                             contentAlignment = Alignment.Center
                                         ) {

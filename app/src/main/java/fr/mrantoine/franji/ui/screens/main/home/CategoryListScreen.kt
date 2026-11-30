@@ -86,7 +86,7 @@ private fun DropdownList(
             .fillMaxWidth()
             .clip(cardShape)
             .background(color = MaterialTheme.colorScheme.background)
-            .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+            .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
 
     ) {
         Column {

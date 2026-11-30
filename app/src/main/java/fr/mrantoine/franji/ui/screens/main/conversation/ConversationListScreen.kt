@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -61,7 +60,7 @@ private fun ClickableBox(
             .fillMaxWidth()
             .height(64.dp)
             .background(backgroundColor, shape = RoundedCornerShape(12.dp))
-            .border(1.dp, MaterialTheme.colorScheme.surface, shape)
+            .border(2.dp, MaterialTheme.colorScheme.surface, shape)
             .clickable { onClick() }
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.CenterStart

@@ -31,6 +31,7 @@ import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.DrawArea
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.Lecture
 import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
@@ -76,12 +77,10 @@ fun LearningKanjiThemeScreen(
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth()
     )
-    HorizontalDivider(
-        color = MaterialTheme.colorScheme.secondary,
-        thickness = 1.dp,
-        modifier = Modifier.fillMaxWidth()
+    FlowerDivider(
+        modifier = Modifier.padding(horizontal = 16.dp)
     )
-
+    Spacer(modifier = Modifier.height(8.dp))
     if(!isRevealed.value){
         DrawArea(kanji.angles, isRevealed, lottie)
     }

@@ -92,7 +92,7 @@ fun QuizzWorldListScreen(
                 .fillMaxWidth()
                 .clip(cardShape)
                 .background(color = MaterialTheme.colorScheme.background)
-                .border(1.dp, MaterialTheme.colorScheme.surface, cardShape)
+                .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
                 .clickable {
                     navController.navigate(Screen.QuizzLevelList.route(
                         worldPath = path
@@ -111,8 +111,8 @@ fun QuizzWorldListScreen(
                 Column {
                     Text(
                         text = "$index. ${world.title}",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .padding(horizontal = 13.dp)
                     )

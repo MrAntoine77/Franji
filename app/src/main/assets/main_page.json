@@ -52,7 +52,7 @@
     "packs": []
   },
   "Kanji/Radicaux": {
-    "name": "Composants et radicaux",
+    "name": "Composants",
     "description": "Maîtrisez les kanji essentiels à la grammaire",
     "categories": ["kanji"],
     "thumbnail": "quizz/world1_thumbnail.png",

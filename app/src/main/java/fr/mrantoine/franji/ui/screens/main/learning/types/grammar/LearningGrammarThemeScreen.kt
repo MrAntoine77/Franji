@@ -31,6 +31,7 @@ import fr.mrantoine.franji.storage.GrammarStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
 import fr.mrantoine.franji.ui.theme.Dimens
 
@@ -72,12 +73,10 @@ fun LearningGrammarThemeScreen(
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth()
     )
-    HorizontalDivider(
-        color = MaterialTheme.colorScheme.secondary,
-        thickness = 1.dp,
-        modifier = Modifier.fillMaxWidth()
+    FlowerDivider(
+        modifier = Modifier.padding(horizontal = 16.dp)
     )
-
+    Spacer(modifier = Modifier.height(8.dp))
 
     if(isRevealed.value) {
         LazyColumn(
