@@ -47,7 +47,7 @@ fun LearningKanjiVersionScreen(
     val context = LocalContext.current
 
     val hint = kanji.kanji
-    val jp = kanji.main_lecture.kana.formatKana()
+    val jp = kanji.main_lecture.kana
     val fr: String =  kanji.main_lecture.fr
 
     LaunchedEffect(cardId) {
@@ -96,7 +96,7 @@ fun LearningKanjiVersionScreen(
                         speed = 2f
                     )
                     ClickableAnimatedText(
-                        text = jp,
+                        text = jp.formatKana(),
                         fontSize = 32.sp,
                         modifier = Modifier
                             .fillMaxWidth()
