@@ -1,17 +1,28 @@
 package fr.mrantoine.franji.ui.screens.main.conversation
 
+import android.content.Context
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -22,12 +33,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.ConversationStorage
+import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 
@@ -35,26 +49,48 @@ import fr.mrantoine.franji.ui.components.navigation.TopBar
 @Composable
 fun ClickableBox(
     text: String,
-    backgroundColor: Color = MaterialTheme.colorScheme.primary,
-    textColor: Color = MaterialTheme.colorScheme.onPrimary,
-    onClick: () -> Unit
+    backgroundColor: Color = MaterialTheme.colorScheme.background,
+    context: Context,
+    onClick: () -> Unit,
+    convId: String
 ) {
+    val shape = RoundedCornerShape(16.dp)
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(64.dp)
             .background(backgroundColor, shape = RoundedCornerShape(12.dp))
+            .border(1.dp, MaterialTheme.colorScheme.surface, shape)
             .clickable { onClick() }
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 12.dp),
         contentAlignment = Alignment.CenterStart
     ) {
-        Text(
-            text = text,
-            color = textColor,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 16.sp,
-            style = MaterialTheme.typography.bodyMedium
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                bitmap = loadAsset("conversations/conv1/icon.png", context),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(60.dp)
+            )
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Text(
+                text = text,
+                modifier = Modifier.weight(1f),
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp,
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null
+            )
+        }
     }
 }
 
@@ -63,6 +99,7 @@ fun ConversationListScreen(
     navController: NavController
 ) {
 
+    val context = LocalContext.current
     val idList = remember { mutableStateListOf<String>() }
 
     LaunchedEffect(Unit) {
@@ -102,6 +139,8 @@ fun ConversationListScreen(
                 ClickableBox(
                     text = conversation?.title ?: "",
                     onClick = { navController.navigate(Screen.ConversationPlaying.route(id)) },
+                    context = context,
+                    convId = id
                 )
             }
         }
