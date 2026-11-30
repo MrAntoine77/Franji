@@ -1,7 +1,10 @@
 package fr.mrantoine.franji.ui.screens.main.learning
 
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,11 +27,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.TtsStorage
-import fr.mrantoine.franji.ui.components.navigation.EaseBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.screens.main.learning.types.grammar.LearningGrammarThemeScreen
 import fr.mrantoine.franji.ui.screens.main.learning.types.grammar.LearningGrammarVersionScreen
@@ -44,6 +49,31 @@ enum class Mode {
     THEME,
     VERSION,
     BOTH
+}
+
+@Composable
+private fun BottomBarItem(
+    modifier: Modifier,
+    color: Color,
+    textColor: Color,
+    text: String,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(color)
+            .clickable { onClick() }
+            .height(64.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            color = textColor,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Normal
+        )
+    }
 }
 
 fun buildLearningList(idList: List<String>, mode: Mode): MutableList<Pair<String, Mode>> {
@@ -105,13 +135,6 @@ fun LearningPlayingScreen(
         }
     }
 
-    val difficulties: Map<String, Pair<Color, () -> Unit>> = if (isRevealed.value) mapOf(
-        "Revoir" to (Color(0xFFF44336) to { nextCard(false) }),
-        "OK" to (Color(0xFF4CAF50) to { nextCard(true) })
-    ) else mapOf(
-        "Révéler" to (MaterialTheme.colorScheme.primary to { isRevealed.value = true })
-    )
-
     Scaffold(
         topBar = {
             val backDispatcher =
@@ -126,10 +149,40 @@ fun LearningPlayingScreen(
             )
         },
         bottomBar = {
-            EaseBar(
-                modifier = Modifier.navigationBarsPadding(),
-                items = difficulties
-            )
+            Row(
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.Top
+            ) {
+                if(isRevealed.value) {
+
+                    BottomBarItem(
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.tertiary,
+                        textColor = MaterialTheme.colorScheme.onBackground,
+                        text = "Revoir",
+                        onClick = { nextCard(false) }
+                    )
+
+                    BottomBarItem(
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.primary,
+                        textColor = MaterialTheme.colorScheme.background,
+                        text = "OK !",
+                        onClick = { nextCard(true) }
+                    )
+                }
+                else {
+                    BottomBarItem(
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.primary,
+                        textColor = MaterialTheme.colorScheme.background,
+                        text = "Révéler",
+                        onClick = { isRevealed.value = true }
+                    )
+                }
+            }
         }
     ) { innerPadding ->
 
@@ -137,7 +190,7 @@ fun LearningPlayingScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = Dimens.s),
+                    .padding(start = 8.dp),
                 horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
