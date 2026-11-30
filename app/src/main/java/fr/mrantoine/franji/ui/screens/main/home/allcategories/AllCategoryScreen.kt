@@ -37,7 +37,7 @@ import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.grammar.GrammarCategoryItemScreen
-import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiCategoryContentScreen
+import fr.mrantoine.franji.ui.screens.main.home.kanji.KanjiCategoryItemScreen
 import fr.mrantoine.franji.ui.screens.main.home.vocab.VocabCategoryItemScreen
 
 
@@ -140,7 +140,7 @@ fun AllCategoryScreen(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(kanjiList, key = { "kanji_${it.id}" }) { kanji ->
-                        KanjiCategoryContentScreen(
+                        KanjiCategoryItemScreen(
                             kanji = kanji,
                             onClick = onClick
                         )

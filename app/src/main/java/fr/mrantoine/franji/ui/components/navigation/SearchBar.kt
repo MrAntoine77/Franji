@@ -72,7 +72,7 @@ fun SearchBar(
 
         )
 
-        Spacer(modifier = Modifier.width(Dimens.s))
+        Spacer(modifier = Modifier.width(8.dp))
 
         IconButton(
             onClick = onSettingsClick,

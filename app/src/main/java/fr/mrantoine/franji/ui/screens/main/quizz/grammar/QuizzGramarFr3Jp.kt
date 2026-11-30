@@ -42,7 +42,7 @@ import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.theme.Dimens
 import java.util.UUID
 
-data class SelectableItem(
+private data class SelectableItem(
     val id: String? = null,
     val label: String = ""
 )

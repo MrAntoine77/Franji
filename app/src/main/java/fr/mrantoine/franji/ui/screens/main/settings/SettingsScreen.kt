@@ -33,7 +33,7 @@ import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 
 
-data class SettingItem(
+private data class SettingItem(
     val title: String,
     val checked: Boolean,
     val onToggle: (Boolean) -> Unit

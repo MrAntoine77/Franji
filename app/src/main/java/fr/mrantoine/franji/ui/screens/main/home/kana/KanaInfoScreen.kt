@@ -32,16 +32,8 @@ import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.Lottie
 
-data class Elt(
-    val jp: String,
-    val fr: String,
-    val angles: List<Float>,
-    val id: String
-)
-
-
 @Composable
-fun KanaViewer(
+private fun KanaViewer(
     kana: Kana,
     modifier: Modifier = Modifier
 ) {

@@ -29,7 +29,7 @@ enum class AllState {
     Search
 }
 
-fun allInfoScreen(
+private fun allInfoScreen(
     navController: NavController,
     itemId: String
 ) {

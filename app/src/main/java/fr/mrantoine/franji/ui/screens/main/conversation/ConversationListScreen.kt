@@ -49,12 +49,11 @@ import fr.mrantoine.franji.ui.components.navigation.TopBar
 
 
 @Composable
-fun ClickableBox(
+private fun ClickableBox(
     text: String,
     backgroundColor: Color = MaterialTheme.colorScheme.background,
     context: Context,
     onClick: () -> Unit,
-    convId: String
 ) {
     val shape = RoundedCornerShape(16.dp)
     Box(
@@ -142,8 +141,7 @@ fun ConversationListScreen(
                 ClickableBox(
                     text = conversation?.title ?: "",
                     onClick = { navController.navigate(Screen.ConversationPlaying.route(id)) },
-                    context = context,
-                    convId = id
+                    context = context
                 )
             }
         }

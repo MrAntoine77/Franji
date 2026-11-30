@@ -54,7 +54,7 @@ import fr.mrantoine.franji.ui.components.spaced
 
 
 @Composable
-fun QuizCategoryStats(
+private fun QuizCategoryStats(
     kanjiCount: Int,
     vocabCount: Int,
     grammarCount: Int

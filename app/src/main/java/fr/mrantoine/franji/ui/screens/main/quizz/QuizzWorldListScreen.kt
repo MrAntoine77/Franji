@@ -85,12 +85,6 @@ fun QuizzWorldListScreen(
         val cardShape = RoundedCornerShape(24.dp)
         val imageShape = RoundedCornerShape(24.dp)
         val badgeShape = RoundedCornerShape(12.dp)
-        val textShape = RoundedCornerShape(
-            topStart = 0.dp,
-            topEnd = 0.dp,
-            bottomEnd = 16.dp,
-            bottomStart = 0.dp
-        )
 
         Box(
             modifier = Modifier
@@ -113,7 +107,7 @@ fun QuizzWorldListScreen(
                     .padding(4.dp)
             ) {
 
-                Column() {
+                Column {
                     Text(
                         text = world.title,
                         fontSize = 16.sp,

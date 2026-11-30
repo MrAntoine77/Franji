@@ -53,7 +53,7 @@ import fr.mrantoine.franji.ui.components.spaced
 
 
 
-fun Modifier.blockParentScroll(): Modifier = composed {
+private fun Modifier.blockParentScroll(): Modifier = composed {
     val connection = remember {
         object : NestedScrollConnection {
             override fun onPostScroll(
@@ -72,7 +72,7 @@ fun Modifier.blockParentScroll(): Modifier = composed {
 
 
 @Composable
-fun DropdownList(
+private fun DropdownList(
     context: Context,
     page: MainPageItem,
     onClick: (String) -> Unit,
