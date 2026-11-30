@@ -24,7 +24,7 @@ fun ProgressBar(
     height: Dp = 8.dp,
     cornerRadius: Dp = 999.dp,
     color: Color = MaterialTheme.colorScheme.primary,
-    bgColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = .3f)
+    bgColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = .2f)
 ) {
     val clampedProgress = progress.coerceIn(0f, 1f)
 

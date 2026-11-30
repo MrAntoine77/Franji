@@ -210,16 +210,15 @@ fun QuizzLevelListScreen(
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
                                                         repeat(3) { i ->
-                                                            Image(
-                                                                bitmap = flowerBitmap,
-                                                                contentDescription = "Flower divider",
-                                                                modifier = Modifier.size(16.dp),
-                                                                contentScale = ContentScale.Fit,
-                                                                colorFilter = ColorFilter.tint(
-                                                                    if (i < stars) MaterialTheme.colorScheme.secondary
-                                                                    else MaterialTheme.colorScheme.surface
+                                                            if(i < stars) {
+                                                                Image(
+                                                                    bitmap = flowerBitmap,
+                                                                    contentDescription = "Flower divider",
+                                                                    modifier = Modifier.size(16.dp),
+                                                                    contentScale = ContentScale.Fit,
+                                                                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
                                                                 )
-                                                            )
+                                                            }
                                                         }
                                                     }
                                                 }

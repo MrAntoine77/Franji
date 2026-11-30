@@ -25,8 +25,7 @@ val LightColorScheme = lightColorScheme(
     onBackground = Color(0xFF59382C),
     secondary = Color(0xFFFDA5AC),
     tertiary = Color(0xFFFFC6BD),
-
-    surface = Color(0xFFFFD4CE)
+    surface = Color(0xFFFFDBD7)
 
 
 )
