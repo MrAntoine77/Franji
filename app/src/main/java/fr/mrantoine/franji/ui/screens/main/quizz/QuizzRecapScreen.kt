@@ -136,12 +136,8 @@ fun QuizzRecapScreen(
     }
 
 
-    var dataLoaded by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        launch {
-            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
-            dataLoaded = true
-        }
+
 
         val ids = CategoryStorage.getCategoryByPath(context, levelPath).toList()
         kanjiCount = ids.count { it.startsWith("kanji") }
@@ -270,7 +266,6 @@ fun QuizzRecapScreen(
                     onClick = {
                         navController.navigate(Screen.QuizzPlaying.route(levelPath))
                     },
-                    loading = !dataLoaded
                 )
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -280,7 +275,6 @@ fun QuizzRecapScreen(
                     onClick = {
                         navController.navigate(Screen.LearningRecap.route(levelPath))
                     },
-                    loading = !dataLoaded
                 )
                 Spacer(modifier = Modifier.weight(1f))
             }

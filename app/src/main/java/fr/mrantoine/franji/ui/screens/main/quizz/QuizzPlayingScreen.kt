@@ -229,8 +229,6 @@ fun QuizzPlayingScreen(
         }
 
         LaunchedEffect(Unit) {
-            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
-
             val ids = CategoryStorage.getCategoryByPath(context, categoryPath).toList().shuffled()
             val built = buildQuizz(context = context, listId = ids)
             quizzList = built

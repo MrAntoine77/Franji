@@ -74,12 +74,7 @@ fun QuizzLevelListScreen(
     }
 
     LaunchedEffect(Unit) {
-        launch {
-            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
-        }
-
         worldInfo = CategoryStorage.getWorldInfo(worldPath)?: WorldInfo()
-
         worldProgress = ProgressStorage.getWorldProgress(worldPath)
         levelProgress = ProgressStorage.getLevelProgress(worldPath)
     }
