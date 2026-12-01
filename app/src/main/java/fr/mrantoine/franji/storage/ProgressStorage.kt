@@ -68,7 +68,7 @@ object ProgressStorage {
     ) {
         Log.i("DEBUG_tag", "LoadAll Progress")
         loadCache(context)
-        val levels = CategoryStorage.getKeys(context, "Quizz")
+        val levels = CategoryStorage.getKeys(context).filter { "Monde" in it }
         levels.forEach { path ->
             progressCache.putIfAbsent(path, 0f)
         }

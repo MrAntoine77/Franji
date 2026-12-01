@@ -153,7 +153,7 @@ object CategoryStorage {
     ) {
         Log.i("DEBUG_tag", "└ LoadAll loadAllKeys")
 
-        val keys = (1..20).map { "Quizz/Monde_$it" } + "Kana"
+        val keys = (1..20).map { "Monde_$it" } + "Kana"
 
         keys.forEach { key ->
             getKeys(context, key)

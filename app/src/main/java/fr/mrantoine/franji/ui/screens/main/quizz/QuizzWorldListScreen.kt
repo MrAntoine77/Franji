@@ -158,7 +158,7 @@ fun QuizzWorldListScreen(
     }
 
     LaunchedEffect(Unit) {
-        worldPaths = CategoryStorage.getWorldPaths(context, "Quizz/Monde")
+        worldPaths = CategoryStorage.getWorldPaths(context, "Monde")
         worldInfos = CategoryStorage.getAllWorldInfos(context)
         worldProgress = ProgressStorage.getAllWorldProgress()
     }
