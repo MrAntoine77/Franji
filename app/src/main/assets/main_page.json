@@ -36,33 +36,5 @@
       "Monde_19",
       "Monde_20"
     ]
-  },
-  "Kanji/JLPT": {
-    "name": "JLPT",
-    "description": "Étudiez les kanji par niveau, du N5 au N1",
-    "categories": ["kanji"],
-    "thumbnail": "quizz/world1_thumbnail.png",
-    "packs": []
-  },
-  "Kanji/Themes": {
-    "name": "Thèmes",
-    "description": "Apprenez les kanji regroupés par thème",
-    "categories": ["kanji"],
-    "thumbnail": "quizz/world1_thumbnail.png",
-    "packs": []
-  },
-  "Kanji/Radicaux": {
-    "name": "Composants",
-    "description": "Maîtrisez les kanji essentiels à la grammaire",
-    "categories": ["kanji"],
-    "thumbnail": "quizz/world1_thumbnail.png",
-    "packs": []
-  },
-  "Kanji/Favoris": {
-    "name": "Favoris",
-    "description": "Retrouvez les kanji que vous avez mis de côté",
-    "categories": ["kanji"],
-    "thumbnail": "quizz/world1_thumbnail.png",
-    "packs": []
   }
 }
