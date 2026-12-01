@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.settings
 
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
@@ -43,6 +44,8 @@ private data class SettingItem(
 fun SettingsScreen(
     navController: NavController,
 ) {
+    Log.v("DEBUG_tag", "SETTINGS SCREEN")
+
     val context = LocalContext.current
 
     var isEdited by remember { mutableStateOf(false) }

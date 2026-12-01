@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.ui.screens.main.conversation
 
 import android.content.Context
+import android.util.Log
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
+import fr.mrantoine.franji.storage.Conversation
 import fr.mrantoine.franji.storage.ConversationStorage
 import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
@@ -98,13 +100,15 @@ private fun ClickableBox(
 fun ConversationListScreen(
     navController: NavController
 ) {
+    Log.v("DEBUG_tag", "CONVERSATION LIST SCREEN")
 
     val context = LocalContext.current
     val idList = remember { mutableStateListOf<String>() }
 
     LaunchedEffect(Unit) {
         idList.clear()
-        idList.addAll(ConversationStorage.getConversationsIds())
+        val ids = ConversationStorage.getConversationsIds()
+        idList.addAll(ids)
     }
 
     Scaffold(

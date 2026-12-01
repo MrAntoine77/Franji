@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.kanji
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,7 +41,7 @@ import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 
 
 @Composable
-fun KanjiCategoryItemScreen(
+fun KanjiCategoryItem(
     kanji: Kanji,
     onClick: () -> Unit,
 ) {
@@ -68,6 +69,8 @@ fun KanjiCategoryScreen(
     navController: NavController,
     categoryPath: String,
 ) {
+    Log.v("DEBUG_tag", "KANJI CATEGORY SCREEN - $categoryPath")
+
     val context = LocalContext.current
 
     var kanjiList by remember { mutableStateOf<List<Kanji>>(emptyList()) }
@@ -124,7 +127,7 @@ fun KanjiCategoryScreen(
                 }
 
                 items(kanjiList, key = { it.id }) { kanji ->
-                    KanjiCategoryItemScreen(
+                    KanjiCategoryItem(
                         kanji = kanji,
                         onClick = {
                             navController.navigate(Screen.KanjiInfo.route(kanji.id))

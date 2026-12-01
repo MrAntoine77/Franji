@@ -3,6 +3,7 @@ package fr.mrantoine.franji.ui.screens.main.learning
 
 import android.content.Context
 import android.graphics.drawable.Icon
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
@@ -105,6 +106,7 @@ fun LearningRecapScreen(
     navController: NavController,
     cardsPath: String
 ) {
+    Log.v("DEBUG_tag", "LEARNING RECAP SCREEN - $cardsPath")
 
     var cardsList by remember { mutableStateOf(emptyArray<String>()) }
     var mode by remember { mutableStateOf(Mode.THEME) }

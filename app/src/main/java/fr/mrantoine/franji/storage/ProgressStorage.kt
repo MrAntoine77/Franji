@@ -2,6 +2,7 @@ package fr.mrantoine.franji.storage
 
 import android.content.Context
 import android.util.JsonReader
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -29,9 +30,7 @@ object ProgressStorage {
 
     fun getProgressByPrefix(prefix: String): Float {
         val matching = progressCache.filterKeys { it.startsWith(prefix) }.values
-
         if (matching.isEmpty()) return 0f
-
         return matching.average().toFloat()
     }
 
@@ -49,8 +48,9 @@ object ProgressStorage {
 
     fun loadAll(context: Context
     ) {
+        Log.i("DEBUG_tag", "LoadAll Progress")
+        loadCache(context)
         val levels = CategoryStorage.getKeys(context, "Quizz")
-        print(levels)
         levels.forEach { path ->
             progressCache.putIfAbsent(path, 0f)
         }
@@ -62,6 +62,8 @@ object ProgressStorage {
     private val cache_file_path = "progress_cache.json"
 
     fun clearCache(context: Context) {
+        Log.i("DEBUG_tag", "Progress clear cache")
+
         progressCache.clear()
 
         val cacheFile = File(context.filesDir, cache_file_path)
@@ -71,6 +73,8 @@ object ProgressStorage {
     }
 
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Progress save cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
 
         val serializableCache = ProgressCache(
@@ -82,6 +86,8 @@ object ProgressStorage {
     }
 
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Progress load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 

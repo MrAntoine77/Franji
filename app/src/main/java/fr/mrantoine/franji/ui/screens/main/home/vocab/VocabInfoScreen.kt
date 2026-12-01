@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.vocab
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,6 +52,8 @@ fun VocabInfoScreen(
     navController: NavController,
     vocabId: String
 ) {
+    Log.v("DEBUG_tag", "VOCAB INFO SCREEN - $vocabId")
+
     val scrollState = rememberLazyListState()
     var vocab by remember { mutableStateOf(Vocab()) }
     val context = LocalContext.current

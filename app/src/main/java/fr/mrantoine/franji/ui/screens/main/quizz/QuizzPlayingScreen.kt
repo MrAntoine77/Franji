@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.ui.screens.main.quizz
 
 import android.content.Context
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.DispatchStorage
 import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.SettingsStorage
 import fr.mrantoine.franji.storage.VocabStorage
@@ -51,7 +53,9 @@ import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabFr4Jp
 import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabFr4Kana
 import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabJp4Fr
 import fr.mrantoine.franji.ui.screens.main.quizz.vocab.QuizzVocabJp4Kana
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.ceil
 
 
@@ -84,27 +88,27 @@ fun buildQuizz(
 
     listId.forEach { id ->
         if (id.startsWith("kanji")) {
-            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr9Jp))
-            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Fr))
-            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr4Kana))
-            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Kana))
+//            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr9Jp))
+//            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Fr))
+//            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Fr4Kana))
+//            result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Jp4Kana))
             if(SettingsStorage.isDrawLessons()) {
                 result.add(QuizzElement(id = id, mode = QuizzMode.KANJI_Drawing))
             }
         }
-        if (id.startsWith("vocab")) {
-            val vocab = VocabStorage.getVocabById(context, id)
-            result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Fr4Jp))
-            result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Jp4Fr))
-            if(vocab.lecture != vocab.jp) {
-                result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Fr4Kana))
-                result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Jp4Kana))
-            }
-        }
-        if (id.startsWith("grammar")) {
-            result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Fr3Jp))
-            result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Jp4Fr))
-        }
+//        if (id.startsWith("vocab")) {
+//            val vocab = VocabStorage.getVocabById(context, id)
+//            result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Fr4Jp))
+//            result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Jp4Fr))
+//            if(vocab.lecture != vocab.jp) {
+//                result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Fr4Kana))
+//                result.add(QuizzElement(id = id, mode = QuizzMode.VOCAB_Jp4Kana))
+//            }
+//        }
+//        if (id.startsWith("grammar")) {
+//            result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Fr3Jp))
+//            result.add(QuizzElement(id = id, mode = QuizzMode.GRAMMAR_Jp4Fr))
+//        }
     }
     return result.shuffled()
 }
@@ -161,6 +165,8 @@ fun QuizzPlayingScreen(
     navController: NavController,
     categoryPath: String
 ) {
+    Log.v("DEBUG_tag", "QUIZZ PLAYING SCREEN - $categoryPath")
+
     val context = LocalContext.current
 
     var backPressedOnce by remember { mutableStateOf(false) }
@@ -173,6 +179,7 @@ fun QuizzPlayingScreen(
     }
 
     BackHandler {
+
         if (backPressedOnce) {
             navController.navigate(Screen.QuizzRecap.route(categoryPath))
         } else {
@@ -222,6 +229,8 @@ fun QuizzPlayingScreen(
         }
 
         LaunchedEffect(Unit) {
+            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
+
             val ids = CategoryStorage.getCategoryByPath(context, categoryPath).toList().shuffled()
             val built = buildQuizz(context = context, listId = ids)
             quizzList = built

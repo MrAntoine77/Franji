@@ -1,7 +1,7 @@
 package fr.mrantoine.franji.ui.screens.main.home.grammar
 
+import android.util.Log
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +21,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -36,9 +35,8 @@ import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 
-
 @Composable
-fun GrammarCategoryItemScreen(
+fun GrammarCategoryItem(
     grammar: Grammar,
     onClick: () -> Unit
 ) {
@@ -71,6 +69,8 @@ fun GrammarCategoryScreen(
     navController: NavController,
     categoryPath: String,
 ) {
+    Log.v("DEBUG_tag", "GRAMMAR CATEGORY SCREEN - $categoryPath")
+
     val grammarList = remember { mutableStateListOf<Grammar>() }
     val context = LocalContext.current
 
@@ -116,7 +116,7 @@ fun GrammarCategoryScreen(
             }
             grammarList.forEach { grammar ->
                 item {
-                    GrammarCategoryItemScreen(
+                    GrammarCategoryItem(
                         grammar = grammar,
                         onClick = {
                             navController.navigate(Screen.GrammarInfo.route(grammar.id))

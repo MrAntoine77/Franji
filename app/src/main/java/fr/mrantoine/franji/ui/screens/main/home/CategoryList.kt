@@ -204,7 +204,7 @@ private fun DropdownList(
 }
 
 @Composable
-fun CategoryListScreen(
+fun CategoryList(
     modifier: Modifier,
     categories: List<String>,
     onClick: (String) -> Unit,

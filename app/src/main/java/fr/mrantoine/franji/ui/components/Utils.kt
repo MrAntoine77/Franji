@@ -2,6 +2,7 @@ package fr.mrantoine.franji.ui.components
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.compose.foundation.border
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -13,6 +14,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import dev.esnault.wanakana.core.Wanakana
 import fr.mrantoine.franji.storage.SettingsStorage
+import java.io.InputStream
 
 fun String.formatKana(lowercase: Boolean = false): String =
     if(SettingsStorage.isRomaji()) Wanakana.toRomaji(this, upcaseKatakana = !lowercase) else this
@@ -65,3 +67,4 @@ fun formatDuration(seconds: Int): String {
         }
     }
 }
+

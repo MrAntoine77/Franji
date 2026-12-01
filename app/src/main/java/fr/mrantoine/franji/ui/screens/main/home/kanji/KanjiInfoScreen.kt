@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.kanji
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,6 +47,8 @@ fun KanjiInfoScreen(
     navController: NavController,
     kanjiId: String
 ) {
+    Log.v("DEBUG_tag", "KANJI INFO SCREEN - $kanjiId")
+
     val scrollState = rememberLazyListState()
     var kanji by remember { mutableStateOf(Kanji()) }
     var lottie by remember { mutableStateOf("{}") }

@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.kana
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,6 +44,7 @@ fun KanaCategoryScreen(
     navController: NavController,
     categoryPath: String,
 ) {
+    Log.v("DEBUG_tag", "KANA CATEGORY SCREEN - $categoryPath")
 
     var kana_list_id by remember { mutableStateOf(emptyArray<String>()) }
     val kana_list = remember { mutableStateListOf<Kana>() }

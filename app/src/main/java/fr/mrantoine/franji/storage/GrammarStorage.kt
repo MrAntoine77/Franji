@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -45,6 +46,8 @@ object GrammarStorage {
         grammarId: String
     ): Grammar {
         grammarByIdCache[grammarId]?.let { return it }
+
+        Log.w("DEBUG_tag", "Memory access : grammar.json")
         val jsonString = context.assets.open(grammar_path)
             .bufferedReader()
             .use { it.readText() }
@@ -65,7 +68,9 @@ object GrammarStorage {
 
 
     fun loadAll(context: Context) {
+        Log.i("DEBUG_tag", "LoadAll Grammar")
         if(grammarByIdCache.isEmpty()) {
+            Log.w("DEBUG_tag", "└ Memory access : grammar.json")
             val jsonString = context.assets.open(grammar_path)
                 .bufferedReader()
                 .use { it.readText() }
@@ -83,6 +88,9 @@ object GrammarStorage {
     }
 
     fun search(text: String): List<Grammar> {
+
+        // /!\  ne charge pas les données
+
         if (text.isBlank()) return emptyList()
 
         val query = text.lowercase()
@@ -150,16 +158,18 @@ object GrammarStorage {
 
     private val cache_file_path = "grammar_cache.json"
     fun clearCache(context: Context) {
-        grammarByIdCache.clear()
+        Log.i("DEBUG_tag", "Grammar clear cache")
 
+        grammarByIdCache.clear()
         val cacheFile = File(context.filesDir, cache_file_path)
         if (cacheFile.exists()) {
             cacheFile.delete()
         }
     }
     fun saveCache(context: Context) {
-        val cacheFile = File(context.filesDir, cache_file_path)
+        Log.i("DEBUG_tag", "Grammar save cache")
 
+        val cacheFile = File(context.filesDir, cache_file_path)
         val serializableCache = GrammarCache(
             grammarById = grammarByIdCache.toMap()
         )
@@ -168,6 +178,8 @@ object GrammarStorage {
         cacheFile.writeText(jsonString)
     }
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Grammar load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 

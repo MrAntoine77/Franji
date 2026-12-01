@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.ui.screens.main.quizz
 
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.DispatchStorage
 import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
@@ -50,13 +52,17 @@ import fr.mrantoine.franji.ui.components.borderGradient
 import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 
 @Composable
 fun QuizzWorldListScreen(
     navController: NavController,
 ) {
-    var worldPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
+    Log.v("DEBUG_tag", "QUIZZ WORLD LIST SCREEN")
+
+    var worldPaths by remember { mutableStateOf<List<String>>(emptyList()) }
     var worldInfos by remember { mutableStateOf<List<WorldInfo>>(emptyList()) }
     var worldProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
 
@@ -152,7 +158,13 @@ fun QuizzWorldListScreen(
     }
 
     LaunchedEffect(Unit) {
-        worldPaths = CategoryStorage.getWorldPaths(context, "Quizz")
+
+        launch {
+            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
+        }
+        DispatchStorage.loadAllById(context, listOf("progress", "main_page"))
+
+        worldPaths = CategoryStorage.getWorldPaths(context, "Quizz/Monde")
         worldInfos = CategoryStorage.getAllWorldInfos(context)
         worldProgress = worldPaths.associateWith { path ->
             ProgressStorage.getProgressByPrefix("$path/")

@@ -1,0 +1,119 @@
+package fr.mrantoine.franji.ui.screens.main.learning.types.kanji
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import fr.mrantoine.franji.storage.Kanji
+import fr.mrantoine.franji.storage.KanjiStorage
+import fr.mrantoine.franji.storage.LottieStorage
+import fr.mrantoine.franji.storage.TtsStorage
+import fr.mrantoine.franji.ui.components.CardTypeTag
+import fr.mrantoine.franji.ui.components.ClickableAnimatedText
+import fr.mrantoine.franji.ui.components.DrawArea
+import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.Lecture
+import fr.mrantoine.franji.ui.components.Lottie
+import fr.mrantoine.franji.ui.components.formatKana
+
+@Composable
+fun LearningKanjiTheme(
+    cardId: String,
+    isRevealed: MutableState<Boolean>
+) {
+
+    var lottie by remember { mutableStateOf("{}") }
+    var kanji by remember { mutableStateOf(Kanji()) }
+    val scrollState = rememberLazyListState()
+    val context = LocalContext.current
+
+    val hint = kanji.main_lecture.fr
+    val jp = kanji.main_lecture.kana
+
+
+    LaunchedEffect(cardId) {
+        lottie = LottieStorage.getLottieById(context, cardId)
+        kanji = KanjiStorage.getKanjiById(context, cardId)
+        scrollState.scrollToItem(0)
+    }
+
+    LaunchedEffect( isRevealed.value) {
+        if (isRevealed.value) {
+            TtsStorage.speak(jp)
+        }
+    }
+
+    CardTypeTag(
+        text = "Kanji",
+        color = MaterialTheme.colorScheme.primary,
+        textColor = MaterialTheme.colorScheme.onPrimary
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(
+        text = hint,
+        fontSize = 32.sp,
+        lineHeight = 40.sp,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth()
+    )
+    FlowerDivider(
+        modifier = Modifier.padding(horizontal = 16.dp)
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    if(!isRevealed.value){
+        DrawArea(kanji.angles, isRevealed, lottie)
+    }
+    if(isRevealed.value) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize(),
+            state = scrollState,
+        ) {
+
+            item {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Lottie(
+                        data = lottie,
+                        speed = 2f
+                    )
+                    ClickableAnimatedText(
+                        text = jp.formatKana(),
+                        fontSize = 32.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp),
+                        textAlign = TextAlign.Center,
+                        onClick = { TtsStorage.speak(jp) }
+                    )
+
+                }
+            }
+            item {
+                Lecture(kanji.lectures)
+            }
+
+        }
+    }
+}
+

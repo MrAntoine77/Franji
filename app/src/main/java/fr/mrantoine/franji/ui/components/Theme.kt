@@ -16,12 +16,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
@@ -35,6 +37,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
@@ -225,15 +228,18 @@ fun ThemeButton(
     secondary: Boolean = false,
     fontSize: TextUnit = 24.sp,
     enabled: Boolean = true,
+    loading: Boolean = false,
     fontWeight: FontWeight = FontWeight.SemiBold,
     padding: Dp = 12.dp
 ) {
     val shape = RoundedCornerShape(100.dp)
 
+    // En chargement, le bouton garde ses couleurs "actives" mais n'est pas cliquable
+    val clickable = enabled && !loading
 
-    val borderColor = if(!enabled) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
-    val bgColor = if(!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background
-    val textColor = if(!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.primary
+    val borderColor = if (!enabled) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+    val bgColor = if (!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background
+    val textColor = if (!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.primary
 
     Box(
         modifier = modifier
@@ -243,7 +249,7 @@ fun ThemeButton(
             .background(bgColor, shape)
             .clip(shape)
             .clickable(
-                enabled = enabled,
+                enabled = clickable,
                 role = Role.Button,
                 onClick = onClick
             )
@@ -256,11 +262,19 @@ fun ThemeButton(
             color = textColor,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
-            lineHeight = fontSize * 1.4f
+            lineHeight = fontSize * 1.4f,
+            modifier = Modifier.alpha(if (loading) 0f else 1f)
         )
+
+        if (loading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(with(LocalDensity.current) { fontSize.toDp() }),
+                color = textColor,
+                strokeWidth = 3.dp
+            )
+        }
     }
 }
-
 
 
 

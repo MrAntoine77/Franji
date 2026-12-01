@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.grammar
 
+import android.util.Log
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +44,7 @@ fun GrammarInfoScreen(
     navController: NavController,
     grammarId: String
 ) {
+    Log.v("DEBUG_tag", "GRAMMAR INFO SCREEN - $grammarId")
 
     val scrollState = rememberLazyListState()
     var grammar by remember { mutableStateOf(Grammar()) }

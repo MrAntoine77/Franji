@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.conversation
 
+import android.util.Log
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -48,6 +49,8 @@ fun ConversationPlayingScreen(
     navController: NavController,
     convId: String
 ) {
+    Log.v("DEBUG_tag", "CONVERSATION PLAYING SCREEN - $convId")
+
     var waiting by remember { mutableStateOf(false) }
 
     val context = LocalContext.current

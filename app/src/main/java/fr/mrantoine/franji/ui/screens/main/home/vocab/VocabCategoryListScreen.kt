@@ -1,6 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.vocab
 
-import androidx.activity.compose.BackHandler
+import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -10,12 +10,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
-import fr.mrantoine.franji.ui.screens.main.home.CategoryListScreen
+import fr.mrantoine.franji.ui.screens.main.home.CategoryList
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 
 
@@ -23,6 +22,8 @@ import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 fun VocabCategoryListScreen(
     navController: NavController,
 ) {
+    Log.v("DEBUG_tag", "VOCAB CATEGORY LIST SCREEN")
+
     var searchText by rememberSaveable { mutableStateOf("") }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -46,7 +47,7 @@ fun VocabCategoryListScreen(
             )
         }
     ) { innerPadding ->
-        CategoryListScreen (
+        CategoryList (
             modifier = Modifier.padding(innerPadding),
             categories = listOf("vocab"),
             onClick = { categoryPath ->

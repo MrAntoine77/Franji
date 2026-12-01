@@ -1,10 +1,12 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import kotlin.collections.contains
 
 
 @Serializable
@@ -28,6 +30,7 @@ object LottieStorage {
         kanjiId: String
     ): String {
         lottieByIdCache[kanjiId]?.let { return it }
+        Log.w("DEBUG_tag", "Memory access : lottie.json")
         val jsonString = context.assets.open(lottie_path)
             .bufferedReader()
             .use { it.readText() }
@@ -47,8 +50,9 @@ object LottieStorage {
     }
 
     fun loadAll(context: Context) {
+        Log.i("DEBUG_tag", "LoadAll Lottie")
         if (lottieByIdCache.isEmpty()) {
-
+            Log.w("DEBUG_tag", "└ Memory access : lottie.json")
             val jsonString = context.assets.open(lottie_path)
                 .bufferedReader()
                 .use { it.readText() }
@@ -68,14 +72,17 @@ object LottieStorage {
 
     private val cache_file_path = "lottie_cache.json"
     fun clearCache(context: Context) {
-        lottieByIdCache.clear()
+        Log.i("DEBUG_tag", "Lottie clear cache")
 
+        lottieByIdCache.clear()
         val cacheFile = File(context.filesDir, cache_file_path)
         if (cacheFile.exists()) {
             cacheFile.delete()
         }
     }
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Lottie save cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
 
         val serializableCache = LottieCache(
@@ -86,6 +93,8 @@ object LottieStorage {
         cacheFile.writeText(jsonString)
     }
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Lottie load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 

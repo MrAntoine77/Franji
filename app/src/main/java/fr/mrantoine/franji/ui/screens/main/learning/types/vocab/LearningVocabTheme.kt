@@ -1,4 +1,4 @@
-package fr.mrantoine.franji.ui.screens.main.learning.types.grammar
+package fr.mrantoine.franji.ui.screens.main.learning.types.vocab
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,63 +20,57 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import fr.mrantoine.franji.storage.Grammar
-import fr.mrantoine.franji.storage.GrammarItem
-import fr.mrantoine.franji.storage.GrammarStorage
 import fr.mrantoine.franji.storage.TtsStorage
+import fr.mrantoine.franji.storage.Vocab
+import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.formatKana
 
 @Composable
-fun LearningGrammarVersionScreen(
+fun LearningVocabTheme(
     cardId: String,
     isRevealed: MutableState<Boolean>
 ) {
-    var grammar by remember { mutableStateOf(Grammar()) }
-    var grammarExample by remember { mutableStateOf(GrammarItem()) }
+
+    var vocab by remember { mutableStateOf(Vocab()) }
     val scrollState = rememberLazyListState()
     val context = LocalContext.current
 
     LaunchedEffect(cardId) {
-        grammar = GrammarStorage.getGrammarById(context, cardId)
-        grammarExample = grammar.examples.random()
+        vocab = VocabStorage.getVocabById(context,cardId)
         scrollState.scrollToItem(0)
-
     }
 
     LaunchedEffect( isRevealed.value) {
         if (isRevealed.value) {
-            TtsStorage.speak(grammarExample.lecture)
+            TtsStorage.speak(vocab.lecture)
         }
     }
 
-    val hint = grammarExample.jp
+    val hint = vocab.fr
 
     CardTypeTag(
-        text = "Grammaire",
+        text = "Vocabulaire",
         color = MaterialTheme.colorScheme.primary,
         textColor = MaterialTheme.colorScheme.onPrimary
     )
     Spacer(modifier = Modifier.height(8.dp))
-    ClickableAnimatedText(
+    Text(
         text = hint,
         fontSize = 32.sp,
         lineHeight = 40.sp,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
-        onClick = { TtsStorage.speak(grammarExample.lecture) }
+        modifier = Modifier.fillMaxWidth()
     )
     FlowerDivider(
         modifier = Modifier.padding(horizontal = 16.dp)
     )
     Spacer(modifier = Modifier.height(8.dp))
-
     if(isRevealed.value) {
         LazyColumn(
             modifier = Modifier
@@ -86,60 +79,29 @@ fun LearningGrammarVersionScreen(
         ) {
 
             item {
-                val translation = grammarExample.fr
-                val lecture = grammarExample.lecture
-                val desc = grammar.desc
-                val title = grammar.title
-                val subtitle = grammar.subtitle
+                val translation = vocab.jp
+                val lecture = vocab.lecture
                 Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(horizontal = 16.dp)
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
+                    ClickableAnimatedText(
                         text = translation,
-                        fontSize = 32.sp,
-                        lineHeight = 40.sp,
+                        fontSize = 48.sp,
+                        lineHeight = 56.sp,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 24.dp),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        onClick = { TtsStorage.speak( lecture) }
                     )
                     ClickableAnimatedText(
                         text = lecture.formatKana(),
                         fontSize = 20.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
+                            .padding(top = 24.dp),
                         textAlign = TextAlign.Center,
-                        onClick = { TtsStorage.speak(grammarExample.lecture) }
-                    )
-                    Text(
-                        text = title,
-                        fontSize = 24.sp,
-                        lineHeight = 24.sp,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 24.dp),
-                        textAlign = TextAlign.Start
-                    )
-                    Text(
-                        text = subtitle,
-                        fontSize = 24.sp,
-                        lineHeight = 24.sp,
-                        modifier = Modifier
-                            .fillMaxWidth(),
-                        textAlign = TextAlign.Start,
-                        color = MaterialTheme.colorScheme.secondary,
-                        fontStyle = FontStyle.Italic
-                    )
-                    Text(
-                        text = desc,
-                        fontSize = 20.sp,
-                        lineHeight = 24.sp,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 24.dp),
-                        textAlign = TextAlign.Justify
+                        onClick = { TtsStorage.speak( lecture) }
                     )
                 }
             }

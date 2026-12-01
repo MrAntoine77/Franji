@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.kana
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -122,6 +123,8 @@ fun KanaInfoScreen(
     navController: NavController,
     kanaId: String
 ) {
+    Log.v("DEBUG_tag", "KANA INFO SCREEN - $kanaId")
+
     var kana by remember { mutableStateOf(Kana()) }
     val context = LocalContext.current
 

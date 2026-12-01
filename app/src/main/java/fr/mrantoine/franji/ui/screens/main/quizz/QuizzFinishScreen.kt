@@ -2,6 +2,7 @@ package fr.mrantoine.franji.ui.screens.main.quizz
 
 
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
@@ -50,6 +51,7 @@ fun QuizzFinishScreen(
     levelPath: String,
     newScore: Boolean
 ) {
+    Log.v("DEBUG_tag", "QUIZZ RECAP SCREEN - $progress, $levelPath")
 
     BackHandler {
         navController.navigate(Screen.QuizzLevelList.route(

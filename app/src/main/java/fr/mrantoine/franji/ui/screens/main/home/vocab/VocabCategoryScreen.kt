@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.home.vocab
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,7 +37,7 @@ import fr.mrantoine.franji.ui.components.spaced
 import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 
 @Composable
-fun VocabCategoryItemScreen (
+fun VocabCategoryItem (
     vocab: Vocab,
     onClick: () -> Unit
 ) {
@@ -75,6 +76,7 @@ fun VocabCategoryScreen(
     navController: NavController,
     categoryPath: String,
 ) {
+    Log.v("DEBUG_tag", "VOCAB CATEGORY SCREEN - $categoryPath")
 
     val vocabList = remember { mutableStateListOf<Vocab>() }
     val context = LocalContext.current
@@ -120,7 +122,7 @@ fun VocabCategoryScreen(
             }
             vocabList.forEach { vocab ->
                 item {
-                    VocabCategoryItemScreen(
+                    VocabCategoryItem(
                         vocab = vocab,
                         onClick = {
                             navController.navigate(Screen.VocabInfo.route(vocab.id))

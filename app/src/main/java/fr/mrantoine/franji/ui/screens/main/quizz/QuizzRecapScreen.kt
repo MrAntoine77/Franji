@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.ui.screens.main.quizz
 
 
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.DispatchStorage
 import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
@@ -52,8 +54,8 @@ import fr.mrantoine.franji.ui.components.lastSegment
 import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import fr.mrantoine.franji.ui.components.spaced
-
-
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -117,6 +119,7 @@ fun QuizzRecapScreen(
     navController: NavController,
     levelPath: String,
 ) {
+    Log.v("DEBUG_tag", "QUIZZ RECAP SCREEN - $levelPath")
 
     var worldInfo by remember { mutableStateOf<WorldInfo?>(null) }
     var levelProgress by remember { mutableStateOf(0f) }
@@ -132,13 +135,18 @@ fun QuizzRecapScreen(
         ))
     }
 
+
+    var dataLoaded by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
+        launch {
+            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
+            dataLoaded = true
+        }
+
         val ids = CategoryStorage.getCategoryByPath(context, levelPath).toList()
         kanjiCount = ids.count { it.startsWith("kanji") }
         vocabCount = ids.count { it.startsWith("vocab") }
         grammarCount = ids.count { it.startsWith("grammar") }
-
-
 
         worldInfo = CategoryStorage.getWorldInfo(levelPath.dropLastSegments()) ?: WorldInfo()
         levelProgress = ProgressStorage.getProgressFullPath(levelPath)
@@ -261,7 +269,8 @@ fun QuizzRecapScreen(
                     text = "Commencer",
                     onClick = {
                         navController.navigate(Screen.QuizzPlaying.route(levelPath))
-                    }
+                    },
+                    loading = !dataLoaded
                 )
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -270,7 +279,8 @@ fun QuizzRecapScreen(
                     text = "Révision",
                     onClick = {
                         navController.navigate(Screen.LearningRecap.route(levelPath))
-                    }
+                    },
+                    loading = !dataLoaded
                 )
                 Spacer(modifier = Modifier.weight(1f))
             }

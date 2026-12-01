@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.ui.screens.main.quizz
 
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
@@ -44,12 +45,14 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.DispatchStorage
 import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.ProgressBar
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -57,6 +60,8 @@ fun QuizzLevelListScreen(
     navController: NavController,
     worldPath: String,
 ) {
+    Log.v("DEBUG_tag", "QUIZZ LEVEL LIST SCREEN - $worldPath")
+
     var worldInfo by remember { mutableStateOf<WorldInfo>(WorldInfo()) }
     var levelPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
     var levelProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
@@ -70,6 +75,10 @@ fun QuizzLevelListScreen(
     }
 
     LaunchedEffect(Unit) {
+        launch {
+            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
+        }
+
         worldInfo = CategoryStorage.getWorldInfo(worldPath)?: WorldInfo()
 
         worldProgress = ProgressStorage.getProgressByPrefix("$worldPath/")

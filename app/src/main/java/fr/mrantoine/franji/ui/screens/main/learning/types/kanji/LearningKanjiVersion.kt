@@ -1,4 +1,4 @@
-package fr.mrantoine.franji.ui.screens.main.learning.types.vocab
+package fr.mrantoine.franji.ui.screens.main.learning.types.kanji
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,39 +23,46 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.mrantoine.franji.storage.Kanji
+import fr.mrantoine.franji.storage.KanjiStorage
+import fr.mrantoine.franji.storage.LottieStorage
 import fr.mrantoine.franji.storage.TtsStorage
-import fr.mrantoine.franji.storage.Vocab
-import fr.mrantoine.franji.storage.VocabStorage
 import fr.mrantoine.franji.ui.components.CardTypeTag
 import fr.mrantoine.franji.ui.components.ClickableAnimatedText
 import fr.mrantoine.franji.ui.components.FlowerDivider
+import fr.mrantoine.franji.ui.components.Lecture
+import fr.mrantoine.franji.ui.components.Lottie
 import fr.mrantoine.franji.ui.components.formatKana
 
 @Composable
-fun LearningVocabVersionScreen(
+fun LearningKanjiVersion(
     cardId: String,
     isRevealed: MutableState<Boolean>
 ) {
 
-    var vocab by remember { mutableStateOf(Vocab()) }
+    var lottie by remember { mutableStateOf<String>("{}") }
+    var kanji by remember { mutableStateOf(Kanji()) }
     val scrollState = rememberLazyListState()
     val context = LocalContext.current
 
+    val hint = kanji.kanji
+    val jp = kanji.main_lecture.kana
+    val fr: String =  kanji.main_lecture.fr
+
     LaunchedEffect(cardId) {
-        vocab = VocabStorage.getVocabById(context,cardId)
+        lottie = LottieStorage.getLottieById(context, cardId)
+        kanji = KanjiStorage.getKanjiById(context, cardId)
         scrollState.scrollToItem(0)
     }
 
     LaunchedEffect( isRevealed.value) {
         if (isRevealed.value) {
-            TtsStorage.speak(vocab.lecture)
+            TtsStorage.speak(jp)
         }
     }
 
-    val hint = vocab.jp
-
     CardTypeTag(
-        text = "Vocabulaire",
+        text = "Kanji",
         color = MaterialTheme.colorScheme.primary,
         textColor = MaterialTheme.colorScheme.onPrimary
     )
@@ -67,13 +73,12 @@ fun LearningVocabVersionScreen(
         lineHeight = 40.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
-        onClick = { TtsStorage.speak( vocab.lecture) }
+        onClick = { TtsStorage.speak( jp) }
     )
     FlowerDivider(
         modifier = Modifier.padding(horizontal = 16.dp)
     )
     Spacer(modifier = Modifier.height(8.dp))
-
     if(isRevealed.value) {
         LazyColumn(
             modifier = Modifier
@@ -82,31 +87,37 @@ fun LearningVocabVersionScreen(
         ) {
 
             item {
-                val fr = vocab.fr
-                val lecture = vocab.lecture
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    Lottie(
+                        data = lottie,
+                        speed = 2f
+                    )
+                    ClickableAnimatedText(
+                        text = jp.formatKana(),
+                        fontSize = 32.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp),
+                        textAlign = TextAlign.Center,
+                        onClick = { TtsStorage.speak(jp) }
+                    )
                     Text(
                         text = fr,
                         fontSize = 32.sp,
-                        lineHeight = 40.sp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 24.dp),
+                            .padding(bottom = 24.dp),
                         textAlign = TextAlign.Center
                     )
-                    ClickableAnimatedText(
-                        text = lecture.formatKana(),
-                        fontSize = 20.sp,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 24.dp),
-                        textAlign = TextAlign.Center,
-                        onClick = { TtsStorage.speak( lecture) }
-                    )
+
                 }
             }
+            item {
+                Lecture(kanji.lectures)
+            }
+
         }
     }
 }

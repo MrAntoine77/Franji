@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import fr.mrantoine.franji.ui.components.formatKana
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -47,6 +48,8 @@ object KanjiStorage {
         kanjiId: String
     ): Kanji {
         kanjiByIdCache[kanjiId]?.let { return it }
+
+        Log.w("DEBUG_tag", "Memory access : kanji.json")
         val jsonString = context.assets.open(kanji_path)
             .bufferedReader()
             .use { it.readText() }
@@ -67,7 +70,9 @@ object KanjiStorage {
 
 
     fun loadAll(context: Context) {
+        Log.i("DEBUG_tag", "LoadAll Kanji")
         if (kanjiByIdCache.isEmpty()) {
+            Log.w("DEBUG_tag", "└ Memory access : kanji.json")
             val jsonString = context.assets.open(kanji_path)
                 .bufferedReader()
                 .use { it.readText() }
@@ -223,6 +228,8 @@ object KanjiStorage {
 
     private val cache_file_path = "kanji_cache.json"
     fun clearCache(context: Context) {
+        Log.i("DEBUG_tag", "Kanji clear cache")
+
         kanjiByIdCache.clear()
 
         val cacheFile = File(context.filesDir, cache_file_path)
@@ -232,6 +239,8 @@ object KanjiStorage {
     }
 
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Kanji save cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
 
         val serializableCache = KanjiCache(
@@ -243,6 +252,8 @@ object KanjiStorage {
     }
 
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Kanji load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 

@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import fr.mrantoine.franji.ui.components.formatKana
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -24,7 +25,7 @@ data class VocabCache(
 )
 
 object VocabStorage {
-    private val data_file_path = "vocab.json"
+    private val vocab_path = "vocab.json"
 
     private var vocabByIdCache = mutableMapOf<String, Vocab>()
 
@@ -33,7 +34,9 @@ object VocabStorage {
         vocabId: String
     ): Vocab {
         vocabByIdCache[vocabId]?.let { return it }
-        val jsonString = context.assets.open(data_file_path)
+
+        Log.w("DEBUG_tag", "Memory access : vocab.json")
+        val jsonString = context.assets.open(vocab_path)
             .bufferedReader()
             .use { it.readText() }
 
@@ -53,8 +56,11 @@ object VocabStorage {
 
 
     fun loadAll(context: Context) {
+        Log.i("DEBUG_tag", "LoadAll Vocab")
         if(vocabByIdCache.isEmpty()) {
-            val jsonString = context.assets.open(data_file_path)
+            Log.w("DEBUG_tag", "└ Memory access : vocab.json")
+
+            val jsonString = context.assets.open(vocab_path)
                 .bufferedReader()
                 .use { it.readText() }
 
@@ -140,14 +146,17 @@ object VocabStorage {
 
     private val cache_file_path = "vocab_cache.json"
     fun clearCache(context: Context) {
-        vocabByIdCache.clear()
+        Log.i("DEBUG_tag", "Vocab clear cache")
 
+        vocabByIdCache.clear()
         val cacheFile = File(context.filesDir, cache_file_path)
         if (cacheFile.exists()) {
             cacheFile.delete()
         }
     }
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Vocab save cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
 
         val serializableCache = VocabCache(
@@ -158,6 +167,8 @@ object VocabStorage {
         cacheFile.writeText(jsonString)
     }
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Vocab load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 

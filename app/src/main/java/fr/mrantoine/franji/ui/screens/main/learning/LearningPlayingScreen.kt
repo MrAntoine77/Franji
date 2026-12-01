@@ -1,5 +1,6 @@
 package fr.mrantoine.franji.ui.screens.main.learning
 
+import android.util.Log
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,12 +34,12 @@ import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.storage.CategoryStorage
 import fr.mrantoine.franji.storage.TtsStorage
 import fr.mrantoine.franji.ui.components.navigation.TopBar
-import fr.mrantoine.franji.ui.screens.main.learning.types.grammar.LearningGrammarThemeScreen
-import fr.mrantoine.franji.ui.screens.main.learning.types.grammar.LearningGrammarVersionScreen
-import fr.mrantoine.franji.ui.screens.main.learning.types.kanji.LearningKanjiThemeScreen
-import fr.mrantoine.franji.ui.screens.main.learning.types.kanji.LearningKanjiVersionScreen
-import fr.mrantoine.franji.ui.screens.main.learning.types.vocab.LearningVocabThemeScreen
-import fr.mrantoine.franji.ui.screens.main.learning.types.vocab.LearningVocabVersionScreen
+import fr.mrantoine.franji.ui.screens.main.learning.types.grammar.LearningGrammarTheme
+import fr.mrantoine.franji.ui.screens.main.learning.types.grammar.LearningGrammarVersion
+import fr.mrantoine.franji.ui.screens.main.learning.types.kanji.LearningKanjiTheme
+import fr.mrantoine.franji.ui.screens.main.learning.types.kanji.LearningKanjiVersion
+import fr.mrantoine.franji.ui.screens.main.learning.types.vocab.LearningVocabTheme
+import fr.mrantoine.franji.ui.screens.main.learning.types.vocab.LearningVocabVersion
 
 enum class Mode {
     THEME,
@@ -94,6 +95,8 @@ fun LearningPlayingScreen(
     categoryPath: String,
     mode: Mode
 ) {
+    Log.v("DEBUG_tag", "LEARNING PLAYING SCREEN - $title, $categoryPath, $mode")
+
     val context = LocalContext.current
 
     val isRevealed = remember { mutableStateOf(false) }
@@ -194,16 +197,16 @@ fun LearningPlayingScreen(
 
                 when {
                     cardId.startsWith("kanji") ->
-                        if (theme) LearningKanjiThemeScreen(cardId = cardId, isRevealed = isRevealed)
-                        else LearningKanjiVersionScreen(cardId = cardId, isRevealed = isRevealed)
+                        if (theme) LearningKanjiTheme(cardId = cardId, isRevealed = isRevealed)
+                        else LearningKanjiVersion(cardId = cardId, isRevealed = isRevealed)
 
                     cardId.startsWith("vocab") ->
-                        if (theme) LearningVocabThemeScreen(cardId = cardId, isRevealed = isRevealed)
-                        else LearningVocabVersionScreen(cardId = cardId, isRevealed = isRevealed)
+                        if (theme) LearningVocabTheme(cardId = cardId, isRevealed = isRevealed)
+                        else LearningVocabVersion(cardId = cardId, isRevealed = isRevealed)
 
                     cardId.startsWith("grammar") ->
-                        if (theme) LearningGrammarThemeScreen(cardId = cardId, isRevealed = isRevealed)
-                        else LearningGrammarVersionScreen(cardId = cardId, isRevealed = isRevealed)
+                        if (theme) LearningGrammarTheme(cardId = cardId, isRevealed = isRevealed)
+                        else LearningGrammarVersion(cardId = cardId, isRevealed = isRevealed)
                 }
             }
         }

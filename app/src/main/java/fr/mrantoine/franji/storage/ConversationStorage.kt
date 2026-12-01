@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.runtime.remember
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -50,7 +51,7 @@ object ConversationStorage {
 
     fun loadAll(context: Context) {
         if (conversationCache.isEmpty()) {
-
+            Log.w("DEBUG_tag", "Memory access : conversations.json")
             val jsonString = context.assets.open(conversations_path)
                 .bufferedReader()
                 .use { it.readText() }
@@ -71,6 +72,8 @@ object ConversationStorage {
     private val cache_file_path = "conversation_cache.json"
 
     fun clearCache(context: Context) {
+        Log.i("DEBUG_tag", "Conversation clear cache")
+
         conversationCache.clear()
 
         val cacheFile = File(context.filesDir, cache_file_path)
@@ -80,6 +83,8 @@ object ConversationStorage {
     }
 
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Conversation save cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
 
         val serializableCache = ConversationCache(
@@ -91,6 +96,8 @@ object ConversationStorage {
     }
 
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Conversation load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 

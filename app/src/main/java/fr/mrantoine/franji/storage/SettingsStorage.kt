@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -43,6 +44,8 @@ object SettingsStorage {
     private val settings_path = "settings_cache.json"
 
     fun clearCache(context: Context) {
+        Log.i("DEBUG_tag", "Settings clear cache")
+
         val cacheFile = File(context.filesDir, settings_path)
         if (cacheFile.exists()) {
             cacheFile.delete()
@@ -50,12 +53,16 @@ object SettingsStorage {
     }
 
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Settings save cache")
+
         val file = File(context.filesDir, settings_path)
         val jsonText = Json.encodeToString(SettingsCache.serializer(), settings)
         file.writeText(jsonText)
     }
 
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Settings load cache")
+
         val file = File(context.filesDir, settings_path)
         if (!file.exists()) {
             settings = SettingsCache()

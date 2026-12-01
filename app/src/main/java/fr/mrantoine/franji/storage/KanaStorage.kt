@@ -1,6 +1,7 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -38,6 +39,7 @@ object KanaStorage {
     ): Kana {
         kanaByIdCache[kanaId]?.let { return it }
 
+        Log.w("DEBUG_tag", "Memory access : kana.json")
         val jsonString = context.assets.open(kana_path)
             .bufferedReader()
             .use { it.readText() }
@@ -62,6 +64,7 @@ object KanaStorage {
     fun loadAll(context: Context) {
         if (kanaByIdCache.isEmpty()) {
 
+            Log.w("DEBUG_tag", "Memory access : kana.json")
             val jsonString = context.assets.open(kana_path)
                 .bufferedReader()
                 .use { it.readText() }
@@ -111,14 +114,17 @@ object KanaStorage {
 
     private val cache_file_path = "kana_cache.json"
     fun clearCache(context: Context) {
-        kanaByIdCache.clear()
+        Log.i("DEBUG_tag", "Kana clear cache")
 
+        kanaByIdCache.clear()
         val cacheFile = File(context.filesDir, cache_file_path)
         if (cacheFile.exists()) {
             cacheFile.delete()
         }
     }
     fun saveCache(context: Context) {
+        Log.i("DEBUG_tag", "Kana save cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
 
         val serializableCache = KanaCache(
@@ -129,6 +135,8 @@ object KanaStorage {
         cacheFile.writeText(jsonString)
     }
     fun loadCache(context: Context) {
+        Log.i("DEBUG_tag", "Kana load cache")
+
         val cacheFile = File(context.filesDir, cache_file_path)
         if (!cacheFile.exists()) return
 
