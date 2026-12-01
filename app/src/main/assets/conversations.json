@@ -2,10 +2,10 @@
   "conv1": {
     "title": "Commande au bar",
     "objective": "Acheter un {drink} {size} {sweetener} {place}, payer en {payment}",
-    "background": "conversations/conv1/background",
-    "character": "conversations/conv1/character",
-    "delimiter": "conversations/conv1/delimiter",
-    "icon": "conversations/conv1/icon",
+    "background": "conversations/conv1/background.png",
+    "character": "conversations/conv1/character.png",
+    "delimiter": "conversations/conv1/delimiter.png",
+    "icon": "conversations/conv1/icon.png",
     "parts": [
       {
         "name": "drink",
@@ -127,6 +127,10 @@
   "conv2": {
     "title": "Achats au konbini",
     "objective": "Acheter un {food} et {drink}, {heating}, {cutlery} et payer en {payment}",
+    "background": "conversations/conv1/background.png",
+    "character": "conversations/conv1/character.png",
+    "delimiter": "conversations/conv1/delimiter.png",
+    "icon": "conversations/conv1/icon.png",
     "parts": [
       {
         "name": "food",
@@ -225,18 +229,12 @@
     "phases": [
       [
         [
-          "いらっしゃいませ。",
-          "こんにちは。"
-        ]
-      ],
-      [
-        [
-          "おべんとう、あたためますか？",
-          "{heating}"
+          "いらっしゃいませ。おべんとう、あたためますか？",
+          "こんにちは。{heating}"
         ],
         [
-          "あたためますか？",
-          "{heating}"
+          "いらっしゃいませ。あたためますか？",
+          "こんにちは。{heating}"
         ]
       ],
       [
@@ -263,7 +261,8 @@
       ],
       [
         [
-          "ありがとうございました。"
+          "ありがとうございました。",
+          "ありがとうございます"
         ]
       ]
     ]

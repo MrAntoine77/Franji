@@ -59,9 +59,6 @@ fun ConversationPlayingScreen(
     var clickedChoices by remember { mutableStateOf<Set<ConversationElement>>(emptySet()) }
     var gameIndex by remember { mutableStateOf<Int?>(null) }
 
-
-
-
     var questions by remember { mutableStateOf<List<String>>(emptyList()) }
     var answers by remember { mutableStateOf<List<String>>(emptyList()) }
 
@@ -187,14 +184,14 @@ fun ConversationPlayingScreen(
                             .clipToBounds()
                     ) {
                         Image(
-                            bitmap = loadAsset("conversations/${convId}/background.png", context),
+                            bitmap = loadAsset(conversation.background, context),
                             contentDescription = null,
                             contentScale = ContentScale.FillWidth,
                             modifier = Modifier.align(Alignment.TopCenter)
                         )
 
                         Image(
-                            bitmap = loadAsset("conversations/${convId}/character.png", context),
+                            bitmap = loadAsset(conversation.character, context),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
@@ -221,7 +218,7 @@ fun ConversationPlayingScreen(
 
                         Box(modifier = Modifier.align(Alignment.BottomCenter)) {
                             Image(
-                                bitmap = loadAsset("conversations/${convId}/delimiter.png", context),
+                                bitmap = loadAsset(conversation.delimiter, context),
                                 contentDescription = null,
                                 contentScale = ContentScale.FillWidth,
                                 modifier = Modifier.fillMaxWidth()

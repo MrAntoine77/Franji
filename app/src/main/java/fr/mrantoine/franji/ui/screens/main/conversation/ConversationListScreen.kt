@@ -30,8 +30,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -54,44 +57,51 @@ private fun ClickableBox(
     text: String,
     backgroundColor: Color = MaterialTheme.colorScheme.background,
     context: Context,
+    convId: String,
     onClick: () -> Unit,
 ) {
+    var conversation by remember { mutableStateOf(Conversation()) }
+    LaunchedEffect(Unit) {
+        conversation = ConversationStorage.getConversations(convId)
+    }
     val shape = RoundedCornerShape(16.dp)
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(64.dp)
-            .background(backgroundColor, shape = RoundedCornerShape(12.dp))
-            .border(2.dp, MaterialTheme.colorScheme.surface, shape)
-            .clickable { onClick() }
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.CenterStart
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+    if(conversation.icon != "") {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(64.dp)
+                .background(backgroundColor, shape = RoundedCornerShape(12.dp))
+                .border(2.dp, MaterialTheme.colorScheme.surface, shape)
+                .clickable { onClick() }
+                .padding(horizontal = 12.dp),
+            contentAlignment = Alignment.CenterStart
         ) {
-            Image(
-                bitmap = loadAsset("conversations/conv1/icon.png", context),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(60.dp)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    bitmap = loadAsset(conversation.icon, context),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(60.dp)
+                )
 
-            Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(12.dp))
 
-            Text(
-                text = text,
-                modifier = Modifier.weight(1f),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                style = MaterialTheme.typography.bodyMedium
-            )
+                Text(
+                    text = text,
+                    modifier = Modifier.weight(1f),
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.bodyMedium
+                )
 
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null
-            )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null
+                )
+            }
         }
     }
 }
@@ -142,9 +152,10 @@ fun ConversationListScreen(
             idList.forEach { id ->
                 val conversation = ConversationStorage.getConversations(id)
                 ClickableBox(
-                    text = conversation?.title ?: "",
+                    text = conversation.title,
                     onClick = { navController.navigate(Screen.ConversationPlaying.route(id)) },
-                    context = context
+                    context = context,
+                    convId = id
                 )
             }
         }
