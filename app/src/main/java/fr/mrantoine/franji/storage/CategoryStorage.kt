@@ -148,15 +148,40 @@ object CategoryStorage {
 
 
 
+
+
+
+
+
     fun loadAllKeys(
         context: Context,
     ) {
         Log.i("DEBUG_tag", "└ LoadAll loadAllKeys")
+        val prefixes = (1..20).map { "Monde_$it" } + "Kana"
+        if (prefixes.all { keysCache.containsKey(it) }) return
+        val missing = prefixes.filter { !keysCache.containsKey(it) }
+        if (missing.isEmpty()) return
 
-        val keys = (1..20).map { "Monde_$it" } + "Kana"
+        val buckets = missing.associateWith { mutableListOf<String>() }
+        Log.w("DEBUG_tag", "Memory access : categories.json (getKeysForPrefixes) - ${missing.size} prefixes")
+        context.assets.open(categories_path).use { input ->
+            JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { reader ->
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    val name = reader.nextName()
+                    for ((prefix, list) in buckets) {
+                        if (name.startsWith(prefix)) list.add(name)
+                    }
+                    reader.skipValue()
+                }
+                reader.endObject()
+            }
+        }
 
-        keys.forEach { key ->
-            getKeys(context, key)
+        for ((prefix, list) in buckets) {
+            if (list.isNotEmpty()) {
+                keysCache[prefix] = list.toTypedArray()
+            }
         }
     }
 

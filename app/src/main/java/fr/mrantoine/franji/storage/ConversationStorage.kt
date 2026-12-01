@@ -18,6 +18,10 @@ data class ConversationCache(
 data class Conversation(
     val title: String = "",
     val objective: String = "",
+    val background: String = "",
+    val delimiter: String = "",
+    val icon: String = "",
+    val character: String = "",
     val parts: List<ConversationPart> = emptyList(),
     val phases: List<List<List<String>>> = emptyList(),
 )
@@ -40,8 +44,8 @@ object ConversationStorage {
 
     private val conversationCache = mutableMapOf<String, Conversation>()
 
-    fun getConversations(convId: String): Conversation?  {
-        return conversationCache[convId]
+    fun getConversations(convId: String): Conversation  {
+        return conversationCache[convId] ?: Conversation()
     }
 
     fun getConversationsIds(): List<String> {

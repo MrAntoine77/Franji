@@ -116,7 +116,7 @@ fun ConversationPlayingScreen(
         return result
     }
     LaunchedEffect(Unit) {
-        conversation = ConversationStorage.getConversations(convId) ?: Conversation()
+        conversation = ConversationStorage.getConversations(convId)
         questions = conversation.phases.map { it -> it.random()[0] }
         answers = conversation.phases.map { it -> it.random()[1] }
         selection = conversation.parts

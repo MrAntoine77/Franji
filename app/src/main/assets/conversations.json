@@ -2,6 +2,10 @@
   "conv1": {
     "title": "Commande au bar",
     "objective": "Acheter un {drink} {size} {sweetener} {place}, payer en {payment}",
+    "background": "conversations/conv1/background",
+    "character": "conversations/conv1/character",
+    "delimiter": "conversations/conv1/delimiter",
+    "icon": "conversations/conv1/icon",
     "parts": [
       {
         "name": "drink",
@@ -263,62 +267,6 @@
         ]
       ]
     ]
-  },
-  "conv3": {
-    "title": "Acheter un ticket de metro",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv4": {
-    "title": "Commander au restaurant",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv5": {
-    "title": "Réserver une chambre à l'hotel",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv6": {
-    "title": "Prendre un taxi",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv7": {
-    "title": "Acheter un vêtement",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv8": {
-    "title": "Demander son chemin",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv9": {
-    "title": "À la pharmacie",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
-  },
-  "conv10": {
-    "title": "Demander les horaires de train",
-    "objective": "",
-    "parts": [
-    ],
-    "phases": []
   }
 }
 
