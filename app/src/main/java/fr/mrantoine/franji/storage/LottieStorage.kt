@@ -15,11 +15,6 @@ data class Lottie(
     val data: String = "{}"
 )
 
-@Serializable
-data class LottieCache(
-    val lottieById: Map<String, String>
-)
-
 object LottieStorage {
     private val lottie_path = "lottie.json"
 
@@ -67,45 +62,6 @@ object LottieStorage {
             lottieList.forEach { lottie ->
                 lottieByIdCache[lottie.id] = lottie.data
             }
-        }
-    }
-
-    private val cache_file_path = "lottie_cache.json"
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "Lottie clear cache")
-
-        lottieByIdCache.clear()
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-    fun saveCache(context: Context) {
-        Log.i("DEBUG_tag", "Lottie save cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-
-        val serializableCache = LottieCache(
-            lottieById = lottieByIdCache.toMap()
-        )
-
-        val jsonString = Json.encodeToString(serializableCache)
-        cacheFile.writeText(jsonString)
-    }
-    fun loadCache(context: Context) {
-        Log.i("DEBUG_tag", "Lottie load cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (!cacheFile.exists()) return
-
-        try {
-            val jsonString = cacheFile.readText()
-            val loadedCache = Json.decodeFromString<LottieCache>(jsonString)
-
-            lottieByIdCache.clear()
-            lottieByIdCache.putAll(loadedCache.lottieById)
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 }

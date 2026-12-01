@@ -33,12 +33,6 @@ data class Kanji(
     val similarity: List<String> = emptyList()
 )
 
-
-@Serializable
-data class KanjiCache(
-    val kanjiById: Map<String, Kanji>
-)
-
 object KanjiStorage {
     private val kanji_path = "kanji.json"
 
@@ -223,49 +217,5 @@ object KanjiStorage {
         }
 
         return resultIds.mapNotNull { kanjiByIdCache[it] }.shuffled()
-    }
-
-
-    private val cache_file_path = "kanji_cache.json"
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "Kanji clear cache")
-
-        kanjiByIdCache.clear()
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-
-    fun saveCache(context: Context) {
-        Log.i("DEBUG_tag", "Kanji save cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-
-        val serializableCache = KanjiCache(
-            kanjiById = kanjiByIdCache.toMap()
-        )
-
-        val jsonString = Json.encodeToString(serializableCache)
-        cacheFile.writeText(jsonString)
-    }
-
-    fun loadCache(context: Context) {
-        Log.i("DEBUG_tag", "Kanji load cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (!cacheFile.exists()) return
-
-        try {
-            val jsonString = cacheFile.readText()
-            val loadedCache = Json.decodeFromString<KanjiCache>(jsonString)
-
-            kanjiByIdCache.clear()
-            kanjiByIdCache.putAll(loadedCache.kanjiById)
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
     }
 }

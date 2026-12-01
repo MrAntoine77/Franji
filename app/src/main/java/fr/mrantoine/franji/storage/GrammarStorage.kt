@@ -7,7 +7,6 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 
-
 @Serializable
 data class Grammar(
     val id: String = "",
@@ -29,12 +28,6 @@ data class GrammarItem(
     val fr: String = "",
     val lecture: String = "",
     val elements: GrammarItemElement = GrammarItemElement()
-)
-
-
-@Serializable
-data class GrammarCache(
-    val grammarById: Map<String, Grammar>
 )
 
 object GrammarStorage {
@@ -153,44 +146,6 @@ object GrammarStorage {
             randomGrammars + selectedGrammar
         } else {
             randomGrammars
-        }
-    }
-
-    private val cache_file_path = "grammar_cache.json"
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "Grammar clear cache")
-
-        grammarByIdCache.clear()
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-    fun saveCache(context: Context) {
-        Log.i("DEBUG_tag", "Grammar save cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        val serializableCache = GrammarCache(
-            grammarById = grammarByIdCache.toMap()
-        )
-
-        val jsonString = Json.encodeToString(serializableCache)
-        cacheFile.writeText(jsonString)
-    }
-    fun loadCache(context: Context) {
-        Log.i("DEBUG_tag", "Grammar load cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (!cacheFile.exists()) return
-
-        try {
-            val jsonString = cacheFile.readText()
-            val loadedCache = Json.decodeFromString<GrammarCache>(jsonString)
-
-            grammarByIdCache.clear()
-            grammarByIdCache.putAll(loadedCache.grammarById)
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 }

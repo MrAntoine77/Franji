@@ -23,8 +23,6 @@ object ProgressStorage {
     private val progressCache = mutableMapOf<String, Float>()
     //exemple : "Monde_1/Niveau_1" -> .5f
 
-
-
     fun getAllWorldProgress(): Map<String, Float> {
         return progressCache.entries
             .groupBy { it.key.substringBeforeLast('/') }
@@ -74,8 +72,6 @@ object ProgressStorage {
         }
         saveCache(context)
     }
-
-
 
     private val cache_file_path = "progress_cache.json"
 

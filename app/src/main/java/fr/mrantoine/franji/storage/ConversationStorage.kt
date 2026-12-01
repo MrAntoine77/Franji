@@ -10,11 +10,6 @@ import java.io.File
 import kotlin.collections.mutableMapOf
 
 @Serializable
-data class ConversationCache(
-    val conversations: Map<String, Conversation>,
-)
-
-@Serializable
 data class Conversation(
     val title: String = "",
     val objective: String = "",
@@ -70,50 +65,6 @@ object ConversationStorage {
             map.forEach { (key, conversation) ->
                 conversationCache[key] = conversation
             }
-        }
-    }
-
-    private val cache_file_path = "conversation_cache.json"
-
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "Conversation clear cache")
-
-        conversationCache.clear()
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-
-    fun saveCache(context: Context) {
-        Log.i("DEBUG_tag", "Conversation save cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-
-        val serializableCache = ConversationCache(
-            conversations = conversationCache.toMap()
-        )
-
-        val jsonString = Json.encodeToString(serializableCache)
-        cacheFile.writeText(jsonString)
-    }
-
-    fun loadCache(context: Context) {
-        Log.i("DEBUG_tag", "Conversation load cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (!cacheFile.exists()) return
-
-        try {
-            val jsonString = cacheFile.readText()
-            val loadedCache = Json.decodeFromString<ConversationCache>(jsonString)
-
-            conversationCache.clear()
-            conversationCache.putAll(loadedCache.conversations)
-
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 }

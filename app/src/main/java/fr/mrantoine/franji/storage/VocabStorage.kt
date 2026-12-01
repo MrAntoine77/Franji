@@ -19,11 +19,6 @@ data class Vocab(
     val similarity: List<String> = emptyList()
 )
 
-@Serializable
-data class VocabCache(
-    val vocabById: Map<String, Vocab>
-)
-
 object VocabStorage {
     private val vocab_path = "vocab.json"
 
@@ -140,46 +135,5 @@ object VocabStorage {
         }
 
         return resultIds.mapNotNull { vocabByIdCache[it] }.shuffled()
-    }
-
-
-
-    private val cache_file_path = "vocab_cache.json"
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "Vocab clear cache")
-
-        vocabByIdCache.clear()
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-    fun saveCache(context: Context) {
-        Log.i("DEBUG_tag", "Vocab save cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-
-        val serializableCache = VocabCache(
-            vocabById = vocabByIdCache.toMap()
-        )
-
-        val jsonString = Json.encodeToString(serializableCache)
-        cacheFile.writeText(jsonString)
-    }
-    fun loadCache(context: Context) {
-        Log.i("DEBUG_tag", "Vocab load cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (!cacheFile.exists()) return
-
-        try {
-            val jsonString = cacheFile.readText()
-            val loadedCache = Json.decodeFromString<VocabCache>(jsonString)
-
-            vocabByIdCache.clear()
-            vocabByIdCache.putAll(loadedCache.vocabById)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
     }
 }

@@ -17,11 +17,6 @@ data class MainPageItem(
     val packs: List<String> = emptyList(),
 )
 
-@Serializable
-data class MainPageCache(
-    val mainPage: Map<String, MainPageItem>,
-)
-
 object MainPageStorage {
     private val main_page_path = "main_page.json"
     private var mainPageCache = mutableMapOf<String, MainPageItem>()
@@ -48,50 +43,6 @@ object MainPageStorage {
             map.forEach { (key, page) ->
                 mainPageCache[key] = page
             }
-        }
-    }
-
-
-    private val cache_file_path = "main_page_cache.json"
-
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "MainPage clear cache")
-
-        mainPageCache.clear()
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-
-
-    fun saveCache(context: Context) {
-        Log.i("DEBUG_tag", "MainPage save cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-
-        val serializableCache = MainPageCache(
-            mainPage = mainPageCache.toMap()
-        )
-
-        val jsonString = Json.encodeToString(serializableCache)
-        cacheFile.writeText(jsonString)
-    }
-
-    fun loadCache(context: Context) {
-        Log.i("DEBUG_tag", "MainPage load cache")
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (!cacheFile.exists()) return
-
-        try {
-            val jsonString = cacheFile.readText()
-            val loadedCache = Json.decodeFromString<MainPageCache>(jsonString)
-
-            mainPageCache.clear()
-            mainPageCache.putAll(loadedCache.mainPage)
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 }
