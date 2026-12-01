@@ -160,19 +160,45 @@ object CategoryStorage {
         }
     }
 
+
+
+
     fun loadAllCategories(context: Context) {
         Log.i("DEBUG_tag", "└ LoadAll loadAllCategories")
 
         if(keysCache.isEmpty()) {
             loadAllKeys(context)
         }
+
+        Log.w("DEBUG_tag", "Memory access : categories.json (loadAllCategories)")
+        val jsonString = context.assets.open(categories_path)
+            .bufferedReader()
+            .use { it.readText() }
+
+        val map: Map<String, List<String>> =
+            Json.decodeFromString(jsonString)
+
+        keysCache.values.forEach { value ->
+            value.forEach { path ->
+                map[path]?.let { categoryByPathCache[path] = it.toTypedArray() }
+            }
+
+        }
         keysCache.values.forEach { value ->
             value.forEach { path ->
                 getCategoryByPath(context, path)
             }
         }
-        keysCache.keys.forEach { path ->
-            getCategoryByPrefix(context, path)
+        keysCache.keys.forEach { prefix ->
+
+            val result = map
+                .filterKeys { it.startsWith("$prefix/") }
+                .values
+                .flatten()
+                .distinct()
+                .toTypedArray()
+
+            categoryByPathCache[prefix] = result
         }
 
     }
