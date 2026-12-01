@@ -21,15 +21,33 @@ data class ProgressCache(
 
 object ProgressStorage {
     private val progressCache = mutableMapOf<String, Float>()
+    //exemple : "Monde_1/Niveau_1" -> .5f
 
-    fun getProgressFullPath(
-        path: String
-    ): Float {
-        return progressCache[path] ?: 0f
+
+
+    fun getAllWorldProgress(): Map<String, Float> {
+        return progressCache.entries
+            .groupBy { it.key.substringBeforeLast('/') }
+            .mapValues { (_, levels) -> levels.map { it.value }.average().toFloat() }
+    }
+    fun getLevelProgress(worldPath: String): Map<String, Float> {
+        return progressCache.filterKeys { it.startsWith("$worldPath/") }
+    }
+
+    fun getWorldProgress(worldPath: String): Float {
+        return progressCache
+            .filterKeys { it.startsWith("$worldPath/") }
+            .values
+            .average()
+            .toFloat()
+    }
+
+    fun getProgress(levelPath: String): Float {
+        return progressCache[levelPath] ?: 0f
     }
 
     fun getProgressByPrefix(prefix: String): Float {
-        val matching = progressCache.filterKeys { it.startsWith(prefix) }.values
+        val matching = progressCache.filterKeys { it.startsWith("$prefix/") }.values
         if (matching.isEmpty()) return 0f
         return matching.average().toFloat()
     }

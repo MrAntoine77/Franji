@@ -149,7 +149,7 @@ fun QuizzRecapScreen(
         grammarCount = ids.count { it.startsWith("grammar") }
 
         worldInfo = CategoryStorage.getWorldInfo(levelPath.dropLastSegments()) ?: WorldInfo()
-        levelProgress = ProgressStorage.getProgressFullPath(levelPath)
+        levelProgress = ProgressStorage.getProgress(levelPath)
     }
 
 

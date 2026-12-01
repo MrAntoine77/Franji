@@ -47,7 +47,7 @@ fun SplashScreen(
 
             SettingsStorage.loadCache(context)
 
-            if (SettingsStorage.isRestCacheOnLaunch()) {
+           // if (SettingsStorage.isRestCacheOnLaunch()) {
                 CategoryStorage.clearCache(context)
                 KanjiStorage.clearCache(context)
                 KanaStorage.clearCache(context)
@@ -57,13 +57,12 @@ fun SplashScreen(
                 MainPageStorage.clearCache(context)
                 ConversationStorage.clearCache(context)
                 ProgressStorage.clearCache(context)
-            }
+          //  }
 
-            launch {
-                DispatchStorage.loadAllById(context, listOf("progress", "main_page", "category", "conversation"))
-            }
-
-
+            DispatchStorage.loadAllById(context, listOf(
+                "progress", "main_page", "category", "conversation",
+                "kanji", "lottie", "grammar", "vocab", "kana"
+            ))
 
             /*CategoryStorage.loadCache(context)
             KanjiStorage.loadCache(context)

@@ -82,7 +82,7 @@ fun VocabCategoryScreen(
     val context = LocalContext.current
 
     LaunchedEffect(categoryPath) {
-        val ids = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "vocab")
+        val ids = CategoryStorage.getCategoryByPrefix(context, categoryPath).filter { it.contains("vocab") }
         ids.forEach { vocabId ->
             vocabList.add(VocabStorage.getVocabById(context, vocabId))
         }

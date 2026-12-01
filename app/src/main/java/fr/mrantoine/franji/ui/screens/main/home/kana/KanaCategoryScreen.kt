@@ -51,7 +51,8 @@ fun KanaCategoryScreen(
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        kana_list_id = CategoryStorage.getCategoryByPath(context, categoryPath, "kana")
+        kana_list_id = CategoryStorage
+            .getCategoryByPath(context, categoryPath).filter { it.contains("kana") }.toTypedArray()
         kana_list_id.forEach { kanaId ->
             kana_list.add(KanaStorage.getKanaById(context, kanaId))
         }

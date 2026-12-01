@@ -63,7 +63,6 @@ fun QuizzLevelListScreen(
     Log.v("DEBUG_tag", "QUIZZ LEVEL LIST SCREEN - $worldPath")
 
     var worldInfo by remember { mutableStateOf<WorldInfo>(WorldInfo()) }
-    var levelPaths by remember { mutableStateOf<Array<String>>(emptyArray()) }
     var levelProgress by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
     var worldProgress by remember { mutableStateOf<Float>(0f) }
 
@@ -81,13 +80,8 @@ fun QuizzLevelListScreen(
 
         worldInfo = CategoryStorage.getWorldInfo(worldPath)?: WorldInfo()
 
-        worldProgress = ProgressStorage.getProgressByPrefix("$worldPath/")
-        levelPaths = CategoryStorage.getKeys(context, "$worldPath/")
-        levelProgress = levelPaths.associateWith { path ->
-            ProgressStorage.getProgressFullPath(path)
-        }
-
-
+        worldProgress = ProgressStorage.getWorldProgress(worldPath)
+        levelProgress = ProgressStorage.getLevelProgress(worldPath)
     }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
 
@@ -177,7 +171,7 @@ fun QuizzLevelListScreen(
                                 .padding(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            levelPaths.toList().withIndex().chunked(5).forEach { rowItems ->
+                            levelProgress.keys.toList().withIndex().chunked(5).forEach { rowItems ->
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),

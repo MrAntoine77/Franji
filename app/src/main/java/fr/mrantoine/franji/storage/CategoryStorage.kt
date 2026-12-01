@@ -3,12 +3,12 @@ package fr.mrantoine.franji.storage
 import android.content.Context
 import android.util.JsonReader
 import android.util.Log
+import androidx.compose.runtime.key
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import kotlin.collections.mutableMapOf
-import org.json.JSONObject
 import java.io.InputStreamReader
 
 @Serializable
@@ -32,6 +32,12 @@ object CategoryStorage {
     private val worldInfo_path = "worldInfo.json"
 
     private val keysCache = mutableMapOf<String, Array<String>>()
+    // exemple : "Monde_1" => ["Monde_1/Niveau_1, Monde_1/Niveau_2"...]
+
+
+    private val categoryByPathCache = mutableMapOf<String, Array<String>>()
+    // exemple : "Monde_1/Niveau_1 => ["kanji1", "kanji2"...]
+
     private val worldInfoCache = mutableMapOf<String,WorldInfo>()
 
 
@@ -43,7 +49,7 @@ object CategoryStorage {
         keysCache[prefix]?.let { return it }
         val keys = mutableListOf<String>()
 
-        Log.w("DEBUG_tag", "Memory access : categories.json (getKeys)")
+        Log.w("DEBUG_tag", "Memory access : categories.json (getKeys) - $prefix")
         context.assets.open(categories_path).use { input ->
             JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { reader ->
                 reader.beginObject()
@@ -64,46 +70,6 @@ object CategoryStorage {
         return result
     }
 
-    fun loadAllQuizzKeys(
-        context: Context,
-    ) {
-        val tempKeys = mutableMapOf<String, MutableList<String>>()
-
-        for (i in 1..20) {
-            val prefix = "Quizz/Monde_${i}/"
-            tempKeys[prefix] = mutableListOf()
-        }
-        Log.w("DEBUG_tag", "Memory access : categories.json (loadAllQuizzKeys)")
-        context.assets.open(categories_path).use { input ->
-            JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { reader ->
-
-                reader.beginObject()
-
-                while (reader.hasNext()) {
-                    val name = reader.nextName()
-
-                    val prefix = tempKeys.keys.firstOrNull {
-                        name.startsWith(it)
-                    }
-
-                    if (prefix != null) {
-                        tempKeys[prefix]?.add(name)
-                    }
-
-                    reader.skipValue()
-                }
-
-                reader.endObject()
-            }
-        }
-
-        // Remplissage du cache
-        tempKeys.forEach { (prefix, keys) ->
-            if (keys.isNotEmpty()) {
-                keysCache[prefix] = keys.toTypedArray()
-            }
-        }
-    }
 
 
     fun getWorldPaths(
@@ -112,7 +78,7 @@ object CategoryStorage {
     ): List<String> {
 
         if(keysCache.isEmpty()) {
-            loadAllQuizzKeys(context)
+            loadAllKeys(context)
         }
         return keysCache.keys
             .filter { it.startsWith(prefix) }
@@ -120,19 +86,19 @@ object CategoryStorage {
     }
 
 
-    private val categoryByPathCache = mutableMapOf<String, Array<String>>()
     fun getCategoryByPath(
         context: Context,
         path: String
     ): Array<String> {
         categoryByPathCache[path]?.let { return it }
-        Log.w("DEBUG_tag", "Memory access : categories.json (getCategoryByPath)")
+        Log.w("DEBUG_tag", "Memory access : categories.json (getCategoryByPath) -> $path")
         val jsonString = context.assets.open(categories_path)
             .bufferedReader()
             .use { it.readText() }
 
         val map: Map<String, List<String>> =
             Json.decodeFromString(jsonString)
+
 
         map[path]?.let {
             categoryByPathCache[path] = it.toTypedArray()
@@ -141,31 +107,31 @@ object CategoryStorage {
         return emptyArray()
     }
 
-
-    fun getCategoryByPath(
+    fun getCategoryByPrefix(
         context: Context,
-        pathPrefix: String,
-        filter: String = ""
+        prefix: String
     ): Array<String> {
-        val cacheKey = "$pathPrefix|$filter"
-        categoryByPathCache[cacheKey]?.let { return it }
-        Log.w("DEBUG_tag", "Memory access : categories.json (getCategoryByPath)")
+        categoryByPathCache[prefix]?.let { return it }
+
+        Log.w("DEBUG_tag", "Memory access : categories.json (getCategoryByPrefix) -> $prefix")
         val jsonString = context.assets.open(categories_path)
             .bufferedReader()
             .use { it.readText() }
 
-        val map: Map<String, List<String>> = Json.decodeFromString(jsonString)
+        val map: Map<String, List<String>> =
+            Json.decodeFromString(jsonString)
 
         val result = map
-            .filterKeys { it.startsWith(pathPrefix) }
+            .filterKeys { it.startsWith("$prefix/") }
             .values
             .flatten()
-            .filter { it.contains(filter, ignoreCase = true) }
+            .distinct()
             .toTypedArray()
 
-        categoryByPathCache[cacheKey] = result
+        categoryByPathCache[prefix] = result
         return result
     }
+
 
 
     fun getAllWorldInfos(context: Context): List<WorldInfo> {
@@ -180,33 +146,40 @@ object CategoryStorage {
         return null
     }
 
-    fun loadAllKeys(context: Context) {
-        Log.w("DEBUG_tag", "└─ Memory access : categories.json (loadAllKeys)")
-        val jsonString = context.assets.open(categories_path)
-            .bufferedReader()
-            .use { it.readText() }
-
-        val map: Map<String, List<String>> =
-            Json.decodeFromString(jsonString)
-
-        val result: Map<String, Array<String>> =
-            map.mapValues { it.value.toTypedArray() }
-
-        getKeys(context)
-        loadAllQuizzKeys(context)
 
 
+    fun loadAllKeys(
+        context: Context,
+    ) {
+        Log.i("DEBUG_tag", "└ LoadAll loadAllKeys")
 
-        result.forEach { (key, value) ->
-            categoryByPathCache[key] = value
+        val keys = (1..20).map { "Quizz/Monde_$it" } + "Kana"
+
+        keys.forEach { key ->
+            getKeys(context, key)
         }
+    }
 
+    fun loadAllCategories(context: Context) {
+        Log.i("DEBUG_tag", "└ LoadAll loadAllCategories")
+
+        if(keysCache.isEmpty()) {
+            loadAllKeys(context)
+        }
+        keysCache.values.forEach { value ->
+            value.forEach { path ->
+                getCategoryByPath(context, path)
+            }
+        }
+        keysCache.keys.forEach { path ->
+            getCategoryByPrefix(context, path)
+        }
 
     }
 
-
-
     fun loadAllWorldInfo(context: Context) {
+        Log.i("DEBUG_tag", "└ LoadAll loadAllWorldInfo")
+
         Log.w("DEBUG_tag", "└─ Memory access : worldInfo.json (loadAllWorldInfo)")
         val jsonString = context.assets.open(worldInfo_path)
             .bufferedReader()
@@ -221,14 +194,9 @@ object CategoryStorage {
 
     fun loadAll(context: Context) {
         Log.i("DEBUG_tag", "LoadAll Categories")
-        Log.i("DEBUG_tag", "└ LoadAll CategoryKeys")
-        if(categoryByPathCache.isEmpty()) {
-            loadAllKeys(context)
-        }
-        Log.i("DEBUG_tag", "└ LoadAll WorldInfo")
-        if(worldInfoCache.isEmpty()) {
-            loadAllWorldInfo(context)
-        }
+        loadAllKeys(context)
+        loadAllCategories(context)
+        loadAllWorldInfo(context)
     }
 
 

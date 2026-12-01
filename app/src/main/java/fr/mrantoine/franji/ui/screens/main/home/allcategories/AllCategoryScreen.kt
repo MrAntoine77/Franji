@@ -165,17 +165,17 @@ fun AllCategoryScreen(
     var vocabList by remember { mutableStateOf<List<Vocab>>(emptyList()) }
 
     LaunchedEffect(categoryPath) {
-        val kanjiIds = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "kanji")
+        val kanjiIds = CategoryStorage.getCategoryByPrefix(context, categoryPath).filter { it.contains("kanji") }
         kanjiList = kanjiIds.map { id ->
             KanjiStorage.getKanjiById(context, id)
         }
 
-        val grammarIds = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "grammar")
+        val grammarIds = CategoryStorage.getCategoryByPrefix(context, categoryPath).filter { it.contains("grammar") }
         grammarList = grammarIds.map { id ->
             GrammarStorage.getGrammarById(context, id)
         }
 
-        val vocabIds = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "vocab")
+        val vocabIds = CategoryStorage.getCategoryByPrefix(context, categoryPath).filter { it.contains("vocab") }
         vocabList = vocabIds.map { id ->
             VocabStorage.getVocabById(context, id)
         }

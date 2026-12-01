@@ -75,7 +75,7 @@ fun GrammarCategoryScreen(
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        val ids = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "grammar")
+        val ids = CategoryStorage.getCategoryByPrefix(context, categoryPath).filter { it.contains("grammar") }
         ids.forEach { grammarId ->
             grammarList.add(GrammarStorage.getGrammarById(context, grammarId))
         }

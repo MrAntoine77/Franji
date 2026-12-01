@@ -19,6 +19,7 @@ object DispatchStorage {
         "main_page" to MainPageStorage::loadAll,
         "category" to CategoryStorage::loadAll,
         "conversation" to ConversationStorage::loadAll,
+        "kana" to KanaStorage::loadAll,
         )
 
     private val clearers: Map<String, (Context) -> Unit> = mapOf(
@@ -30,9 +31,9 @@ object DispatchStorage {
         "main_page" to MainPageStorage::clearCache,
         "category" to CategoryStorage::clearCache,
         "conversation" to ConversationStorage::clearCache,
+        "kana" to KanaStorage::clearCache,
     )
 
-    // Un seul verrou pour les deux maps, car clear et load se coordonnent
     private val lock = Any()
     private val loadJobs = HashMap<String, Deferred<Unit>>()
     private val clearJobs = HashMap<String, Deferred<Unit>>()

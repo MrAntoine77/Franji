@@ -248,13 +248,9 @@ fun QuizzPlayingScreen(
                     val ratio = count { it?:false }.toFloat() / size
                     return ceil(ratio * 100) / 100f
                 }
-
-
-
                 val score = results.trueRatio()
-                print(categoryPath)
 
-                val currentScore = ProgressStorage.getProgressFullPath(categoryPath)
+                val currentScore = ProgressStorage.getProgress(categoryPath)
                 val newScore = (score > currentScore)
                 if(newScore) {
                     ProgressStorage.setProgress(context, categoryPath, score)

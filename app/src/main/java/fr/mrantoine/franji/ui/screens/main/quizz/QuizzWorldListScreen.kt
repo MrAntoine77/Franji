@@ -158,17 +158,9 @@ fun QuizzWorldListScreen(
     }
 
     LaunchedEffect(Unit) {
-
-        launch {
-            DispatchStorage.loadAllById(context, listOf("kanji", "lottie", "grammar", "vocab"))
-        }
-        DispatchStorage.loadAllById(context, listOf("progress", "main_page"))
-
         worldPaths = CategoryStorage.getWorldPaths(context, "Quizz/Monde")
         worldInfos = CategoryStorage.getAllWorldInfos(context)
-        worldProgress = worldPaths.associateWith { path ->
-            ProgressStorage.getProgressByPrefix("$path/")
-        }
+        worldProgress = ProgressStorage.getAllWorldProgress()
     }
 
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher

@@ -76,7 +76,7 @@ fun KanjiCategoryScreen(
     var kanjiList by remember { mutableStateOf<List<Kanji>>(emptyList()) }
 
     LaunchedEffect(categoryPath) {
-        val ids = CategoryStorage.getCategoryByPath(context, "$categoryPath/", "kanji")
+        val ids = CategoryStorage.getCategoryByPrefix(context, categoryPath).filter { it.contains("kanji") }
         kanjiList = ids.map { id ->
             KanjiStorage.getKanjiById(context, id)
         }
