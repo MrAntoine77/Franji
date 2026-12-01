@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -23,7 +22,6 @@ import fr.mrantoine.franji.ui.components.Lottie
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.system.measureTimeMillis
 
 @Composable
 fun SplashScreen(
@@ -44,11 +42,7 @@ fun SplashScreen(
 
         val loadingJob = launch(Dispatchers.IO) {
 
-            SettingsStorage.loadCache(context)
-
-           if (SettingsStorage.isRestCacheOnLaunch()) {
-                ProgressStorage.clearCache(context)
-            }
+            SettingsStorage.loadData(context)
 
             DispatchStorage.loadAllById(context, listOf(
                 "progress", "main_page", "category", "conversation",

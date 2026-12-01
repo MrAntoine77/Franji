@@ -9,7 +9,6 @@ import java.io.File
 @Serializable
 data class SettingsCache(
     var isRomaji: Boolean = false,
-    var restCacheOnLaunch: Boolean = false,
     var drawLessons: Boolean = true
 )
 
@@ -20,29 +19,23 @@ object SettingsStorage {
         return settings.isRomaji
     }
 
-    fun setRomaji(isRomaji: Boolean) {
+    fun setRomaji(context: Context, isRomaji: Boolean) {
         settings.isRomaji = isRomaji
-    }
-
-    fun isRestCacheOnLaunch(): Boolean {
-        return settings.restCacheOnLaunch
-    }
-
-    fun setRestCacheOnLaunch(reset: Boolean) {
-        settings.restCacheOnLaunch = reset
+        saveData(context)
     }
 
     fun isDrawLessons() : Boolean {
         return settings.drawLessons
     }
 
-    fun setDrawLessons(drawLessons: Boolean) {
+    fun setDrawLessons(context: Context, drawLessons: Boolean) {
         settings.drawLessons = drawLessons
+        saveData(context)
     }
 
     private val settings_path = "settings_cache.json"
 
-    fun saveCache(context: Context) {
+    fun saveData(context: Context) {
         Log.i("DEBUG_tag", "Settings save cache")
 
         val file = File(context.filesDir, settings_path)
@@ -50,7 +43,7 @@ object SettingsStorage {
         file.writeText(jsonText)
     }
 
-    fun loadCache(context: Context) {
+    fun loadData(context: Context) {
         Log.i("DEBUG_tag", "Settings load cache")
 
         val file = File(context.filesDir, settings_path)

@@ -45,6 +45,7 @@ import fr.mrantoine.franji.ui.screens.main.quizz.QuizzWorldListScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzPlayingScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzFinishScreen
 import fr.mrantoine.franji.ui.screens.main.quizz.QuizzRecapScreen
+import fr.mrantoine.franji.ui.screens.main.settings.AboutScreen
 import fr.mrantoine.franji.ui.screens.main.settings.SettingsScreen
 
 
@@ -185,6 +186,7 @@ sealed class Screen(val route: String) {
     }
 
     data object ConversationList : Screen("conversation_list")
+    data object About : Screen("about")
 
 }
 
@@ -577,6 +579,10 @@ class MainActivity : ComponentActivity() {
 
                     composable(Screen.ConversationList.route) {
                         ConversationListScreen(navController)
+                    }
+
+                    composable(Screen.About.route) {
+                        AboutScreen(navController)
                     }
                 }
             }

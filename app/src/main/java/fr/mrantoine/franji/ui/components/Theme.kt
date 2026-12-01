@@ -18,6 +18,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -181,6 +183,85 @@ fun FlowerDivider(
 
         Line(Modifier.weight(1f))
     }
+}
+
+
+
+@Composable
+fun TextDivider(
+    text: String,
+    modifier: Modifier = Modifier,
+    lineThickness: Dp = 2.dp,
+    color: Color = MaterialTheme.colorScheme.secondary,
+    textColor: Color = MaterialTheme.colorScheme.secondary,
+    spacing: Dp = 8.dp,
+) {
+    val context = LocalContext.current
+
+    val flowerBitmap = remember {
+        context.assets.open("conversation_flower.png").use {
+            BitmapFactory.decodeStream(it).asImageBitmap()
+        }
+    }
+
+    @Composable
+    fun Line(modifier: Modifier) {
+        Box(
+            modifier = modifier
+                .height(lineThickness)
+                .background(color, CircleShape)
+        )
+    }
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing)
+    ) {
+        Line(Modifier.weight(1f))
+
+            Text(
+                text = text,
+                color = textColor,
+                maxLines = 1,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+
+        Line(Modifier.weight(1f))
+    }
+}
+
+
+
+@Composable
+fun CustomSwitch(
+    checked: Boolean,
+    height: Dp = 18.dp
+) {
+    Switch(
+        checked = checked,
+        onCheckedChange = null,
+        modifier = Modifier.height(height),
+        colors = SwitchColors(
+            checkedThumbColor = MaterialTheme.colorScheme.background,
+            checkedTrackColor = MaterialTheme.colorScheme.primary,
+            checkedBorderColor = MaterialTheme.colorScheme.primary,
+            checkedIconColor = MaterialTheme.colorScheme.primary,
+            uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
+            uncheckedTrackColor = MaterialTheme.colorScheme.surface,
+            uncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
+            uncheckedIconColor = MaterialTheme.colorScheme.tertiary,
+            disabledCheckedThumbColor = MaterialTheme.colorScheme.background,
+            disabledCheckedTrackColor = MaterialTheme.colorScheme.primary,
+            disabledCheckedBorderColor = MaterialTheme.colorScheme.primary,
+            disabledCheckedIconColor =  MaterialTheme.colorScheme.primary,
+            disabledUncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
+            disabledUncheckedTrackColor = MaterialTheme.colorScheme.surface,
+            disabledUncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
+            disabledUncheckedIconColor = MaterialTheme.colorScheme.tertiary
+        )
+    )
 }
 
 

@@ -1,17 +1,12 @@
 package fr.mrantoine.franji.storage
 
 import android.content.Context
-import android.util.JsonReader
 import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import kotlin.collections.mutableMapOf
-import org.json.JSONObject
-import java.io.InputStreamReader
-import java.time.LocalDate
-import java.time.ZoneId
 
 
 @Serializable
@@ -44,6 +39,11 @@ object ProgressStorage {
         return progressCache[levelPath] ?: 0f
     }
 
+    fun resetProgress(context: Context) {
+        progressCache.keys.forEach { progressCache[it] = 0f }
+        saveData(context)
+    }
+
     fun getProgressByPrefix(prefix: String): Float {
         val matching = progressCache.filterKeys { it.startsWith("$prefix/") }.values
         if (matching.isEmpty()) return 0f
@@ -58,35 +58,24 @@ object ProgressStorage {
         if (path in progressCache) {
             progressCache[path] = progress
         }
-        saveCache(context)
+        saveData(context)
 
     }
 
     fun loadAll(context: Context
     ) {
         Log.i("DEBUG_tag", "LoadAll Progress")
-        loadCache(context)
+        loadData(context)
         val levels = CategoryStorage.getKeys(context).filter { "Monde" in it }
         levels.forEach { path ->
             progressCache.putIfAbsent(path, 0f)
         }
-        saveCache(context)
+        saveData(context)
     }
 
     private val cache_file_path = "progress_cache.json"
 
-    fun clearCache(context: Context) {
-        Log.i("DEBUG_tag", "Progress clear cache")
-
-        progressCache.clear()
-
-        val cacheFile = File(context.filesDir, cache_file_path)
-        if (cacheFile.exists()) {
-            cacheFile.delete()
-        }
-    }
-
-    fun saveCache(context: Context) {
+    fun saveData(context: Context) {
         Log.i("DEBUG_tag", "Progress save cache")
 
         val cacheFile = File(context.filesDir, cache_file_path)
@@ -99,7 +88,7 @@ object ProgressStorage {
         cacheFile.writeText(jsonString)
     }
 
-    fun loadCache(context: Context) {
+    fun loadData(context: Context) {
         Log.i("DEBUG_tag", "Progress load cache")
 
         val cacheFile = File(context.filesDir, cache_file_path)

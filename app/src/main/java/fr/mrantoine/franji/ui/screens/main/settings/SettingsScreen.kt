@@ -1,24 +1,36 @@
 package fr.mrantoine.franji.ui.screens.main.settings
 
 import android.util.Log
+import android.util.MutableBoolean
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,19 +38,91 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import fr.mrantoine.franji.Screen
+import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.SettingsStorage
+import fr.mrantoine.franji.ui.components.CustomSwitch
+import fr.mrantoine.franji.ui.components.TextDivider
 import fr.mrantoine.franji.ui.components.ThemeButton
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 
+@Composable
+private fun ClickableCard(
+    text: String,
+    onClick: () -> Unit
+) {
+    val cardShape = RoundedCornerShape(24.dp)
 
-private data class SettingItem(
-    val title: String,
-    val checked: Boolean,
-    val onToggle: (Boolean) -> Unit
-)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(cardShape)
+            .clickable(onClick = onClick)
+            .background(color = MaterialTheme.colorScheme.background)
+            .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
+            .padding(16.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            Text(
+                text = text,
+                fontSize = 18.sp
+            )
+            Spacer(modifier = Modifier.weight(1f))
+
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null
+            )
+        }
+    }
+}
+
+@Composable
+private fun ToggleCard(
+    text: String,
+    enabled: Boolean,
+    onEnabledChange: (Boolean) -> Unit,
+) {
+    val cardShape = RoundedCornerShape(24.dp)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(cardShape)
+            .clickable(onClick = { onEnabledChange(!enabled) })
+            .background(color = MaterialTheme.colorScheme.background)
+            .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
+            .padding(16.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            Text(
+                text = text,
+                fontSize = 18.sp
+            )
+            Spacer(modifier = Modifier.weight(1f))
+
+            CustomSwitch(
+                checked = enabled,
+                height = 18.dp
+            )
+        }
+    }
+
+}
+
+
 
 @Composable
 fun SettingsScreen(
@@ -48,145 +132,120 @@ fun SettingsScreen(
 
     val context = LocalContext.current
 
-    var isEdited by remember { mutableStateOf(false) }
-
-    var isRomajiEnabled by remember { mutableStateOf(SettingsStorage.isRomaji()) }
-    var isRestCacheOnLaunch by remember { mutableStateOf(SettingsStorage.isRestCacheOnLaunch()) }
-    var isDrawLessons by remember { mutableStateOf(SettingsStorage.isDrawLessons()) }
-
-    val settings = remember(isRomajiEnabled, isRestCacheOnLaunch, isDrawLessons) {
-        listOf(
-            SettingItem(
-                title = "Caractères romaji",
-                checked = isRomajiEnabled,
-                onToggle = { value ->
-                    SettingsStorage.setRomaji(value)
-                    isRomajiEnabled = value
-                    isEdited = true
-                }
-            ),
-            SettingItem(
-                title = "Reset du cache au lancement",
-                checked = isRestCacheOnLaunch,
-                onToggle = { value ->
-                    SettingsStorage.setRestCacheOnLaunch(value)
-                    isRestCacheOnLaunch = value
-                    isEdited = true
-                }
-            ),
-            SettingItem(
-                title = "Dessin de kanji dans les Quizz",
-                checked = isDrawLessons,
-                onToggle = { value ->
-                    SettingsStorage.setDrawLessons(value)
-                    isDrawLessons = value
-                    isEdited = true
-                }
-            )
-
-        )
-    }
-
-    BackHandler(enabled = isEdited) {
-        Toast.makeText(
-            context,
-            "Vous devez sauvegarder vos modifications avant de quitter",
-            Toast.LENGTH_SHORT
-        ).show()
-    }
-
     Scaffold(
         topBar = {
-            Column(modifier = Modifier.statusBarsPadding()) {
-                TopBar(
-                    title = "Paramètres",
-                    showBack = true,
-                    onBackClick = {
-                        if (isEdited) {
-                            Toast.makeText(
-                                context,
-                                "Vous devez sauvegarder vos modifications avant de quitter",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        } else {
-                            navController.popBackStack()
-                        }
-                    },
-                    showMenu = false,
-                    navController = navController
-                )
-            }
+            TopBar(
+                modifier = Modifier.statusBarsPadding(),
+                title = "Paramètres",
+                showBack = true,
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                showMenu = false,
+                navController = navController
+            )
+
         },
-        bottomBar = {
-            if (isEdited) {
-                Box(
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    contentAlignment = Alignment.Center
+    ) { innerPadding ->
+
+
+        var isRomajiEnabled by remember { mutableStateOf(SettingsStorage.isRomaji()) }
+        var isDrawLessons by remember { mutableStateOf(SettingsStorage.isDrawLessons()) }
+
+
+        LazyColumn(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    ThemeButton(
-                        secondary = true,
-                        text = "Sauvegarder",
-                        onClick = {
-                            SettingsStorage.saveCache(context)
-                            isEdited = false
+                    TextDivider("APPARENCE",)
+                    ToggleCard(
+                        text = "Caractères romaji",
+                        enabled = isRomajiEnabled,
+                        onEnabledChange = {
+                            isRomajiEnabled = !isRomajiEnabled
+                            SettingsStorage.setRomaji(context, isRomajiEnabled )
+
                         }
                     )
                 }
             }
-        }
-    ) { innerPadding ->
 
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            items(settings.size) { index ->
-                val item = settings[index]
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { item.onToggle(!item.checked) },
-                    verticalAlignment = Alignment.CenterVertically
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = item.title,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                        Switch(
-                            checked = item.checked,
-                            onCheckedChange = null,
-                            colors = SwitchColors(
-                                checkedThumbColor = MaterialTheme.colorScheme.background,
-                                checkedTrackColor = MaterialTheme.colorScheme.primary,
-                                checkedBorderColor = MaterialTheme.colorScheme.primary,
-                                checkedIconColor = MaterialTheme.colorScheme.primary,
-                                uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
-                                uncheckedTrackColor = MaterialTheme.colorScheme.surface,
-                                uncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
-                                uncheckedIconColor = MaterialTheme.colorScheme.tertiary,
-                                disabledCheckedThumbColor = MaterialTheme.colorScheme.background,
-                                disabledCheckedTrackColor = MaterialTheme.colorScheme.primary,
-                                disabledCheckedBorderColor = MaterialTheme.colorScheme.primary,
-                                disabledCheckedIconColor =  MaterialTheme.colorScheme.primary,
-                                disabledUncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
-                                disabledUncheckedTrackColor = MaterialTheme.colorScheme.surface,
-                                disabledUncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
-                                disabledUncheckedIconColor = MaterialTheme.colorScheme.tertiary
-                            )
+                    TextDivider("JEU",)
+                    ToggleCard(
+                        text = "Quizz dessinés",
+                        enabled = isDrawLessons,
+                        onEnabledChange = {
+                            isDrawLessons = !isDrawLessons
+                            SettingsStorage.setDrawLessons(context, isDrawLessons )
+
+                        }
+                    )
+                    var showConfirmDialog by remember { mutableStateOf(false) }
+
+                    ClickableCard(
+                        text = "Supprimer les données",
+                        onClick = { showConfirmDialog = true }
+                    )
+
+                    if (showConfirmDialog) {
+                        AlertDialog(
+                            onDismissRequest = { showConfirmDialog = false },
+                            containerColor = MaterialTheme.colorScheme.background,
+                            titleContentColor = MaterialTheme.colorScheme.onBackground,
+                            textContentColor = MaterialTheme.colorScheme.onBackground,
+
+                            title = { Text("Supprimer les données ?") },
+                            text = { Text("Cette action est irréversible. Toute votre progression sera perdue.") },
+
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        ProgressStorage.resetProgress(context)
+                                        showConfirmDialog = false
+                                    },
+                                    colors = ButtonDefaults.textButtonColors(
+                                        contentColor = Color(0xFFFF5252)
+                                    )
+                                ) {
+                                    Text("Supprimer")
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(
+                                    onClick = { showConfirmDialog = false },
+                                    colors = ButtonDefaults.textButtonColors(
+                                        contentColor = MaterialTheme.colorScheme.onBackground
+                                    )
+                                ) {
+                                    Text("Annuler")
+                                }
+                            }
                         )
                     }
+                }
+            }
+
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    TextDivider("A PROPOS DE",)
+                    ClickableCard(
+                        text = "A propos de",
+                        onClick = { navController.navigate(Screen.About.route) }
+                    )
                 }
             }
         }
