@@ -198,12 +198,6 @@ fun TextDivider(
 ) {
     val context = LocalContext.current
 
-    val flowerBitmap = remember {
-        context.assets.open("conversation_flower.png").use {
-            BitmapFactory.decodeStream(it).asImageBitmap()
-        }
-    }
-
     @Composable
     fun Line(modifier: Modifier) {
         Box(
@@ -224,8 +218,7 @@ fun TextDivider(
                 text = text,
                 color = textColor,
                 maxLines = 1,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp
             )
 
         Line(Modifier.weight(1f))
