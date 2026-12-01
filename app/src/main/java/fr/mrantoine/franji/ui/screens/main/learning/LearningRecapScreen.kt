@@ -231,7 +231,6 @@ fun LearningRecapScreen(
             ) {
                 cardsList.shuffle()
                 ThemeButton(
-                    secondary = true,
                     onClick = { navController.navigate(Screen.LearningPlaying.route(title, cardsPath, mode)) },
                     text = "Commencer la révision (~${formatDuration(total_cards * seconds_per_cards)})"
                 )

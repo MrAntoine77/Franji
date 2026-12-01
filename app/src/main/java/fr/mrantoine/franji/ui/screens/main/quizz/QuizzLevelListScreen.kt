@@ -129,8 +129,8 @@ fun QuizzLevelListScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(cardShape)
-                            .background(color = MaterialTheme.colorScheme.background)
-                            .border(2.dp, MaterialTheme.colorScheme.surface, cardShape)
+                            .background(color = MaterialTheme.colorScheme.tertiary)
+                            .border(2.dp, MaterialTheme.colorScheme.secondary, cardShape)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 8.dp),
@@ -139,7 +139,8 @@ fun QuizzLevelListScreen(
                         ) {
                             Text(
                                 text = "${(worldProgress * 100).toInt()} %",
-                                fontWeight = FontWeight.SemiBold
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
                             )
                             ProgressBar(
                                 height = 16.dp,
@@ -165,14 +166,16 @@ fun QuizzLevelListScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             levelProgress.keys.toList().withIndex().chunked(5).forEach { rowItems ->
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
                                     rowItems.forEach { (index, path) ->
+                                        val levelCardShape = RoundedCornerShape(12.dp)
+
                                         Box(
                                             modifier = Modifier
                                                 .weight(1f)
@@ -206,15 +209,13 @@ fun QuizzLevelListScreen(
                                                     ) {
                                                         val imageBitmap = loadAsset(worldInfo.icon, context)
                                                         repeat(3) { i ->
-                                                            if(i < stars) {
-                                                                Image(
-                                                                    bitmap = imageBitmap,
-                                                                    contentDescription = "Flower divider",
-                                                                    modifier = Modifier.size(16.dp),
-                                                                    contentScale = ContentScale.Fit,
-                                                                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
-                                                                )
-                                                            }
+                                                            Image(
+                                                                bitmap = imageBitmap,
+                                                                contentDescription = "Flower divider",
+                                                                modifier = Modifier.size(16.dp),
+                                                                contentScale = ContentScale.Fit,
+                                                                colorFilter = ColorFilter.tint(if (i < stars) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
+                                                            )
                                                         }
                                                     }
                                                 }

@@ -144,6 +144,7 @@ fun selectableCardFlow(
         val enabled = (selected.all { it.id != null })
         ThemeButton(
             text = "Valider",
+            secondary = true,
             enabled = enabled,
             onClick = {
                 val labels = selected.map { it.label }
@@ -282,7 +283,6 @@ fun QuizzGrammarFr3Jp(
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     ThemeButton(
-                        secondary = true,
                         text = "Suivant",
                         onClick = {
                             onNext()

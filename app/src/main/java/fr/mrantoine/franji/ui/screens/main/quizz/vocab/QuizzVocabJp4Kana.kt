@@ -80,7 +80,6 @@ fun QuizzVocabJp4Kana(
             )
             Spacer(modifier = Modifier.weight(1f))
             ThemeButton(
-                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()

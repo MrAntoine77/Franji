@@ -71,7 +71,6 @@ fun CategoryTabSwitch(
                     padding = 10.dp,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Normal,
-                    secondary = true,
                     text = tab.label,
                     onClick = { onSelect(tab) },
                     modifier = buttonModifier
@@ -83,7 +82,8 @@ fun CategoryTabSwitch(
                     fontWeight = FontWeight.Normal,
                     text = tab.label,
                     onClick = { onSelect(tab) },
-                    modifier = buttonModifier
+                    modifier = buttonModifier,
+                    secondary = true
                 )
             }
         }

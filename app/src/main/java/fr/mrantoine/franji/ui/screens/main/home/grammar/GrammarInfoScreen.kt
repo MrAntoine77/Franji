@@ -122,7 +122,7 @@ fun GrammarInfoScreen(
                         textAlign = TextAlign.Start
                     )
                 }
-                grammar.examples.forEach { example ->
+                grammar.examples.forEachIndexed { index,  example ->
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
                         ClickableAnimatedText(
@@ -144,10 +144,12 @@ fun GrammarInfoScreen(
                             fontSize = 20.sp,
                             textAlign = TextAlign.Start
                         )
-                        HorizontalDivider(
-                            color = MaterialTheme.colorScheme.secondary,
-                            thickness = 1.dp
-                        )
+                        if(index != grammar.examples.size - 1) {
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.surface,
+                                thickness = 2.dp
+                            )
+                        }
                     }
                 }
             }

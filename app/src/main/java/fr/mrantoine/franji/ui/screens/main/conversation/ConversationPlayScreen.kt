@@ -168,15 +168,6 @@ fun ConversationPlayingScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                Image(
-                    bitmap = loadAsset("conversations/bottom.png", context),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth(),
-                    contentScale = ContentScale.FillWidth
-                )
-
                 Column(modifier = Modifier.fillMaxSize()) {
                     Box(
                         modifier = Modifier

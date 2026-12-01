@@ -33,7 +33,7 @@ fun BottomBarItem(
     onClick: () -> Unit,
     isSelected: Boolean = false
 ) {
-    val contentColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground
+    val contentColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceBright
 
     Column(
         modifier = modifier
@@ -68,7 +68,7 @@ fun BottomBar(
         modifier = modifier.background(MaterialTheme.colorScheme.background).navigationBarsPadding()
     ) {
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.onBackground,
+            color = MaterialTheme.colorScheme.surface,
             thickness = 2.dp
         )
         Row(

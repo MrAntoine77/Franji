@@ -133,9 +133,11 @@ fun VocabInfoScreen(
 
                     )
                 }
-                vocab.kanji.forEach { kanjiId ->
+                vocab.kanji.forEachIndexed { index, kanjiId ->
                     item {
-                        Column {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        ) {
                             var kanji by remember { mutableStateOf(Kanji()) }
 
                             LaunchedEffect(Unit) {
@@ -148,7 +150,7 @@ fun VocabInfoScreen(
                                     .clickable {
                                         navController.navigate(Screen.KanjiInfo.route(kanji.id))
                                     }
-                                    .padding(vertical = 8.dp, horizontal = 16.dp),
+                                    .padding(vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
@@ -163,10 +165,12 @@ fun VocabInfoScreen(
                                     fontStyle = FontStyle.Italic
                                 )
                             }
-                            HorizontalDivider(
-                                color = MaterialTheme.colorScheme.onBackground,
-                                thickness = 1.dp
-                            )
+                            if(index != vocab.kanji.size - 1) {
+                                HorizontalDivider(
+                                    color = MaterialTheme.colorScheme.surface,
+                                    thickness = 2.dp
+                                )
+                            }
                         }
                     }
                 }

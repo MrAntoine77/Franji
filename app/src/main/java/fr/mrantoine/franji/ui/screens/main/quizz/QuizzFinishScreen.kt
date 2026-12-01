@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -140,10 +141,12 @@ fun QuizzFinishScreen(
             }
             Spacer(modifier = Modifier.height(16.dp))
 
+            val shape = RoundedCornerShape(32.dp)
             Box(
                 modifier = Modifier
-                    .background(color = MaterialTheme.colorScheme.background)
-                    .border(2.dp, MaterialTheme.colorScheme.secondary, RoundedCornerShape(32.dp))
+                    .clip(shape)
+                    .border(2.dp, MaterialTheme.colorScheme.secondary, shape)
+                    .background(color = MaterialTheme.colorScheme.tertiary)
                     .padding(horizontal = 32.dp, vertical = 16.dp)
                 ,
 
@@ -155,7 +158,9 @@ fun QuizzFinishScreen(
                         text = "Votre score",
                         textAlign = TextAlign.Center,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 28.sp
+                        fontSize = 28.sp,
+                        color = MaterialTheme.colorScheme.primary
+
                     )
                     Text(
                         text = "$score %",
@@ -191,18 +196,7 @@ fun QuizzFinishScreen(
                 lineHeight = 20.sp * 1.4
             )
             Spacer(modifier = Modifier.height(16.dp))
-
             ThemeButton(
-                secondary = true,
-                text = "Réessayer",
-                onClick = {
-                    navController.navigate(Screen.QuizzPlaying.route(levelPath))
-                }
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-
-            ThemeButton(
-                secondary = false,
                 text = "Suivant",
                 onClick = {
                     navController.navigate(Screen.QuizzLevelList.route(
@@ -210,8 +204,15 @@ fun QuizzFinishScreen(
                     ))
                 }
             )
+            Spacer(modifier = Modifier.height(16.dp))
+            ThemeButton(
+                secondary = true,
+                text = "Réessayer",
+                onClick = {
+                    navController.navigate(Screen.QuizzPlaying.route(levelPath))
+                }
+            )
             Spacer(modifier = Modifier.weight(1f))
-
             FlowerDivider(
                 flowerSize = 24.dp
             )

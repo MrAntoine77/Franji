@@ -22,9 +22,7 @@ fun ProgressBar(
     progress: Float,
     modifier: Modifier = Modifier,
     height: Dp = 8.dp,
-    cornerRadius: Dp = 999.dp,
-    color: Color = MaterialTheme.colorScheme.primary,
-    bgColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = .2f)
+    cornerRadius: Dp = 999.dp
 ) {
     val clampedProgress = progress.coerceIn(0f, 1f)
 
@@ -33,7 +31,7 @@ fun ProgressBar(
             .fillMaxWidth()
             .height(height)
             .clip(RoundedCornerShape(cornerRadius))
-            .background(bgColor)
+            .background(MaterialTheme.colorScheme.secondary)
             .padding(3.dp)
     ) {
         val fillWidth = if (clampedProgress > 0f) {
@@ -47,7 +45,7 @@ fun ProgressBar(
                 .fillMaxHeight()
                 .width(fillWidth)
                 .clip(RoundedCornerShape(cornerRadius))
-                .background(color)
+                .background(MaterialTheme.colorScheme.primary)
         )
     }
 }

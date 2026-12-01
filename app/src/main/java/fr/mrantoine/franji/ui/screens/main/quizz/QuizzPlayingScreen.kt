@@ -146,8 +146,7 @@ fun QuizzProgressDots(
         items(count = total) { i ->
             val color = when {
                 i == currentIndex -> colors.primary
-                i < currentIndex && results.getOrNull(i) == true -> colors.secondary
-                i < currentIndex -> colors.onBackground
+                i < currentIndex && results.getOrNull(i) == true -> colors.onBackground
                 else -> colors.surface
             }
             Box(

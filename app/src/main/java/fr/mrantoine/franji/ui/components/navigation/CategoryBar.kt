@@ -24,8 +24,8 @@ fun CategoryBarItem(
     onClick: () -> Unit,
     isSelected: Boolean = false
 ) {
-    val contentColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
-    val textColor = if (isSelected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.secondary
+    val dividerColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
+    val textColor = if (isSelected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceBright
 
     Column(
         modifier = modifier
@@ -41,7 +41,7 @@ fun CategoryBarItem(
             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
         )
         HorizontalDivider(
-            color = contentColor,
+            color = dividerColor,
             thickness = 2.dp
         )
     }

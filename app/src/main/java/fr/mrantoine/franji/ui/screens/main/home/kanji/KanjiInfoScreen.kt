@@ -117,7 +117,7 @@ fun KanjiInfoScreen(
                         textAlign = TextAlign.Start
                     )
                 }
-                kanji.vocab.forEach { vocabId ->
+                kanji.vocab.forEachIndexed { index, vocabId ->
                     item {
                         var vocab by remember { mutableStateOf(Vocab()) }
                         val context = LocalContext.current
@@ -125,33 +125,36 @@ fun KanjiInfoScreen(
                             vocab = VocabStorage.getVocabById(context, vocabId)
                         }
 
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    navController.navigate(
-                                        Screen.VocabInfo.route(vocabId)
-                                    )
-                                }
-                                .padding(vertical = 8.dp, horizontal = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            HighlightedText(
-                                text = vocab.jp.replace(kanji.kanji, "{${kanji.kanji}}"),
-                                fontSize = 36.sp,
-                                fontWeight = FontWeight.Bold
-                            )
+                        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        navController.navigate(
+                                            Screen.VocabInfo.route(vocabId)
+                                        )
+                                    }
+                                    .padding(vertical = 4.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                HighlightedText(
+                                    text = vocab.jp.replace(kanji.kanji, "{${kanji.kanji}}"),
+                                    fontSize = 36.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
 
-                            Text(
-                                text = vocab.fr,
-                                fontSize = 20.sp
-                            )
+                                Text(
+                                    text = vocab.fr,
+                                    fontSize = 20.sp
+                                )
+                            }
+                            if(index != kanji.vocab.size - 1) {
+                                HorizontalDivider(
+                                    color = MaterialTheme.colorScheme.surface,
+                                    thickness = 2.dp
+                                )
+                            }
                         }
-
-                        HorizontalDivider(
-                            color = MaterialTheme.colorScheme.onBackground,
-                            thickness = 1.dp
-                        )
                     }
                 }
             }

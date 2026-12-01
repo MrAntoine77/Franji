@@ -59,7 +59,8 @@ fun GrammarCategoryItem(
             )
         }
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.secondary,
+            color = MaterialTheme.colorScheme.surface,
+            thickness = 2.dp
         )
     }
 }

@@ -142,7 +142,7 @@ private fun DropdownList(
             }
             if (expanded) {
                 HorizontalDivider(
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = MaterialTheme.colorScheme.surfaceBright,
                     thickness = 2.dp
                 )
                 Column(
@@ -171,7 +171,8 @@ private fun DropdownList(
                             if(index != 0) {
                                 HorizontalDivider(
                                     modifier = Modifier.padding(horizontal = 16.dp),
-                                    color = MaterialTheme.colorScheme.surface
+                                    color = MaterialTheme.colorScheme.surface,
+                                    thickness = 2.dp
                                 )
                             }
                             Row(

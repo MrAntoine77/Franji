@@ -54,6 +54,12 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.min
 
 
+
+
+
+
+
+
 @Composable
 fun SpeechBubble(
     modifier: Modifier = Modifier,
@@ -193,8 +199,8 @@ fun TextDivider(
     text: String,
     modifier: Modifier = Modifier,
     lineThickness: Dp = 2.dp,
-    color: Color = MaterialTheme.colorScheme.secondary,
-    textColor: Color = MaterialTheme.colorScheme.secondary,
+    color: Color = MaterialTheme.colorScheme.surfaceBright,
+    textColor: Color = MaterialTheme.colorScheme.surfaceBright,
     spacing: Dp = 8.dp,
 ) {
     val context = LocalContext.current
@@ -219,7 +225,7 @@ fun TextDivider(
                 text = text,
                 color = textColor,
                 maxLines = 1,
-                fontSize = 16.sp
+                fontSize = 14.sp
             )
 
         Line(Modifier.weight(1f))
@@ -242,18 +248,18 @@ fun CustomSwitch(
             checkedTrackColor = MaterialTheme.colorScheme.primary,
             checkedBorderColor = MaterialTheme.colorScheme.primary,
             checkedIconColor = MaterialTheme.colorScheme.primary,
-            uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
+            uncheckedThumbColor = MaterialTheme.colorScheme.surfaceBright,
             uncheckedTrackColor = MaterialTheme.colorScheme.surface,
-            uncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
-            uncheckedIconColor = MaterialTheme.colorScheme.tertiary,
+            uncheckedBorderColor = MaterialTheme.colorScheme.surfaceBright,
+            uncheckedIconColor = MaterialTheme.colorScheme.surfaceBright,
             disabledCheckedThumbColor = MaterialTheme.colorScheme.background,
             disabledCheckedTrackColor = MaterialTheme.colorScheme.primary,
             disabledCheckedBorderColor = MaterialTheme.colorScheme.primary,
             disabledCheckedIconColor =  MaterialTheme.colorScheme.primary,
-            disabledUncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
+            disabledUncheckedThumbColor = MaterialTheme.colorScheme.surfaceBright,
             disabledUncheckedTrackColor = MaterialTheme.colorScheme.surface,
-            disabledUncheckedBorderColor = MaterialTheme.colorScheme.tertiary,
-            disabledUncheckedIconColor = MaterialTheme.colorScheme.tertiary
+            disabledUncheckedBorderColor = MaterialTheme.colorScheme.surfaceBright,
+            disabledUncheckedIconColor = MaterialTheme.colorScheme.surfaceBright
         )
     )
 }
@@ -268,13 +274,12 @@ fun ChoiceButton(
     fontSize: TextUnit = 22.sp
 ) {
     val shape = RoundedCornerShape(100.dp)
-
+    val bgColor = MaterialTheme.colorScheme.surface
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(if (disabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.secondary, shape)
-            .padding(3.dp)
-            .background(if (disabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.background, shape)
+            .padding(2.dp)
+            .background(bgColor, shape)
             .clip(shape)
             .clickable(
                 enabled = !disabled,
@@ -286,7 +291,7 @@ fun ChoiceButton(
     ) {
         HighlightedText(
             text = text,
-            color = if (disabled) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f) else MaterialTheme.colorScheme.onBackground,
+            color = if (disabled) MaterialTheme.colorScheme.surfaceBright.copy(alpha = 0.5f) else MaterialTheme.colorScheme.onBackground,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
             lineHeight = fontSize * 1.4f
@@ -308,18 +313,14 @@ fun ThemeButton(
     padding: Dp = 12.dp
 ) {
     val shape = RoundedCornerShape(100.dp)
-
-    // En chargement, le bouton garde ses couleurs "actives" mais n'est pas cliquable
     val clickable = enabled && !loading
 
-    val borderColor = if (!enabled) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
-    val bgColor = if (!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background
-    val textColor = if (!enabled) MaterialTheme.colorScheme.tertiary else if (secondary) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.primary
+    val bgColor = if (!enabled) MaterialTheme.colorScheme.surface else if (secondary) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.primary
+    val textColor = if (!enabled) MaterialTheme.colorScheme.surfaceBright else if (secondary) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onPrimary
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(borderColor, shape)
             .padding(2.dp)
             .background(bgColor, shape)
             .clip(shape)
@@ -366,9 +367,7 @@ fun ChoiceGridButton(
     Box(
         modifier = modifier
             .aspectRatio(1f)
-            .background(if (disabled) MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f) else MaterialTheme.colorScheme.secondary, shape)
-            .padding(3.dp)
-            .background(if (disabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.background, shape)
+            .background(MaterialTheme.colorScheme.surface)
             .clip(shape)
             .clickable(
                 enabled = !disabled,
@@ -379,7 +378,7 @@ fun ChoiceGridButton(
     ) {
         Text(
             text = text,
-            color = if (disabled) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f) else MaterialTheme.colorScheme.onBackground,
+            color = if (disabled) MaterialTheme.colorScheme.surfaceBright else MaterialTheme.colorScheme.onBackground,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
             style = TextStyle(
@@ -436,12 +435,11 @@ fun DisplayTextBox(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.onBackground, shape)
-            .padding(4.dp)
-            .background(MaterialTheme.colorScheme.secondary, shape)
-            .padding(4.dp)
+            .border(2.dp, MaterialTheme.colorScheme.surface, shape)
+            .padding(2.dp)
             .background(MaterialTheme.colorScheme.background, shape)
-            .padding(PaddingValues(horizontal = 16.dp, vertical = 2.dp)),
+            .clip(shape)
+            .padding(PaddingValues(horizontal = 16.dp, vertical = 16.dp)),
         contentAlignment = Alignment.Center
     ) {
         HighlightedText(
@@ -458,8 +456,7 @@ fun DisplayTextBox(
 fun InfoBox(
     text: String,
     modifier: Modifier = Modifier,
-    backgroundColor: Color = MaterialTheme.colorScheme.background.copy(alpha = 0.70f),
-    borderColor: Color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.75f),
+    backgroundColor: Color = MaterialTheme.colorScheme.background,
     textColor: Color = MaterialTheme.colorScheme.onBackground,
     fontSize: TextUnit = 16.sp,
     cornerRadius: Dp = 20.dp,
@@ -470,9 +467,9 @@ fun InfoBox(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .border(2.dp, MaterialTheme.colorScheme.surface, shape)
             .clip(shape)
             .background(backgroundColor)
-            .border(2.dp, borderColor, shape)
             .padding(contentPadding),
         contentAlignment = Alignment.Center
     ) {

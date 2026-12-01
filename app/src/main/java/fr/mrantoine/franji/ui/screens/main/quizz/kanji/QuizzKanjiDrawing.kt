@@ -79,7 +79,6 @@ fun QuizzKanjiDrawing(
             )
             Spacer(modifier = Modifier.weight(1f))
             ThemeButton(
-                secondary = true,
                 text = "Suivant",
                 onClick = {
                     onNext()
@@ -96,6 +95,7 @@ fun QuizzKanjiDrawing(
             )
             Spacer(modifier = Modifier.height(16.dp))
             ThemeButton(
+                secondary = true,
                 modifier = Modifier.padding(horizontal = 16.dp),
                 text = "Passer",
                 onClick = {

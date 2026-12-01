@@ -13,25 +13,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 val DarkColorScheme = darkColorScheme(
+    background = DarkColors.background,
+    primary = DarkColors.primary,
+    onPrimary = DarkColors.onPrimary,
+    onBackground = DarkColors.onBackground,
+    secondary = DarkColors.secondary,
+    tertiary = DarkColors.tertiary,
+    surface = DarkColors.surface,
+    surfaceBright = DarkColors.surfaceBright
+)
 
-)
-val GreenTheme = lightColorScheme(
-    background = Color(0xFFFFF0E9),
-    primary = Color(0xFF58AD28),
-    onPrimary = White,
-    onBackground = Color(0xFF59382C),
-    secondary = Color(0xFF599854),
-    tertiary = Color(0xFF5A8055),
-    surface = Color(0xFF728A77),
-)
 val LightColorScheme = lightColorScheme(
-    background = Color(0xFFFFF0E9),
-    primary = Color(0xFFD5246B),
-    onPrimary = White,
-    onBackground = Color(0xFF59382C),
-    secondary = Color(0xFFFDA5AC),
-    tertiary = Color(0xFFFFC6BD),
-    surface = Color(0xFFFFDBD7),
+    background = LightColors.background,
+    primary = LightColors.primary,
+    onPrimary = LightColors.onPrimary,
+    onBackground = LightColors.onBackground,
+    secondary = LightColors.secondary,
+    tertiary = LightColors.tertiary,
+    surface = LightColors.surface,
+    surfaceBright = LightColors.surfaceBright
 )
 
 @Composable
@@ -46,7 +46,7 @@ fun FranjiTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> LightColorScheme
+        darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
 

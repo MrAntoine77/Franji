@@ -72,7 +72,7 @@ fun TopBar(
             }
         }
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.onBackground,
+            color = MaterialTheme.colorScheme.surface,
             thickness = 2.dp
         )
     }

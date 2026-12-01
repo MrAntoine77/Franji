@@ -200,14 +200,15 @@ fun QuizzRecapScreen(
                 val progressShape = RoundedCornerShape(16.dp)
                 Box(
                     modifier = Modifier
-                        .background(color = MaterialTheme.colorScheme.surface, shape = progressShape)
-                        .border(2.dp, MaterialTheme.colorScheme.tertiary, progressShape)
+                        .background(color = MaterialTheme.colorScheme.tertiary, shape = progressShape)
+                        .border(2.dp, MaterialTheme.colorScheme.secondary, progressShape)
                         .padding(horizontal = 32.dp, vertical = 4.dp)
                 ) {
                     Column {
                         Text(
                             text = "Progression actuelle",
-                            fontSize = 16.sp
+                            fontSize = 16.sp,
+                            color = MaterialTheme.colorScheme.primary
                         )
 
                         Spacer(Modifier.height(8.dp))
@@ -220,6 +221,7 @@ fun QuizzRecapScreen(
                                 text = "$score %",
                                 fontSize = 24.sp,
                                 fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(modifier = Modifier.width(16.dp))
 
@@ -261,7 +263,6 @@ fun QuizzRecapScreen(
                 Spacer(modifier = Modifier.weight(1f))
 
                 ThemeButton(
-                    secondary = true,
                     text = "Commencer",
                     onClick = {
                         navController.navigate(Screen.QuizzPlaying.route(levelPath))
@@ -270,7 +271,7 @@ fun QuizzRecapScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 ThemeButton(
-                    secondary = false,
+                    secondary = true,
                     text = "Révision",
                     onClick = {
                         navController.navigate(Screen.LearningRecap.route(levelPath))

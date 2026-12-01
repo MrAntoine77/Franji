@@ -81,7 +81,7 @@ fun SplashScreen(
                     modifier = Modifier
                         .aspectRatio(1f)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.background),
+                        .background(MaterialTheme.colorScheme.onPrimary),
                     contentAlignment = Alignment.Center
                 ) {
 
@@ -106,14 +106,14 @@ fun SplashScreen(
 
             Text(
                 text = "Franji",
-                color = MaterialTheme.colorScheme.background,
+                color = MaterialTheme.colorScheme.onPrimary,
                 fontSize = 48.sp,
                 fontWeight = FontWeight.Bold
             )
         }
 
         CircularProgressIndicator(
-            color = MaterialTheme.colorScheme.background,
+            color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 80.dp)
