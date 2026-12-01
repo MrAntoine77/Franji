@@ -23,7 +23,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -36,12 +40,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import fr.mrantoine.franji.Screen
+import fr.mrantoine.franji.storage.CategoryStorage
+import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.HighlightedText
 import fr.mrantoine.franji.ui.components.ProgressBar
 import fr.mrantoine.franji.ui.components.SideConfetti
 import fr.mrantoine.franji.ui.components.ThemeButton
+import fr.mrantoine.franji.ui.components.dropLastSegments
+import fr.mrantoine.franji.ui.components.lastSegment
+import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.TopBar
+import fr.mrantoine.franji.ui.components.spaced
 
 
 @Composable
@@ -60,11 +70,7 @@ fun QuizzFinishScreen(
     }
 
     val context = LocalContext.current
-    val flowerBitmap = remember {
-        context.assets.open("conversation_flower.png").use {
-            BitmapFactory.decodeStream(it).asImageBitmap()
-        }
-    }
+
 
     val stars = when {
         progress >= 1f -> 3
@@ -75,12 +81,18 @@ fun QuizzFinishScreen(
 
     val score = (progress * 100).toInt()
 
+    var worldInfo by remember { mutableStateOf<WorldInfo>(WorldInfo()) }
+    LaunchedEffect(Unit) {
+        worldInfo = CategoryStorage.getWorldInfo(levelPath.dropLastSegments())?: WorldInfo()
+    }
+
+
     Scaffold(
         topBar = {
             val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             TopBar(
                 modifier = Modifier.statusBarsPadding(),
-                title = levelPath,
+                title = levelPath.lastSegment().spaced(),
                 showBack = true,
                 onBackClick = { backDispatcher?.onBackPressed() },
                 navController = navController
@@ -113,17 +125,17 @@ fun QuizzFinishScreen(
                 horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                repeat(3) { i ->
-                    Image(
-                        bitmap = flowerBitmap,
-                        contentDescription = "Flower divider",
-                        modifier = Modifier.size(64.dp),
-                        contentScale = ContentScale.Fit,
-                        colorFilter = ColorFilter.tint(
-                            if (i < stars) MaterialTheme.colorScheme.secondary
-                            else MaterialTheme.colorScheme.surface
-                        )
-                    )
+                if(worldInfo.icon != "") {
+                    val imageBitmap = loadAsset(worldInfo.icon, context)
+                    repeat(3) { i ->
+                            Image(
+                                bitmap = imageBitmap,
+                                contentDescription = "Flower divider",
+                                modifier = Modifier.size(88.dp),
+                                contentScale = ContentScale.Fit,
+                                colorFilter = if (i < stars) null else ColorFilter.tint(MaterialTheme.colorScheme.surface)
+                            )
+                        }
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))

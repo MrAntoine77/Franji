@@ -3,7 +3,7 @@
     "name": "Kana",
     "description": "Révisez les fondamentaux de l'écriture japonaise",
     "categories": ["kana", "total"],
-    "thumbnail": "quizz/world1_thumbnail.png",
+    "thumbnail": "quizz/world1/thumbnail.png",
     "packs": [
       "Kana/Hiragana",
       "Kana/Katakana"
@@ -13,7 +13,7 @@
     "name": "Mondes",
     "description": "Explorez les 20 mondes du jeu",
     "categories": ["kanji", "vocab", "grammar", "total"],
-    "thumbnail": "quizz/world1_thumbnail.png",
+    "thumbnail": "quizz/world1/thumbnail.png",
     "packs": [
       "Monde_1",
       "Monde_2",

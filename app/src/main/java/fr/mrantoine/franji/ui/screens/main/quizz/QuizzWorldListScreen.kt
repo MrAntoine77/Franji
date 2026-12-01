@@ -93,7 +93,7 @@ fun QuizzWorldListScreen(
 
         val cardShape = RoundedCornerShape(24.dp)
         val imageShape = RoundedCornerShape(24.dp)
-        val badgeShape = RoundedCornerShape(12.dp)
+        val badgeShape = RoundedCornerShape(16.dp)
 
         Box(
             modifier = Modifier
@@ -139,6 +139,7 @@ fun QuizzWorldListScreen(
                 }
                 Text(
                     text = "$progressPercent %",
+                    fontSize = 18.sp,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = if(progressPercent < 75) FontWeight.SemiBold else FontWeight.Bold,
                     color = if(progressPercent < 75) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.primary,

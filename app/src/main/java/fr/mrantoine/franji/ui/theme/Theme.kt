@@ -15,19 +15,23 @@ import androidx.compose.ui.platform.LocalContext
 val DarkColorScheme = darkColorScheme(
 
 )
-
-
+val GreenTheme = lightColorScheme(
+    background = Color(0xFFFFF0E9),
+    primary = Color(0xFF58AD28),
+    onPrimary = White,
+    onBackground = Color(0xFF59382C),
+    secondary = Color(0xFF599854),
+    tertiary = Color(0xFF5A8055),
+    surface = Color(0xFF728A77),
+)
 val LightColorScheme = lightColorScheme(
-
     background = Color(0xFFFFF0E9),
     primary = Color(0xFFD5246B),
     onPrimary = White,
     onBackground = Color(0xFF59382C),
     secondary = Color(0xFFFDA5AC),
     tertiary = Color(0xFFFFC6BD),
-    surface = Color(0xFFFFDBD7)
-
-
+    surface = Color(0xFFFFDBD7),
 )
 
 @Composable

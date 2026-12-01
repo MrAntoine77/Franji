@@ -154,7 +154,7 @@ fun QuizzRecapScreen(
             val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             TopBar(
                 modifier = Modifier.statusBarsPadding(),
-                title = worldInfo?.title ?: "",
+                title = worldInfo?.title?.lastSegment()?.spaced() ?: "",
                 showBack = true,
                 onBackClick = { backDispatcher?.onBackPressed() },
                 navController = navController

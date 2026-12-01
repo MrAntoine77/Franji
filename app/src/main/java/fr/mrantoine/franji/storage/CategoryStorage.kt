@@ -15,7 +15,8 @@ import java.io.InputStreamReader
 data class WorldInfo(
     val title: String = "",
     val thumbnail: String = "",
-    val sticker: String = ""
+    val sticker: String = "",
+    val icon: String = ""
 )
 
 object CategoryStorage {

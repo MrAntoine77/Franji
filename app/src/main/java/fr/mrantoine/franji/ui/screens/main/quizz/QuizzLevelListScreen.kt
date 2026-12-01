@@ -50,6 +50,7 @@ import fr.mrantoine.franji.storage.ProgressStorage
 import fr.mrantoine.franji.storage.WorldInfo
 import fr.mrantoine.franji.ui.components.FlowerDivider
 import fr.mrantoine.franji.ui.components.ProgressBar
+import fr.mrantoine.franji.ui.components.loadAsset
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.TopBar
 import kotlinx.coroutines.launch
@@ -183,11 +184,7 @@ fun QuizzLevelListScreen(
                                             contentAlignment = Alignment.Center
                                         ) {
                                             val progress = levelProgress[path]
-                                            val flowerBitmap = remember {
-                                                context.assets.open("conversation_flower.png").use {
-                                                    BitmapFactory.decodeStream(it).asImageBitmap()
-                                                }
-                                            }
+
                                             if(progress != null) {
                                                 val stars = when {
                                                     progress >= 1f -> 3
@@ -207,10 +204,11 @@ fun QuizzLevelListScreen(
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
+                                                        val imageBitmap = loadAsset(worldInfo.icon, context)
                                                         repeat(3) { i ->
                                                             if(i < stars) {
                                                                 Image(
-                                                                    bitmap = flowerBitmap,
+                                                                    bitmap = imageBitmap,
                                                                     contentDescription = "Flower divider",
                                                                     modifier = Modifier.size(16.dp),
                                                                     contentScale = ContentScale.Fit,

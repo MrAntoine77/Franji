@@ -132,11 +132,12 @@ fun FlowerDivider(
     color: Color = MaterialTheme.colorScheme.secondary,
     textColor: Color = MaterialTheme.colorScheme.onBackground,
     spacing: Dp = 8.dp,
+    imagePath: String = "quizz/world1/icon.png"
 ) {
     val context = LocalContext.current
 
     val flowerBitmap = remember {
-        context.assets.open("conversation_flower.png").use {
+        context.assets.open(imagePath).use {
             BitmapFactory.decodeStream(it).asImageBitmap()
         }
     }
