@@ -190,6 +190,10 @@ fun AllCategoryScreen(
                 text = searchText,
                 onSearchChanged = { text ->
                     searchText = text
+                    navController.navigate(Screen.AllSearch.route(
+                        defaultSearchText = text,
+                        defaultSelectedTab = selectedTab
+                    ))
                 },
                 navController = navController,
                 selectedCategoryIndex = 4

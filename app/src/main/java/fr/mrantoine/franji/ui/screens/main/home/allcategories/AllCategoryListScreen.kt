@@ -15,6 +15,7 @@ import fr.mrantoine.franji.Screen
 import fr.mrantoine.franji.ui.components.navigation.BottomBar
 import fr.mrantoine.franji.ui.components.navigation.HomeTopBar
 import fr.mrantoine.franji.ui.screens.main.home.CategoryList
+import fr.mrantoine.franji.ui.screens.main.home.allcategories.CategoryTab
 
 @Composable
 fun AllCategoryListScreen(
@@ -29,6 +30,10 @@ fun AllCategoryListScreen(
             HomeTopBar(
                 text = searchText,
                 onSearchChanged = { text ->
+                    navController.navigate(Screen.AllSearch.route(
+                        defaultSearchText = text,
+                        defaultSelectedTab = CategoryTab.KANJI
+                    ))
                     searchText = text
                 },
                 navController = navController,
